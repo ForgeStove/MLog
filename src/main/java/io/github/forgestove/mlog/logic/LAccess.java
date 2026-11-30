@@ -16,6 +16,9 @@ public interface LAccess {
 	default boolean blockProperty() {
 		return false;
 	}
+	default boolean writable() {
+		return false;
+	}
 	default boolean sided() {
 		return false;
 	}

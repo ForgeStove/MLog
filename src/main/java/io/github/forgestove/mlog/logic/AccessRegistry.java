@@ -21,9 +21,9 @@ public class AccessRegistry {
 	private static volatile List<EntitySense> entitySenses = List.of();
 	private static volatile List<SlotSpaceProvider> slotSpaces = List.of();
 	static {
-		register(VanillaAccess.class, VanillaAccess.controls());
+		register(VanillaAccess.class);
 	}
-	public static synchronized void register(Class<? extends Enum<?>> type, List<String> controlNames) {
+	public static synchronized void register(Class<? extends Enum<?>> type) {
 		var constants = type.getEnumConstants();
 		if (constants.length == 0) return;
 		var newTypes = new LinkedHashMap<>(enumTypes);
@@ -31,10 +31,12 @@ public class AccessRegistry {
 		var newControls = new LinkedHashMap<>(controls);
 		var namespace = ((LAccess) constants[0]).namespace();
 		newTypes.put(type.getName(), type);
+		var controlNames = new ArrayList<String>();
 		for (var constant : constants) {
 			var access = (LAccess) constant;
-			// 同名时先注册的优先；模组的 size 走控制名单，不占 @size
+			// 同名时先注册的优先；模组的 size 仍按自己的名字进入控制列表
 			newByName.putIfAbsent(access.name(), access);
+			if (access.writable()) controlNames.add(access.name());
 		}
 		if (!controlNames.isEmpty()) newControls.put(namespace, List.copyOf(controlNames));
 		var entries = new ArrayList<LAccess>();

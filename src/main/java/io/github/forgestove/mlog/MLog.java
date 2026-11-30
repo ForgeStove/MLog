@@ -20,12 +20,12 @@ public class MLog {
 	public static final String ID = "mlog";
 	public MLog(IEventBus modBus) {
 		Mods.create.executeIfInstalled(() -> {
-			AccessRegistry.register(CreateAccess.class, CreateAccess.controls());
+			AccessRegistry.register(CreateAccess.class);
 			AccessRegistry.registerBlockSense(CreateSenseables::wrap);
 			AccessRegistry.registerSlotSpace(CreateSenseables::slotSpace);
 		});
 		Mods.sable.executeIfInstalled(() -> {
-			AccessRegistry.register(SableAccess.class, SableAccess.controls());
+			AccessRegistry.register(SableAccess.class);
 			AccessRegistry.registerBlockSense(SableSense::wrapBlock);
 			AccessRegistry.registerEntitySense(SableSense::wrapEntity);
 		});

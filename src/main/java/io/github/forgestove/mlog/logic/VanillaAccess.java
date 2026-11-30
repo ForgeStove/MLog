@@ -25,24 +25,24 @@ public enum VanillaAccess implements LAccess {
 	light,
 	blockLight,
 	skyLight,
-	redstone,
+	redstone(AccessFlags.WRITABLE),
 	emittedRedstone,
 	comparator,
-	facing(AccessFlags.BLOCK_PROPERTY),
-	rotation(AccessFlags.BLOCK_PROPERTY),
-	powered(AccessFlags.BLOCK_PROPERTY),
+	facing(AccessFlags.WRITABLE | AccessFlags.BLOCK_PROPERTY),
+	rotation(AccessFlags.WRITABLE | AccessFlags.BLOCK_PROPERTY),
+	powered(AccessFlags.WRITABLE | AccessFlags.BLOCK_PROPERTY),
 	lit(AccessFlags.BLOCK_PROPERTY),
 	waterlogged(AccessFlags.BLOCK_PROPERTY),
-	open(AccessFlags.BLOCK_PROPERTY),
+	open(AccessFlags.WRITABLE | AccessFlags.BLOCK_PROPERTY),
 	age(AccessFlags.BLOCK_PROPERTY),
 	level(AccessFlags.BLOCK_PROPERTY),
-	axis(AccessFlags.BLOCK_PROPERTY),
-	orientation(AccessFlags.BLOCK_PROPERTY),
-	face(AccessFlags.BLOCK_PROPERTY),
-	attachment(AccessFlags.BLOCK_PROPERTY),
-	vertical_direction(AccessFlags.BLOCK_PROPERTY),
-	half(AccessFlags.BLOCK_PROPERTY),
-	extended(AccessFlags.BLOCK_PROPERTY),
+	axis(AccessFlags.WRITABLE | AccessFlags.BLOCK_PROPERTY),
+	orientation(AccessFlags.WRITABLE | AccessFlags.BLOCK_PROPERTY),
+	face(AccessFlags.WRITABLE | AccessFlags.BLOCK_PROPERTY),
+	attachment(AccessFlags.WRITABLE | AccessFlags.BLOCK_PROPERTY),
+	vertical_direction(AccessFlags.WRITABLE | AccessFlags.BLOCK_PROPERTY),
+	half(AccessFlags.WRITABLE | AccessFlags.BLOCK_PROPERTY),
+	extended(AccessFlags.WRITABLE | AccessFlags.BLOCK_PROPERTY),
 	totalItems,
 	totalLiquids,
 	itemCapacity,
@@ -70,21 +70,6 @@ public enum VanillaAccess implements LAccess {
 	static {
 		for (var access : values()) BY_NAME.put(access.name(), access);
 	}
-	// 可写的方块状态属性，顺序即控制下拉里的顺序
-	private static final List<String> CONTROLS = List.of(
-		redstone.name(),
-		powered.name(),
-		open.name(),
-		extended.name(),
-		facing.name(),
-		rotation.name(),
-		axis.name(),
-		orientation.name(),
-		face.name(),
-		attachment.name(),
-		vertical_direction.name(),
-		half.name()
-	);
 	private final int flags;
 	VanillaAccess() {
 		this(0);
@@ -95,9 +80,6 @@ public enum VanillaAccess implements LAccess {
 	public static @Nullable VanillaAccess byName(String name) {
 		return BY_NAME.get(name);
 	}
-	public static List<String> controls() {
-		return CONTROLS;
-	}
 	@Override
 	public boolean blockProperty() {
 		return (flags & AccessFlags.BLOCK_PROPERTY) != 0;
@@ -105,6 +87,10 @@ public enum VanillaAccess implements LAccess {
 	@Override
 	public boolean listSize() {
 		return (flags & AccessFlags.LIST_SIZE) != 0;
+	}
+	@Override
+	public boolean writable() {
+		return (flags & AccessFlags.WRITABLE) != 0;
 	}
 	@Override
 	public Slot slot() {

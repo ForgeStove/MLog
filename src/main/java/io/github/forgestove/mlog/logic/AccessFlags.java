@@ -9,5 +9,6 @@ public final class AccessFlags {
 	public static final int SLOT_ITEM = 1 << 2;
 	public static final int SLOT_FLUID = 1 << 3;
 	public static final int LIST_SIZE = 1 << 4;
+	public static final int WRITABLE = 1 << 5;
 	private AccessFlags() {}
 }

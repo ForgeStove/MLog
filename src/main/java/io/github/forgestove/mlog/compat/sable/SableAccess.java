@@ -19,9 +19,6 @@ public enum SableAccess implements LAccess {
 	public static @Nullable SableAccess byName(String name) {
 		return BY_NAME.get(name);
 	}
-	public static List<String> controls() {
-		return List.of();
-	}
 	@Override
 	public String namespace() {
 		return Mods.sable.id();

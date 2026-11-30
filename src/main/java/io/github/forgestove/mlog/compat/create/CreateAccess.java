@@ -5,8 +5,8 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
 public enum CreateAccess implements LAccess {
-	filter(AccessFlags.SIDED),
-	value,
+	filter(AccessFlags.SIDED | AccessFlags.WRITABLE),
+	value(AccessFlags.WRITABLE),
 	valueRow,
 	speed,
 	stressImpact,
@@ -17,43 +17,24 @@ public enum CreateAccess implements LAccess {
 	networkSize,
 	networkSources,
 	overstressed,
-	axis_along_first(AccessFlags.BLOCK_PROPERTY),
-	target(AccessFlags.BLOCK_PROPERTY),
-	double_face(AccessFlags.BLOCK_PROPERTY),
-	vertical(AccessFlags.BLOCK_PROPERTY),
-	backwards(AccessFlags.BLOCK_PROPERTY),
-	ceiling(AccessFlags.BLOCK_PROPERTY),
-	wall(AccessFlags.BLOCK_PROPERTY),
-	flipped(AccessFlags.BLOCK_PROPERTY),
-	pointing(AccessFlags.BLOCK_PROPERTY),
-	extracting(AccessFlags.BLOCK_PROPERTY),
-	casing(AccessFlags.BLOCK_PROPERTY),
-	top_shaft(AccessFlags.BLOCK_PROPERTY),
-	bottom_shaft(AccessFlags.BLOCK_PROPERTY),
-	powering(AccessFlags.BLOCK_PROPERTY),
-	shape(AccessFlags.BLOCK_PROPERTY),
-	size(AccessFlags.BLOCK_PROPERTY),
+	axis_along_first(AccessFlags.WRITABLE | AccessFlags.BLOCK_PROPERTY),
+	target(AccessFlags.WRITABLE | AccessFlags.BLOCK_PROPERTY),
+	double_face(AccessFlags.WRITABLE | AccessFlags.BLOCK_PROPERTY),
+	vertical(AccessFlags.WRITABLE | AccessFlags.BLOCK_PROPERTY),
+	backwards(AccessFlags.WRITABLE | AccessFlags.BLOCK_PROPERTY),
+	ceiling(AccessFlags.WRITABLE | AccessFlags.BLOCK_PROPERTY),
+	wall(AccessFlags.WRITABLE | AccessFlags.BLOCK_PROPERTY),
+	flipped(AccessFlags.WRITABLE | AccessFlags.BLOCK_PROPERTY),
+	pointing(AccessFlags.WRITABLE | AccessFlags.BLOCK_PROPERTY),
+	extracting(AccessFlags.WRITABLE | AccessFlags.BLOCK_PROPERTY),
+	casing(AccessFlags.WRITABLE | AccessFlags.BLOCK_PROPERTY),
+	top_shaft(AccessFlags.WRITABLE | AccessFlags.BLOCK_PROPERTY),
+	bottom_shaft(AccessFlags.WRITABLE | AccessFlags.BLOCK_PROPERTY),
+	powering(AccessFlags.WRITABLE | AccessFlags.BLOCK_PROPERTY),
+	shape(AccessFlags.WRITABLE | AccessFlags.BLOCK_PROPERTY),
+	size(AccessFlags.WRITABLE | AccessFlags.BLOCK_PROPERTY),
 	;
 	private static final Map<String, CreateAccess> BY_NAME = new HashMap<>();
-	private static final List<String> CONTROLS = List.of(
-		axis_along_first.name(),
-		target.name(),
-		double_face.name(),
-		vertical.name(),
-		backwards.name(),
-		ceiling.name(),
-		wall.name(),
-		flipped.name(),
-		pointing.name(),
-		extracting.name(),
-		casing.name(),
-		top_shaft.name(),
-		bottom_shaft.name(),
-		size.name(),
-		powering.name(),
-		value.name(),
-		filter.name()
-	);
 	static {
 		for (var access : values()) BY_NAME.put(access.name(), access);
 	}
@@ -67,9 +48,6 @@ public enum CreateAccess implements LAccess {
 	public static @Nullable CreateAccess byName(String name) {
 		return BY_NAME.get(name);
 	}
-	public static List<String> controls() {
-		return CONTROLS;
-	}
 	@Override
 	public String namespace() {
 		return Mods.create.id();
@@ -81,5 +59,9 @@ public enum CreateAccess implements LAccess {
 	@Override
 	public boolean sided() {
 		return (flags & AccessFlags.SIDED) != 0;
+	}
+	@Override
+	public boolean writable() {
+		return (flags & AccessFlags.WRITABLE) != 0;
 	}
 }
