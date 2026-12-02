@@ -3,17 +3,8 @@
 	"pools": [
 		{
 			"bonus_rolls": 0.0,
-			"conditions": [
-				{
-					"condition": "minecraft:survives_explosion"
-				}
-			],
-			"entries": [
-				{
-					"type": "minecraft:item",
-					"name": "mlog:world_cell"
-				}
-			],
+			"conditions": [{"condition": "minecraft:survives_explosion"}],
+			"entries": [{"type": "minecraft:item", "name": "mlog:world_cell"}],
 			"rolls": 1.0
 		}
 	],

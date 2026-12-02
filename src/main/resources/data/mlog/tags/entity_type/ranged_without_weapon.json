@@ -1,9 +1,9 @@
 {
-  "values": [
-    "minecraft:llama",
-    "minecraft:snow_golem",
-    "minecraft:trader_llama",
-    "minecraft:witch",
-    "minecraft:wither"
-  ]
+	"values": [
+		"minecraft:llama",
+		"minecraft:snow_golem",
+		"minecraft:trader_llama",
+		"minecraft:witch",
+		"minecraft:wither"
+	]
 }
