@@ -1,7 +1,7 @@
 package io.github.forgestove.mlog.content.processor;
-import io.github.forgestove.mlog.core.net.LogicVarsPayload;
-import io.github.forgestove.mlog.core.register.MLogBlocks;
-import io.github.forgestove.mlog.core.register.MLogMenus;
+import io.github.forgestove.mlog.foundation.networking.LogicVarsPayload;
+import io.github.forgestove.mlog.foundation.registration.MLogBlocks;
+import io.github.forgestove.mlog.foundation.registration.MLogMenus;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;

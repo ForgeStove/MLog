@@ -1,7 +1,7 @@
 package io.github.forgestove.mlog.compat.sable;
-import io.github.forgestove.mlog.logic.ForwardingSenseable;
-import io.github.forgestove.mlog.logic.Senseable;
-import io.github.forgestove.mlog.logic.VanillaAccess;
+import io.github.forgestove.mlog.content.processor.logic.ForwardingSenseable;
+import io.github.forgestove.mlog.content.processor.logic.Senseable;
+import io.github.forgestove.mlog.content.processor.logic.VanillaAccess;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.Entity;

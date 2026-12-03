@@ -1,7 +1,7 @@
 package io.github.forgestove.mlog.compat.create;
-import io.github.forgestove.mlog.core.Mods;
-import io.github.forgestove.mlog.logic.AccessFlags;
-import io.github.forgestove.mlog.logic.LAccess;
+import io.github.forgestove.mlog.content.processor.logic.AccessFlags;
+import io.github.forgestove.mlog.content.processor.logic.LAccess;
+import io.github.forgestove.mlog.foundation.utility.Mods;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;

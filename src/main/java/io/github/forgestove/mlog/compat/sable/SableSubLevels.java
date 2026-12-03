@@ -1,7 +1,7 @@
 package io.github.forgestove.mlog.compat.sable;
 import dev.ryanhcode.sable.companion.SableCompanion;
 import dev.ryanhcode.sable.companion.SubLevelAccess;
-import io.github.forgestove.mlog.core.Mods;
+import io.github.forgestove.mlog.foundation.utility.Mods;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;

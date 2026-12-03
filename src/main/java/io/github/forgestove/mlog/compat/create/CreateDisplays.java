@@ -6,7 +6,7 @@ import com.simibubi.create.content.redstone.displayLink.DisplayLinkContext;
 import com.simibubi.create.content.redstone.displayLink.target.DisplayTargetStats;
 import io.github.forgestove.mlog.MLog;
 import io.github.forgestove.mlog.content.processor.AbstractProcessorBlockEntity;
-import io.github.forgestove.mlog.core.register.MLogBlockEntities;
+import io.github.forgestove.mlog.foundation.registration.MLogBlockEntities;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.neoforged.bus.api.IEventBus;

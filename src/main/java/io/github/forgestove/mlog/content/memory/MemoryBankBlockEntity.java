@@ -1,5 +1,5 @@
 package io.github.forgestove.mlog.content.memory;
-import io.github.forgestove.mlog.core.register.MLogBlockEntities;
+import io.github.forgestove.mlog.foundation.registration.MLogBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 /** 内存库，512 槽，非特权处理器可读写。 */

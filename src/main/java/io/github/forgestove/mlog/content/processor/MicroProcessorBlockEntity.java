@@ -1,6 +1,6 @@
 package io.github.forgestove.mlog.content.processor;
-import io.github.forgestove.mlog.core.register.MLogBlockEntities;
-import io.github.forgestove.mlog.core.rule.MLogRules.Rule;
+import io.github.forgestove.mlog.foundation.registration.MLogBlockEntities;
+import io.github.forgestove.mlog.infrastructure.rule.MLogRules.Rule;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 /** 微型逻辑处理器，链接范围受限，速率固定且只能向下调整。 */

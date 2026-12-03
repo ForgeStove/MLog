@@ -1,7 +1,7 @@
 package io.github.forgestove.mlog.content.processor.behaviour;
 import io.github.forgestove.mlog.content.processor.AbstractProcessorBlockEntity;
 import io.github.forgestove.mlog.content.processor.behaviour.ValueBoxTransform.Faced;
-import io.github.forgestove.mlog.core.lang.MLogLang;
+import io.github.forgestove.mlog.foundation.utility.MLogLang;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.BlockGetter;

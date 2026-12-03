@@ -1,7 +1,7 @@
 package io.github.forgestove.mlog.content.display;
-import io.github.forgestove.mlog.core.net.DisplayBatchPayload;
-import io.github.forgestove.mlog.core.net.DisplayBatchPayload.Entry;
-import io.github.forgestove.mlog.logic.DrawCmd;
+import io.github.forgestove.mlog.content.processor.logic.DrawCmd;
+import io.github.forgestove.mlog.foundation.networking.DisplayBatchPayload;
+import io.github.forgestove.mlog.foundation.networking.DisplayBatchPayload.Entry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;

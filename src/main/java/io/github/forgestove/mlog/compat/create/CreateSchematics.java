@@ -2,7 +2,7 @@ package io.github.forgestove.mlog.compat.create;
 import com.simibubi.create.api.contraption.transformable.MovedBlockTransformerRegistries;
 import com.simibubi.create.content.contraptions.StructureTransform;
 import io.github.forgestove.mlog.content.processor.AbstractProcessorBlockEntity;
-import io.github.forgestove.mlog.core.register.MLogBlockEntities;
+import io.github.forgestove.mlog.foundation.registration.MLogBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.Vec3;

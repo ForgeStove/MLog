@@ -1,6 +1,6 @@
 package io.github.forgestove.mlog.compat.sable;
 import io.github.forgestove.mlog.content.processor.AbstractProcessorBlockEntity;
-import io.github.forgestove.mlog.core.Mods;
+import io.github.forgestove.mlog.foundation.utility.Mods;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;

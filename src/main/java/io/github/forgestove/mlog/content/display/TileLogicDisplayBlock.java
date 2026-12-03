@@ -1,6 +1,6 @@
 package io.github.forgestove.mlog.content.display;
 import com.mojang.serialization.MapCodec;
-import io.github.forgestove.mlog.core.register.MLogBlockEntities;
+import io.github.forgestove.mlog.foundation.registration.MLogBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.FrontAndTop;

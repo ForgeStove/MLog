@@ -1,7 +1,7 @@
 package io.github.forgestove.mlog.compat.sable;
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.ryanhcode.sable.companion.SableCompanion;
-import io.github.forgestove.mlog.core.Mods;
+import io.github.forgestove.mlog.foundation.utility.Mods;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Quaternionf;

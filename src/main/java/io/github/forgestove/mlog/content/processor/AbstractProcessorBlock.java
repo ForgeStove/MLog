@@ -1,7 +1,7 @@
 package io.github.forgestove.mlog.content.processor;
 import io.github.forgestove.mlog.content.processor.behaviour.EditButtonBehaviour;
 import io.github.forgestove.mlog.content.processor.behaviour.ProcessorBehaviour;
-import io.github.forgestove.mlog.logic.RedstoneSources;
+import io.github.forgestove.mlog.content.processor.logic.RedstoneSources;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
