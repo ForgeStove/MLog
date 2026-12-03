@@ -34,7 +34,6 @@ import org.joml.Vector3f;
 import java.util.Arrays;
 public abstract class AbstractProcessorBlock extends BaseEntityBlock {
 	public static final DirectionProperty FACING = BlockStateProperties.FACING;
-	private static final float MIDDLE = 8F;
 	private static final float[][] PARTS = {
 		{2, 0.02F, 2, 14, 7.02F, 14},
 		{3.76F, 6.25F, 3.76F, 12.24F, 7.25F, 12.24F},
@@ -71,22 +70,18 @@ public abstract class AbstractProcessorBlock extends BaseEntityBlock {
 			case WEST -> new Quaternionf().rotationZ((float) (Math.PI / 2));
 			case EAST -> new Quaternionf().rotationZ((float) (-Math.PI / 2));
 		};
-		return Arrays.stream(PARTS).map(part -> turn(part, rotation)).reduce(Shapes.empty(), Shapes::or);
-	}
-	private static VoxelShape turn(float[] part, Quaternionf rotation) {
-		var min = turn(new Vector3f(part[0], part[1], part[2]), rotation);
-		var max = turn(new Vector3f(part[3], part[4], part[5]), rotation);
-		return Shapes.box(
-			Math.min(min.x, max.x) / 16.0,
-			Math.min(min.y, max.y) / 16.0,
-			Math.min(min.z, max.z) / 16.0,
-			Math.max(min.x, max.x) / 16.0,
-			Math.max(min.y, max.y) / 16.0,
-			Math.max(min.z, max.z) / 16.0
-		);
-	}
-	private static Vector3f turn(Vector3f v, Quaternionf rotation) {
-		return v.sub(MIDDLE, MIDDLE, MIDDLE).rotate(rotation).add(MIDDLE, MIDDLE, MIDDLE);
+		return Arrays.stream(PARTS).map(part -> {
+			var min = new Vector3f(part[0], part[1], part[2]).sub(8F, 8F, 8F).rotate(rotation).add(8F, 8F, 8F);
+			var max = new Vector3f(part[3], part[4], part[5]).sub(8F, 8F, 8F).rotate(rotation).add(8F, 8F, 8F);
+			return Shapes.box(
+				Math.min(min.x, max.x) / 16.0,
+				Math.min(min.y, max.y) / 16.0,
+				Math.min(min.z, max.z) / 16.0,
+				Math.max(min.x, max.x) / 16.0,
+				Math.max(min.y, max.y) / 16.0,
+				Math.max(min.z, max.z) / 16.0
+			);
+		}).reduce(Shapes.empty(), Shapes::or);
 	}
 	public static boolean isEditButton(BlockGetter level, BlockPos pos, BlockHitResult hit) {
 		var behaviour = ProcessorBehaviour.get(level, pos, EditButtonBehaviour.TYPE);

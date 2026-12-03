@@ -6,7 +6,6 @@ import io.github.forgestove.mlog.foundation.gui.LogicIcons;
 import io.github.forgestove.mlog.foundation.gui.component.LogicButton;
 import io.github.forgestove.mlog.foundation.utility.ClientUtil;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 import org.lwjgl.glfw.GLFW;
 
@@ -24,7 +23,7 @@ public class ExceptionDialog extends LogicDialogScreen {
 	public ExceptionDialog(ProcessorScreen parent, Throwable error) {
 		super(parent, LogicFont.key("gui.error"));
 		var text = error.getMessage();
-		var message = Component.literal(text == null || text.isBlank() ? error.toString() : text);
+		var message = LogicFont.literal(text == null || text.isBlank() ? error.toString() : text);
 		var wrapped = ClientUtil.mc.font.split(message, CONTENT_W - PAD * 2);
 		lines = wrapped.size() > MAX_LINES ? wrapped.subList(0, MAX_LINES) : wrapped;
 		var bodyHeight = Math.max(LogicFont.LINE_H, lines.size() * LogicFont.LINE_H);
@@ -45,8 +44,8 @@ public class ExceptionDialog extends LogicDialogScreen {
 		gui.fill(0, 0, width, height, LogicColors.STAGE);
 		var left = contentLeft();
 		var top = contentTop();
-		LogicGuiTextures.UNDERLINE.renderTinted(gui, left, top + BAR_Y, CONTENT_W, LogicGuiTextures.UNDERLINE_H, LogicColors.ACCENT);
-		LogicFont.drawCentered(gui, title, width / 2, top + LABEL_Y, LogicColors.ACCENT);
+		LogicGuiTextures.UNDERLINE.renderTinted(gui, left, top + BAR_Y, CONTENT_W, LogicGuiTextures.UNDERLINE_H, LogicColors.ERROR);
+		LogicFont.drawCentered(gui, title, width / 2, top + LABEL_Y, LogicColors.ERROR);
 	}
 	@Override
 	protected void init() {
@@ -68,7 +67,7 @@ public class ExceptionDialog extends LogicDialogScreen {
 		renderPanel(gui);
 		var y = contentTop() + BODY_Y;
 		for (var line : lines) {
-			LogicFont.draw(gui, line, width / 2 - ClientUtil.mc.font.width(line) / 2, y, LogicColors.TEXT);
+			LogicFont.draw(gui, line, width / 2 - ClientUtil.mc.font.width(line) / 2, y, LogicColors.TEXT_LIGHT);
 			y += LogicFont.LINE_H;
 		}
 		renderContent(gui, mouseX, mouseY, partialTick);

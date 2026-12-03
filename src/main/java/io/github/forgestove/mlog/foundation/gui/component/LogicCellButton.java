@@ -3,10 +3,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.Nullable;
-/**
- * 自绘内容的按钮。
- * 可由 {@link #setClip} 把命中限制在滚动列表的可视区内。
- */
 public class LogicCellButton extends ReleaseButton implements Clippable {
 	private final Renderer renderer;
 	private @Nullable Runnable action;

@@ -79,8 +79,8 @@ public class ColorPickerDialog extends LogicDialogScreen {
 		// 值不是颜色字面量时下划线转红，空值同样视为非法
 		// 光标与选中底仍按 accent 保持灰/红
 		var valid = ColorHex.parse(field.getValue()) != null;
-		field.setAccent(valid ? LogicColors.TEXT : LogicColors.FIELD_LINE_INVALID);
-		field.setUnderlineColor(valid ? LogicColors.FIELD_LINE : LogicColors.FIELD_LINE_INVALID);
+		field.setAccent(valid ? LogicColors.TEXT : LogicColors.ERROR);
+		field.setUnderlineColor(valid ? LogicColors.FIELD_LINE : LogicColors.ERROR);
 		super.render(gui, mouseX, mouseY, partialTick);
 	}
 	@Override

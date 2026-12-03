@@ -22,16 +22,10 @@ import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.function.Consumer;
 public class LogicEditBox extends EditBox implements Clippable {
-	/** 光标闪烁周期的一半与连击判定窗口，单位毫秒。 */
 	private static final long BLINK_MS = 300L, TAP_MS = 300;
-	/** 光标与选中底的底色，绘制时按主题色调制。 */
 	private static final int CURSOR = 0xFFC1C1BD, SELECTION = 0xFF989AA4;
 	private static final int INSET = 4;
 	private static final int MAX_HISTORY = 64;
-	/**
-	 * {@code EditBox} 定位字符用自身 {@code font}、渲染用 {@code formatter} 的字体，故统一取界面字体。
-	 * 查找延迟，资源重载后仍取到新的 FontSet。
-	 */
 	private static final Font METRICS_FONT = new Font(id -> ClientUtil.mc.font.getFontSet(LogicFont.ID), false);
 	private final Deque<String> undoStack = new ArrayDeque<>(), redoStack = new ArrayDeque<>();
 	private long lastTap;

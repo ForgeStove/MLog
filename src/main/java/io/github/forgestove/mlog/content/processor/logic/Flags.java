@@ -25,7 +25,6 @@ public class Flags extends SavedData {
 		return level instanceof ServerLevel serverLevel ? get(serverLevel.getServer()) : null;
 	}
 	public static Flags get(MinecraftServer server) {
-		// 同一服务器只持有一份标记表，按引用判等即可
 		if (server != cachedServer) {
 			cachedServer = server;
 			cached = server.overworld().getDataStorage().computeIfAbsent(FACTORY, ID);

@@ -8,7 +8,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.Nullable;
-/** 以界面纹理绘制的按钮，可附带一个左侧图标。 */
 public class LogicButton extends ReleaseButton {
 	private static final int DISABLED_COLOR = 0xFF808080, TEXT_COLOR = 0xFFFFFFFF;
 	/** 图标字形的字号，左侧留白按它取与上下对称的值。 */
