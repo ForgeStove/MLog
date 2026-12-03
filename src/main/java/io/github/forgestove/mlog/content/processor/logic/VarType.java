@@ -10,11 +10,6 @@ import net.minecraft.world.level.material.Fluid;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
-/**
- * 变量值的类型。
- * 编号随存档落盘，重排枚举不得改变既有取值。
- * 内存方块按它选择落盘形式，变量表按它着色并显示类型名。
- */
 public enum VarType {
 	NULL(0, "null"),
 	NUMBER(1, "number"),
@@ -31,13 +26,11 @@ public enum VarType {
 	/** 无法识别的第三方对象没有存档形式，编号不会写进存档。 */
 	OBJECT(12, "object");
 	private final byte id;
-	/** 界面上显示的类型名，不做本地化。 */
 	private final String display;
 	VarType(int id, String display) {
 		this.id = (byte) id;
 		this.display = display;
 	}
-	/** 字符串按其指向的内容归类，没有存档形式的第三方对象归为 {@link #OBJECT}。 */
 	public static VarType of(@Nullable Object value) {
 		return switch (value) {
 			case Number ignored -> NUMBER;

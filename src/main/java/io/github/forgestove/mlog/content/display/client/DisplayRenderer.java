@@ -45,7 +45,6 @@ public class DisplayRenderer implements BlockEntityRenderer<TileLogicDisplayBloc
 	private static final float HALF = 0.5F;
 	/**
 	 * 成员格到画布的映射。
-	 * 每格同时仅属于一份画布。
 	 */
 	private static final Map<Cell, DisplayBuffer> CELLS = new HashMap<>();
 	private static final Map<DisplayBuffer, Canvas> CANVASES = new LinkedHashMap<>(16, 0.75F, true);
@@ -214,7 +213,6 @@ public class DisplayRenderer implements BlockEntityRenderer<TileLogicDisplayBloc
 				var minV = -HALF + cut[j];
 				var maxU = -HALF + cut[i + 1];
 				var maxV = -HALF + cut[j + 1];
-				// 画布内容对应外接框去除边框后的区域，与瓷砖透明部分对齐
 				var u0 = (x * resolution + cut[i] * resolution - frame) / (float) canvasWidth;
 				var u1 = (x * resolution + cut[i + 1] * resolution - frame) / (float) canvasWidth;
 				var v1 = 1F - (y * resolution + cut[j] * resolution - frame) / (float) canvasHeight;
@@ -242,7 +240,6 @@ public class DisplayRenderer implements BlockEntityRenderer<TileLogicDisplayBloc
 	) {
 		var found = found(level, cells);
 		var kept = own(found, group, cells, orientation, u, v);
-		// 其余登记在同一批格上的画布
 		// 原画布按位移迁入，已无成员格的丢弃
 		var others = new ArrayList<>(found);
 		if (kept != null) others.remove(kept);
@@ -369,11 +366,9 @@ public class DisplayRenderer implements BlockEntityRenderer<TileLogicDisplayBloc
 		var face = new Face(group.u(), group.v(), group.orientation().front().getNormal());
 		var renderType = group.buffer().renderType();
 		if (group.rectangular()) {
-			// 矩形组以整块绘制，仅由本帧首个渲染的成员格提交顶点
 			if (!PAINTED.add(group.buffer())) return;
 			whole(buffers.getBuffer(renderType), pose, face, shape, x, y);
 		} else {
-			// 缺角形状逐格绘制
 			// 按本格瓷砖确定边框所占位置
 			var tile = DisplayGroup.tile(DisplayGroup.connections(level, pos, group.orientation()));
 			screen(buffers.getBuffer(renderType), pose, face, shape, x, y, tile);
@@ -388,8 +383,6 @@ public class DisplayRenderer implements BlockEntityRenderer<TileLogicDisplayBloc
 	private record Cell(ResourceKey<Level> dimension, BlockPos pos) {}
 	/**
 	 * 一份画布及其成员格。
-	 * {@code cells} 恒为某一组的成员格。
-	 * {@code origin} 与 {@code height} 用于折算内容位移。
 	 */
 	private record Canvas(
 		ResourceKey<Level> dimension, FrontAndTop orientation, DisplayBuffer buffer, BlockPos origin, int height, List<BlockPos> cells

@@ -45,7 +45,6 @@ public class UnitMarker {
 			hovered = -1;
 			return;
 		}
-		// 仅有 Mob 可能受控制，指向其它实体时不查询
 		var id = ClientUtil.mc.crosshairPickEntity instanceof Mob mob ? mob.getId() : -1;
 		if (id == hovered) return;
 		hovered = id;

@@ -15,11 +15,8 @@ public enum LogicGuiTextures {
 	BUTTON_DOWN("button_down"),
 	BUTTON_DISABLED("button_disabled"),
 	WHITE_PANE("white_pane"),
-	/** 粒子预览的棋盘格底。 */
 	CHECKER("checker"),
-	/** 透明度滑条的单行棋盘格底。 */
 	ALPHA_LINE("alpha_line"),
-	/** 色块预览的棋盘格底。 */
 	ALPHA_BG("alpha_bg"),
 	UNDERLINE("underline"),
 	/**

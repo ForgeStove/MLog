@@ -37,9 +37,7 @@ public class MLogUnits {
 	public static final double RANGE = 32;
 	/** 最后一次 {@code ucontrol} 之后保持控制的游戏刻数。 */
 	private static final int CONTROL_TIMEOUT = 600;
-	/** 逻辑交互后容器保持打开的刻数。 */
 	private static final int CONTAINER_OPEN_TICKS = 10;
-	/** 被控制的生物，原目标表与失效时刻。 */
 	private static final Map<UUID, Takeover> TAKEOVERS = new HashMap<>();
 	/** 单位身上的数值 flag，运行期有效。 */
 	private static final Map<UUID, Double> FLAGS = new HashMap<>();
@@ -48,7 +46,6 @@ public class MLogUnits {
 	 * 所有处理器共享，避免多处理器叠加攻速。
 	 */
 	private static final Map<UUID, Long> ATTACKS = new HashMap<>();
-	/** 由逻辑交互打开、等待关闭的容器。 */
 	private static final Map<Level, Map<BlockPos, Long>> OPEN_CONTAINERS = new IdentityHashMap<>();
 	private static final Flag[] CONTROL_FLAGS = {Flag.MOVE, Flag.LOOK, Flag.JUMP};
 	/** 控制来源变化的最小推送间隔（游戏刻），多个处理器交替控制同一单位时不至于每 tick 发包。 */
@@ -60,7 +57,7 @@ public class MLogUnits {
 	private static long cacheTick = Long.MIN_VALUE;
 	/**
 	 * 世界处理器可以绑定任意存活的生物。
-	 * 普通处理器仍走 {@link Bindable}。
+	 * 普通处理器仍使用 {@link Bindable}。
 	 */
 	public static boolean bindable(Entity entity, boolean privileged) {
 		return privileged ? entity instanceof Mob mob && mob.isAlive() && !mob.isRemoved() : Bindable.of(entity);
@@ -113,7 +110,7 @@ public class MLogUnits {
 			}
 			mob.getNavigation().stop();
 			mob.setTarget(null);
-			// Brain 生物的行为不走 GoalSelector，要换掉整个 Brain 才能停下
+			// Brain 生物的行为不使用 GoalSelector，要换掉整个 Brain 才能停下
 			var brain = brain(mob);
 			if (mob.level() instanceof ServerLevel level) brain.stopAll(level, mob);
 			mob.brain = brain.copyWithoutBehaviors();
@@ -153,7 +150,6 @@ public class MLogUnits {
 			PacketDistributor.sendToPlayer(player, payload);
 		}
 	}
-	/** 该处理器当前控制的存活单位，供链接模式描边。 */
 	public static List<LivingEntity> controlledBy(BlockPos owner) {
 		var list = new ArrayList<LivingEntity>();
 		for (var takeover : TAKEOVERS.values()) {
@@ -339,7 +335,6 @@ public class MLogUnits {
 		index.put(type, (at + 1) % list.size());
 		return (LivingEntity) list.get(at);
 	}
-	/** 半径内满足筛选的存活生物。 */
 	public static List<LivingEntity> around(Level level, Vec3 center, double radius, Predicate<LivingEntity> filter) {
 		return level.getEntities(
 			(Entity) null,
@@ -355,9 +350,7 @@ public class MLogUnits {
 		private final Mob mob;
 		private final List<WrappedGoal> goals, targets;
 		private final Brain<?> parked;
-		/** 最后一次发起控制的处理器。 */
 		private @Nullable BlockPos owner;
-		/** 最后一次已推送给客户端的来源及其时刻。 */
 		private @Nullable BlockPos notifiedOwner;
 		private long notifiedAt = -OWNER_NOTIFY_INTERVAL;
 		private long until;

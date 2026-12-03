@@ -59,7 +59,6 @@ public class VariablesDialog extends LogicDialogScreen {
 	private static int dim(int color) {
 		return 0xFF000000 | (color >> 16 & 0xFF) / 2 << 16 | (color >> 8 & 0xFF) / 2 << 8 | (color & 0xFF) / 2;
 	}
-	/** 两个 ARGB 之间线性插值，{@code t} 为 1 时取 {@code to}。 */
 	@SuppressWarnings("SameParameterValue")
 	private static int lerp(int from, int to, float t) {
 		var r = (int) ((from >> 16 & 0xFF) + ((to >> 16 & 0xFF) - (from >> 16 & 0xFF)) * t);
@@ -101,7 +100,6 @@ public class VariablesDialog extends LogicDialogScreen {
 		renderContentFrame(gui, frameY, frameH);
 		var left = contentLeft() + inset;
 		// 滚动条贴框的右内边
-		// 仅当需要滚动时空出这一条宽度
 		var barX = contentRight() - inset - (scrollable() ? ScrollBar.WIDTH : 0);
 		var top = frameY + inset;
 		var bottom = frameY + frameH - inset;
@@ -130,7 +128,6 @@ public class VariablesDialog extends LogicDialogScreen {
 	private int contentHeight() {
 		return contentHeight(scrollable());
 	}
-	/** 变量为空时返回 0。 */
 	private int contentHeight(boolean withBar) {
 		if (entries.isEmpty()) return 0;
 		var valueW = valueWidth(withBar);
@@ -225,7 +222,6 @@ public class VariablesDialog extends LogicDialogScreen {
 		if (remain <= 0) return LogicColors.TEXT;
 		return lerp(LogicColors.TEXT, LogicColors.ACCENT, remain / (float) FLASH_MS);
 	}
-	/** 折行结果由 {@link LogicText} 按列宽缓存。 */
 	private static class Entry {
 		private final LogicText name;
 		private final LogicText value;

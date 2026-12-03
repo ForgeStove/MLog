@@ -32,7 +32,6 @@ public record DisplayGroup(BlockPos origin, int width, int height, BitSet cells,
 	 * 0 右、1 右上、2 上、3 左上、4 左、5 左下、6 下、7 右下。
 	 */
 	private static final int[][] D8 = {{1, 0}, {1, -1}, {0, -1}, {-1, -1}, {-1, 0}, {-1, 1}, {0, 1}, {1, 1}};
-	/** 漫开的四个正交方向，按面内「右」「下」两轴给出。 */
 	private static final int[][] ORTHOGONAL = {{1, 0}, {0, 1}, {-1, 0}, {0, -1}};
 	/**
 	 * 八向掩码到瓷砖号的查表，位序见 {@link #connections}。
@@ -169,7 +168,6 @@ public record DisplayGroup(BlockPos origin, int width, int height, BitSet cells,
 			+ (to.getY() - from.getY()) * axis.getStepY()
 			+ (to.getZ() - from.getZ()) * axis.getStepZ();
 	}
-	/** 绕 {@code axis} 按右手方向旋转。 */
 	private static Direction rotate(Direction d, Direction axis, int rotation) {
 		var result = d;
 		for (var i = 0; i < rotation; i++) {

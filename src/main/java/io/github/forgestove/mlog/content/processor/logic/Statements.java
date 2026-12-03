@@ -42,10 +42,7 @@ public class Statements {
 		ALL = List.copyOf(entries);
 		for (var entry : ALL) BY_ID.put(entry.id(), entry);
 	}
-	/**
-	 * @return 语句表条目。
-	 * 	分类、特权、隐藏三项取自原型实例，构造器随之缓存。
-	 */
+	/** 分类、特权、隐藏三项取自原型实例，构造器随之缓存。 */
 	private static Entry entry(RegisterStatement anno, Class<? extends MLogStatement> cls) throws ReflectiveOperationException {
 		var constructor = cls.getDeclaredConstructor();
 		var prototype = newInstance(constructor, anno.id());

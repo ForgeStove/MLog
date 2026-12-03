@@ -65,7 +65,7 @@ public class ProcessorScreen extends Screen implements MenuAccess<ProcessorMenu>
 			// savedCode 同样保持空，避免覆盖坏代码
 		}
 	}
-	/** 加载过代码才有变量表，空代码的处理器直接走全局变量入口。 */
+	/** 加载过代码才有变量表，空代码的处理器直接进入全局变量入口。 */
 	private boolean hasVariables() {
 		return menu.getBlockEntity() instanceof AbstractProcessorBlockEntity processor && !processor.getCode().isEmpty();
 	}

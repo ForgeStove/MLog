@@ -28,7 +28,6 @@ import java.util.List;
  */
 public class LogicCanvas extends WidgetContainer implements CanvasActions {
 	private static final int GAP = 4;
-	/** 两侧余下的空间留给连线。 */
 	private static final float COLUMN_RATIO = 0.7F;
 	/** 边缘自动滚动的触发距离（像素，按 100 单位折算）与速度（像素/秒）。 */
 	private static final float SCROLL_MARGIN = 40, SCROLL_SPEED = 15 * 60;
@@ -39,11 +38,9 @@ public class LogicCanvas extends WidgetContainer implements CanvasActions {
 	private final ScrollBar scrollbar = new ScrollBar();
 	private final Host host;
 	private int placeholderY;
-	/** 卡片集合、边界或尺寸变化后置位，下一帧重排。 */
 	private boolean layoutDirty = true;
 	/** 上次排版时的滚动量，滚动条可能绕过 update 直接写入。 */
 	private double laidOutScroll = Double.NaN;
-	/** 鼠标按在画布空白处（卡片、控件与滚动条之外），按住时靠近边缘即滚动列表。 */
 	private boolean blankPress;
 	private int contentHeight;
 	private double mouseY;
@@ -69,7 +66,6 @@ public class LogicCanvas extends WidgetContainer implements CanvasActions {
 	public void refresh() {
 		for (var i = 0; i < cards.size(); i++) cards.get(i).index = i;
 		LAssembler.reindex(statements());
-		// 序号与跳转目标此时均已确定，头部标题一并重算
 		for (var card : cards) card.refreshHeader();
 		curves.rebuild();
 		layoutDirty = true;
@@ -97,7 +93,6 @@ public class LogicCanvas extends WidgetContainer implements CanvasActions {
 			total += card.height + GAP;
 		}
 		contentHeight = Math.max(0, total - GAP);
-		// 滚动量整体取整后统一平移整列
 		// 各卡片分别取整会产生间隙抖动
 		return getY() + Math.max(0, (getHeight() - contentHeight) / 2) - (int) Math.round(scrollbar.scroll());
 	}
@@ -122,7 +117,6 @@ public class LogicCanvas extends WidgetContainer implements CanvasActions {
 		}
 		var shift = dragging == null ? 0 : dragging.height + GAP;
 		var insert = dragging == null ? -1 : drag.insertPosition(placed);
-		// 插入点之后的卡片下移一格空出位置
 		// 只动位置，数据待松手后重排
 		for (var i = Math.max(0, insert); i < placed.size(); i++) {
 			var card = placed.get(i);
@@ -167,7 +161,6 @@ public class LogicCanvas extends WidgetContainer implements CanvasActions {
 			if (dst < SCROLL_MARGIN) scrollbar.scrollBy(Math.signum(mouseY - (getY() + getHeight() / 2.0)) * SCROLL_SPEED * (delta / 20.0));
 		}
 		scrollbar.area(getX() + getWidth() - ScrollBar.WIDTH, getY(), getHeight(), contentHeight);
-		// 钳制与平滑均在滚动条内完成
 		scrollbar.update();
 		// 静止时跳过重排，只有内容、边界、拖动或滚动量变化才需要
 		if (layoutDirty || drag.dragging() != null || link.active() || scrollbar.scroll() != laidOutScroll) layout();
@@ -199,7 +192,6 @@ public class LogicCanvas extends WidgetContainer implements CanvasActions {
 	//region 渲染
 	@Override
 	protected void renderWidget(GuiGraphics gui, int mouseX, int mouseY, float partialTick) {
-		// 子对话框以 -1 重画父界面，该坐标不用于自动滚动
 		if (mouseY >= 0) this.mouseY = mouseY;
 		var dragging = drag.dragging();
 		var clip = LogicClip.begin(gui, getX(), getY(), getX() + getWidth(), getY() + getHeight());
@@ -233,7 +225,6 @@ public class LogicCanvas extends WidgetContainer implements CanvasActions {
 			return true;
 		}
 		// 空白处按住也参与边缘滚动
-		// 卡片范围内的按下由卡片的拖拽控件处理
 		blankPress = button == 0;
 		return false;
 	}
@@ -242,7 +233,6 @@ public class LogicCanvas extends WidgetContainer implements CanvasActions {
 		blankPress = false;
 		if (super.mouseReleased(mouseX, mouseY, button)) return true;
 		if (link.active()) {
-			// 未登记控件的回退路径，结束连线并刷新
 			if (link.end(mouseX, mouseY)) refresh();
 			return true;
 		}
@@ -260,7 +250,6 @@ public class LogicCanvas extends WidgetContainer implements CanvasActions {
 	private void renderPlaceholder(GuiGraphics gui) {
 		var card = drag.dragging();
 		if (card == null) return;
-		// 占位框始终在列内，只跟随纵向插入位置
 		var cardX = getX() + (getWidth() - columnWidth()) / 2;
 		LogicGuiTextures.PANE_SOLID.render(gui, cardX, placeholderY, card.width, card.height);
 	}
@@ -287,7 +276,6 @@ public class LogicCanvas extends WidgetContainer implements CanvasActions {
 	public void renderTopLayer(GuiGraphics gui, int mouseX, int mouseY) {
 		var dragging = drag.dragging();
 		if (dragging == null) return;
-		// 先画被拖卡片，再画连线，连线与跳转起点保持在最上层
 		dragging.render(gui, mouseX, mouseY);
 		curves.render(gui, link, getX(), getY(), getWidth(), getHeight(), mouseX, mouseY);
 	}
@@ -309,7 +297,6 @@ public class LogicCanvas extends WidgetContainer implements CanvasActions {
 	public boolean privileged() {
 		return host.privileged();
 	}
-	/** 参数按钮打开选择列表或取色器。 */
 	@Override
 	public void openPicker(Picker picker) {
 		LogicSounds.button();

@@ -41,7 +41,7 @@ public class LogicButton extends ReleaseButton {
 			icon.render(gui, getX() + Math.max(0, (getHeight() - ICON_SIZE) / 2), LogicIcons.centerY(getY(), getHeight()), color);
 			left += icon.width();
 		}
-		// 不可走 AbstractButton.renderString，其内部固定启用阴影，会使细笔画模糊
+		// 不能调用 AbstractButton.renderString，其内部固定启用阴影，会使细笔画模糊
 		LogicFont.drawScrollingCentered(gui, getMessage(), left, getX() + getWidth() - 2, getY() + getHeight() / 2 - 4, color);
 	}
 }

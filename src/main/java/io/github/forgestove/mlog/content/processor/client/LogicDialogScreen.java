@@ -27,9 +27,7 @@ public abstract class LogicDialogScreen extends ScrollableScreen {
 	 * 9 为 MC 字体行高，横条高度见 {@link LogicGuiTextures#UNDERLINE_H}。
 	 */
 	private static final int TITLE_PAD = 2, BAR_GAP = 2;
-	/** 横条下面到内容区的间距，上下两端均取此值。 */
 	private static final int CONTENT_GAP = 4;
-	/** 标题区总高，内容区从它下方开始。 */
 	protected static final int TITLE_AREA_H = TITLE_PAD + 30 + BAR_GAP + LogicGuiTextures.UNDERLINE_H + CONTENT_GAP;
 	/**
 	 * 对话框按钮按 210×64 折算。
@@ -37,9 +35,7 @@ public abstract class LogicDialogScreen extends ScrollableScreen {
 	 */
 	private static final int BUTTON_W = 79, BUTTON_H = 24, BUTTON_GAP = 4;
 	private static final int CONTENT_BUTTON_GAP = 6;
-	/** 底部按钮区总高，为与内容区的间距、按钮高度与底部留白之和。 */
 	private static final int BUTTON_AREA_H = CONTENT_BUTTON_GAP + BUTTON_H + MARGIN;
-	/** 内容区宽度占屏幕宽度的比例，两侧各留出 1/10。 */
 	private static final int CONTENT_DIV = 5;
 	protected final ProcessorScreen parent;
 	/** 关闭时回到的界面，嵌套对话框在构造后覆盖它。 */
@@ -52,15 +48,12 @@ public abstract class LogicDialogScreen extends ScrollableScreen {
 	protected int contentRight() {
 		return contentLeft() + contentWidth();
 	}
-	/** 按内容宽度居中，子类覆盖 {@link #contentWidth()} 时会随之变化。 */
 	protected int contentLeft() {
 		return (width - contentWidth()) / 2;
 	}
-	/** 子类可覆盖它以贴合自身内容。 */
 	protected int contentWidth() {
 		return width * (CONTENT_DIV - 1) / CONTENT_DIV;
 	}
-	/** 各子类内容的起始 y。 */
 	protected int contentTop() {
 		return TITLE_AREA_H;
 	}
@@ -75,15 +68,12 @@ public abstract class LogicDialogScreen extends ScrollableScreen {
 	protected int frameInset() {
 		return Math.round(LogicGuiTextures.CORNER * FRAME_SCALE);
 	}
-	/** 行内小面板边框占用的宽度，文字要再向内空出这个距离。 */
 	protected int panelInset() {
 		return Math.max(1, LogicGuiTextures.PANE_SOLID.margin());
 	}
-	/** 底部按钮行上沿。 */
 	protected int buttonTop() {
 		return height - MARGIN - BUTTON_H;
 	}
-	/** 在底部居中排一行按钮，子类在 {@link #init()} 里调用。 */
 	protected void addBottomButtons(BottomButton... buttons) {
 		var row = LinearLayout.horizontal().spacing(BUTTON_GAP);
 		for (var button : buttons)
@@ -92,7 +82,6 @@ public abstract class LogicDialogScreen extends ScrollableScreen {
 		row.setPosition((width - row.getWidth()) / 2, buttonTop());
 		row.visitWidgets(this::addRenderableWidget);
 	}
-	/** 在绘制内容之前调用，绘制面板、标题与标题下横条（同为强调色）。 */
 	protected void renderPanel(GuiGraphics gui) {
 		renderParent(gui);
 		// 绘制的是调暗层而非纯黑，下方的父界面能够透出
@@ -126,14 +115,12 @@ public abstract class LogicDialogScreen extends ScrollableScreen {
 		}
 		pose.popPose();
 	}
-	/** 绘制子类的自绘内容与控件，在 {@link #renderPanel} 之后调用。 */
 	protected void renderContent(GuiGraphics gui, int mouseX, int mouseY, float partialTick) {
 		for (var renderable : renderables) renderable.render(gui, mouseX, mouseY, partialTick);
 	}
-	/** 关闭时回到 {@link #returnTo}，不走 {@code Screen} 默认的弹出界面栈。 */
+	/** 关闭时回到 {@link #returnTo}，不进入 {@code Screen} 默认的弹出界面栈。 */
 	@Override
 	public void onClose() {
-		// 每次收起对话框播放 uiBack
 		LogicSounds.back();
 		ClientUtil.mc.setScreen(returnTo);
 	}

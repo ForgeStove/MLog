@@ -195,7 +195,6 @@ public class LExecutor {
 			// 严格相等要比较类型，OpLambda2 的 double 签名无法表达，所以在这里单独处理
 			if (op == LogicOp.strictEqual)
 				dest.setnum(a.isobj == b.isobj && (a.isobj ? Objects.equals(a.objval, b.objval) : a.numval == b.numval) ? 1 : 0);
-				// 一元运算非空的是 function1，其余情况是 function2
 			else if (op.unary) dest.setnum(Objects.requireNonNull(op.function1).get(a.num()));
 			else if (op.objFunction2 != null && a.isobj && b.isobj) dest.setnum(op.objFunction2.get(a.obj(), b.obj()));
 			else dest.setnum(Objects.requireNonNull(op.function2).get(a.num(), b.num()));
@@ -475,14 +474,11 @@ public class LExecutor {
 			var message = Component.literal(text);
 			var players = level.getServer().getPlayerList().getPlayers();
 			switch (type) {
-				// chat 为聊天栏
 				case chat -> {
 					players.forEach(player -> player.sendSystemMessage(message));
 					shown[1] = now + NOTIFY_TICKS;
 				}
-				// actionbar 为动作栏，不占用标题的等待通道
 				case actionbar -> players.forEach(player -> player.displayClientMessage(message, true));
-				// title 为标题
 				case title -> {
 					var stay = ticks(duration);
 					var animation = new ClientboundSetTitlesAnimationPacket(TITLE_FADE, stay, TITLE_FADE);
@@ -493,7 +489,6 @@ public class LExecutor {
 					}
 					shown[0] = now + stay;
 				}
-				// bossbar 为 Boss 栏
 				case bossbar -> {
 					var bar = MISSIONS.computeIfAbsent(
 						level, key -> {
@@ -1015,7 +1010,7 @@ public class LExecutor {
 						hasPath = false;
 						stop(living);
 					} else {
-						// 目标是半径圆周上离单位最近的一点，避免走进圈内才停
+						// 目标是半径圆周上离单位最近的一点，避免进入圈内才停
 						var scale = (distance - radius) / distance;
 						moveDirect(living, living.getX() - dx * scale, living.getY() - dy * scale, living.getZ() - dz * scale);
 					}
@@ -1051,7 +1046,7 @@ public class LExecutor {
 					}
 					if (!ready || mob.getTicksUsingItem() < drawTicks(mob)) return;
 					if (mob instanceof CrossbowAttackMob crossbow) crossbow.setChargingCrossbow(false);
-					// 弩必须走 releaseUsingItem 才会装填弹药
+					// 弩必须调用 releaseUsingItem 才会装填弹药
 					mob.releaseUsingItem();
 					MLogUnits.markAttack(living, now);
 					fireAt(mob, ranged, x, y, z);
@@ -1097,7 +1092,7 @@ public class LExecutor {
 								}
 								if (!ready || mob.getTicksUsingItem() < drawTicks(mob)) return;
 								if (mob instanceof CrossbowAttackMob crossbow) crossbow.setChargingCrossbow(false);
-								// 弩必须走 releaseUsingItem 才会装填弹药
+								// 弩必须调用 releaseUsingItem 才会装填弹药
 								mob.releaseUsingItem();
 								MLogUnits.markAttack(living, now);
 								// 与 RangedAttackGoal 相同，距离越远弹速越高
@@ -1293,7 +1288,7 @@ public class LExecutor {
 	}
 	/**
 	 * 可写内容由目标决定。
-	 * 方块状态属性走通用适配器，非特权处理器另受白名单限制。
+	 * 方块状态属性使用通用适配器，非特权处理器另受白名单限制。
 	 */
 	public record ControlI(String type, LVar target, LVar value, LVar facing) implements LInstruction {
 		@Override

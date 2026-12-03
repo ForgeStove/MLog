@@ -76,10 +76,8 @@ public class DisplayBuffer {
 			CompositeState.builder()
 				// 屏幕颜色不受世界光照影响
 				.setShaderState(new ShaderStateShard(GameRenderer::getPositionColorTexLightmapShader))
-				// 直接绑定离屏颜色纹理，不经过贴图管理器
 				// 否则纹理名注销后采样将回落至缺省贴图
 				.setTextureState(new EmptyTextureStateShard(this::bind, () -> {}))
-				// 缓冲的 alpha 会被内部混合破坏
 				// 按不透明方式绘制，否则会透出后方方块
 				.setTransparencyState(RenderStateShard.NO_TRANSPARENCY)
 				.setCullState(RenderStateShard.NO_CULL)
@@ -143,7 +141,6 @@ public class DisplayBuffer {
 		var dy = y1 - y0;
 		var length = Math.sqrt(dx * dx + dy * dy);
 		if (length < 1E-6) return;
-		// 沿方向和垂直方向各取半个线宽，垂直方向即沿方向旋转 90°
 		var half = width / 2;
 		var ux = dx / length * half;
 		var uy = dy / length * half;
@@ -200,13 +197,11 @@ public class DisplayBuffer {
 	private static void image(Batch batch, PoseStack pose, int color, DrawCmd command) {
 		var packed = (int) command.p1() & 0x3FF | (int) command.p4() << 10;
 		if (packed < 0) return;
-		// 类型 0 为物品、1 为方块，编号取自各自的注册表
 		var type = packed & 0x1F;
 		var id = packed >> 5;
 		var item = type == 1 ? BuiltInRegistries.BLOCK.byId(id).asItem() : BuiltInRegistries.ITEM.byId(id);
 		if (item == Items.AIR) return;
 		// 取物品的粒子图标
-		// 物品与方块均有该贴图
 		var sprite = ClientUtil.mc.getItemRenderer().getModel(new ItemStack(item), null, null, 0).getParticleIcon(ModelData.EMPTY);
 		RenderSystem.setShaderTexture(0, sprite.atlasLocation());
 		var rotation = Math.toRadians(command.p3());
@@ -228,8 +223,6 @@ public class DisplayBuffer {
 		var align = DrawAlign.values()[Mth.clamp((int) command.p1(), 0, DrawAlign.values().length - 1)];
 		var lines = text.split("\n", -1);
 		var lineHeight = font.lineHeight;
-		// 画布 y 轴向上，对齐量向上累加
-		// 整块文本的上沿即首行上沿
 		var top = (float) (command.y() + align.vertical() * lines.length * lineHeight);
 		var buffers = MultiBufferSource.immediate(new ByteBufferBuilder(1536));
 		for (var i = 0; i < lines.length; i++) {
@@ -325,7 +318,7 @@ public class DisplayBuffer {
 		restoreScissor(scissor);
 		ClientUtil.mc.getMainRenderTarget().bindWrite(true);
 	}
-	/** 越界部分由 GL 裁剪，此处不进行边界检查。 */
+	/** 越界部分由 GL 裁剪，此处不检查边界。 */
 	public void copyFrom(DisplayBuffer source, int dx, int dy) {
 		blitFrom(source.target, source.width, source.height, dx, dy);
 		ClientUtil.mc.getMainRenderTarget().bindWrite(true);
@@ -431,8 +424,6 @@ public class DisplayBuffer {
 	}
 	public void close() {
 		target.destroyBuffers();
-		// destroyBuffers 会将帧缓冲绑定回 0
-		// 不恢复则本帧剩余绘制写入屏幕帧缓冲
 		ClientUtil.mc.getMainRenderTarget().bindWrite(true);
 	}
 	/** 本帧仍可能被绘制，故推迟至下一次渲染前释放。 */
@@ -444,7 +435,7 @@ public class DisplayBuffer {
 	}
 	/**
 	 * 将命令增量绘制到画布，原点在左下、y 轴向上。
-	 * 不进行半格平移，否则奇数尺寸图形会偏移。
+	 * 不平移半格，否则奇数尺寸图形会偏移。
 	 */
 	public void apply(List<DrawCmd> commands) {
 		var main = ClientUtil.mc.getMainRenderTarget();

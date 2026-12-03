@@ -321,7 +321,6 @@ public class Senseables {
 			var compat = compatSpace();
 			var total = 0;
 			for (var i = 0; i < items.getSlots(); i++) {
-				// 空间为 0 的槽与存量转信器一样不参与统计
 				if (slotSpace(compat, items, i) == 0) continue;
 				total += items.getStackInSlot(i).getCount();
 			}
@@ -359,7 +358,6 @@ public class Senseables {
 			var compat = compatSpace();
 			var count = 0;
 			for (var i = 0; i < items.getSlots(); i++) {
-				// 空间为 0 的槽与存量转信器一样不参与统计
 				if (slotSpace(compat, items, i) == 0) continue;
 				var stack = items.getStackInSlot(i);
 				if (stack.is(item)) count += stack.getCount();
@@ -388,7 +386,6 @@ public class Senseables {
 			var capacity = 0;
 			for (var i = 0; i < handler.getTanks(); i++) {
 				var space = handler.getTankCapacity(i);
-				// 容量为 0 的罐与存量转信器一样不参与统计
 				if (space == 0) continue;
 				capacity += space;
 				total += handler.getFluidInTank(i).getAmount();

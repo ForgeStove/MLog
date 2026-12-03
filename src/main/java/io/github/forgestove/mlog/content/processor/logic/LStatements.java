@@ -79,7 +79,6 @@ public class LStatements {
 			builder.label(" = ");
 			builder.labelKey("if");
 			builder.field(() -> comp0, v -> comp0 = v, FIELD_W);
-			// 条件为纯按钮，点击展开选项列表，不带输入框
 			builder.add(new Option(
 				() -> op.name(),
 				v -> op = ConditionOp.valueOf(v),
@@ -540,7 +539,6 @@ public class LStatements {
 			builder.labelKey("set");
 			builder.add(new Select(
 				() -> type, v -> type = v,
-				// 图标顺序为物品、流体、状态效果、属性
 				List.of(
 					new OptionGroup("box", () -> SenseNames.ITEMS, 6),
 					new OptionGroup("liquid", () -> SenseNames.FLUIDS, 6),
@@ -645,7 +643,6 @@ public class LStatements {
 			if (!op.unary) builder.append(' ').append(sanitize(b));
 		}
 		private void opSelect(Table builder) {
-			// 算子为纯按钮，点击展开选项列表，不提供手动输入框
 			builder.add(new Option(
 				() -> op.name(),
 				value -> op = LogicOp.valueOf(value),
@@ -669,7 +666,7 @@ public class LStatements {
 		public String facing = "null";
 		private static String display(String value) {
 			var name = value.startsWith("@") ? value.substring(1) : value;
-			// 裸名优先按内置属性显示，@redstone、@light 与同名内容冲突，读取时同样走属性
+			// 裸名优先按内置属性显示，@redstone、@light 与同名内容冲突，读取时同样按属性处理
 			// 内容用带命名空间的名字选取
 			var access = AccessRegistry.byName(name);
 			if (access != null) return access.blockProperty() ? name : Component.translatable(access.key()).getString();
@@ -769,7 +766,7 @@ public class LStatements {
 			.toList();
 		/**
 		 * 声音注册名，供 {@code playsound} 选择。
-		 * 音乐走 {@code playmusic}，不参与定位播放。
+		 * 音乐由 {@code playmusic} 播放，不参与定位播放。
 		 */
 		public static final List<String> SOUNDS = BuiltInRegistries.SOUND_EVENT.keySet()
 			.stream()
@@ -956,7 +953,6 @@ public class LStatements {
 			builder.append(' ').append(sanitize(value)).append(' ').append(sanitize(compare));
 		}
 		private void conditionSelect(Table builder) {
-			// 条件为纯按钮，点击展开选项列表，不带输入框
 			builder.add(new Option(
 				() -> op.name(),
 				v -> op = ConditionOp.valueOf(v),
@@ -964,7 +960,6 @@ public class LStatements {
 				name -> ConditionOp.valueOf(name).display(),
 				name -> Tipped.tipKeyOf(ConditionOp.class, name),
 				op == ConditionOp.always ? OP_W_LONG : OP_W,
-				// 条件列表三列排开
 				3,
 				false
 			));
@@ -981,7 +976,6 @@ public class LStatements {
 		}
 		@Override
 		public void build(Table builder) {
-			// 打印的值占满整行，输入框与卡片同宽
 			builder.field(() -> value, v -> value = v, Table.STRETCH);
 		}
 		@Override
@@ -1052,7 +1046,6 @@ public class LStatements {
 		}
 		@Override
 		public void build(Table builder) {
-			// 值占满整行，输入框与卡片同宽
 			builder.field(() -> value, v -> value = v, Table.STRETCH);
 		}
 		@Override
@@ -2160,7 +2153,6 @@ public class LStatements {
 		private void setType(String name) {
 			type = GraphicsType.valueOf(name);
 			switch (type) {
-				// 默认全 0 即全透明
 				case color -> p2 = "255";
 				case col -> x = "%ffffffff";
 				case image -> {

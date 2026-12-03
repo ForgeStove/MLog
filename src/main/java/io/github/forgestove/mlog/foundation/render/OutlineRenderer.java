@@ -197,7 +197,6 @@ public class OutlineRenderer {
 		var green = ARGB32.green(color) / 255F;
 		var blue = ARGB32.blue(color) / 255F;
 		var alpha = ARGB32.alpha(color) / 255F;
-		// 减去相机后转换至 pose 所属坐标系
 		for (var point : points)
 			planeVertex(
 				pose,

@@ -70,22 +70,15 @@ public class OptionPopupScreen extends ScrollableScreen {
 	private final List<OptionGroup> groups;
 	/** 每组的选项，构造时取好，{@code Supplier} 开销大（物品表上千条），不得放入每帧渲染。 */
 	private final List<List<String>> groupOptions;
-	/** 第二维即左侧文字分类，为空表示只有顶部一维。 */
 	private final List<OptionGroup> sideGroups;
 	private final List<List<String>> sideGroupOptions;
-	/** 是否显示搜索框，取自 {@link Picker#searchable()}。 */
 	private final boolean searchable;
-	/** 分组为左侧分类列，单组时无分类可列，仍按横排处理。 */
 	private final boolean sidebar;
-	/** 分类列与选项列之间显示试听列，仅侧栏模式下有意义。 */
 	private final boolean preview;
-	/** 分组按钮、试听按钮与选项格控件。 */
 	private final List<LogicCellButton> groupButtons = new ArrayList<>(), sideButtons = new ArrayList<>(), previews = new ArrayList<>(),
 		cells = new ArrayList<>();
-	/** 选项列与分类列各绑定一条滚动条（第 0/1 条），偏移、裁剪与命中都由网格处理。 */
 	private final ClippedCellGrid grid = new ClippedCellGrid(bar(0));
 	private final ClippedCellGrid groupGrid = new ClippedCellGrid(bar(1));
-	/** 每个选项所属的分类 label，供「全部」显示「分类/条目」。 */
 	private final Map<String, String> categoryByOption = new HashMap<>();
 	/** 正在试听的实例及其对应的选项名，再次点击同一行即停止。 */
 	private @Nullable SoundInstance previewing;
@@ -95,13 +88,10 @@ public class OptionPopupScreen extends ScrollableScreen {
 	private @Nullable LogicSearchBox search;
 	/** 首次 init 之前创建的格控件不直接登记，由 init 统一登记，此后新建的即时登记。 */
 	private boolean widgetsReady;
-	/** 尺寸与位置随分组重算，各组选项数与最宽项数量级相差很大，弹窗长宽随之变化。 */
 	private int colW, sidebarW, groupH = ROW_H, groupBarW;
 	private int x, y, width, height, visible;
 	private int selected, selectedSide;
-	/** 顶部与左侧所选分类的交集，搜索在它之上再做过滤。 */
 	private List<String> base;
-	/** 当前顶部种类下仍有内容的左侧分类下标，切换种类时重算。 */
 	private List<Integer> visibleSides = List.of();
 	private @Nullable Component hoveredTooltip;
 	public OptionPopupScreen(ProcessorScreen parent, Picker picker, Runnable onSelect) {
@@ -134,8 +124,6 @@ public class OptionPopupScreen extends ScrollableScreen {
 			if (label.isEmpty() || "all".equals(label)) continue;
 			for (var option : groupOptions.get(i)) categoryByOption.put(option, label);
 		}
-		// 第二维的选项已由调用方分好，单独缓存
-		// 空组不列出
 		var sideSources = new ArrayList<OptionGroup>();
 		var sideOptions = new ArrayList<List<String>>();
 		for (var group : picker.sideGroups) {
@@ -144,7 +132,6 @@ public class OptionPopupScreen extends ScrollableScreen {
 			sideSources.add(group);
 			sideOptions.add(options);
 		}
-		// 只有一个分类时没有可切换的内容，退化为单维
 		if (sideSources.size() > 1) {
 			sideGroups = List.copyOf(sideSources);
 			sideGroupOptions = List.copyOf(sideOptions);
@@ -169,7 +156,7 @@ public class OptionPopupScreen extends ScrollableScreen {
 				scrollbar.reset();
 				relayout();
 			});
-			// 恢复上次的搜索词。setValue 会走一遍 responder，filtered 随之算好
+			// 恢复上次的搜索词。setValue 会触发一遍 responder，filtered 随之算好
 			search.setValue(picker.lastQuery);
 		}
 		for (var i = 0; i < groups.size(); i++) addGroupButton(i);
@@ -185,7 +172,6 @@ public class OptionPopupScreen extends ScrollableScreen {
 		return options.stream().filter(option -> {
 			if (!option.startsWith("@")) return true;
 			var id = ResourceLocation.tryParse(option.substring(1));
-			// 物品/流体等非声音选项不受影响
 			if (id == null || !BuiltInRegistries.SOUND_EVENT.containsKey(id)) return true;
 			var event = manager.getSoundEvent(id);
 			return event != null && event.getWeight() > 0;
@@ -203,8 +189,6 @@ public class OptionPopupScreen extends ScrollableScreen {
 		}
 		return LOCALIZED.computeIfAbsent(
 			option, key -> {
-				// control 的属性名不带 @
-				// 未本地化的方块属性用原名参与搜索
 				if (AccessRegistry.isControl(key)) {
 					var controlKey = AccessRegistry.controlKey(key);
 					return Language.getInstance().has(controlKey)
@@ -213,7 +197,6 @@ public class OptionPopupScreen extends ScrollableScreen {
 				}
 				if (!key.startsWith("@")) return "";
 				var name = key.substring(1);
-				// 内置属性同样匹配本地化名，方块属性只有原名
 				var access = AccessRegistry.byName(name);
 				if (access != null) return access.blockProperty()
 					? name.toLowerCase(Locale.ROOT)
@@ -285,12 +268,10 @@ public class OptionPopupScreen extends ScrollableScreen {
 			base = top;
 			return;
 		}
-		// 只保留在当前种类下取得到内容的分类，避免点进去是一片空白
 		var topSet = new HashSet<>(top);
 		var visible = new ArrayList<Integer>();
 		for (var i = 0; i < sideGroupOptions.size(); i++)
 			if (sideGroupOptions.get(i).stream().anyMatch(topSet::contains)) visible.add(i);
-		// 原选中分类在新种类下没有内容时，退回第一个有内容的分类
 		if (!visible.contains(selectedSide)) selectedSide = visible.isEmpty() ? 0 : visible.getFirst();
 		visibleSides = List.copyOf(visible);
 		if (visible.isEmpty()) {
@@ -306,7 +287,6 @@ public class OptionPopupScreen extends ScrollableScreen {
 			filtered = base;
 			return;
 		}
-		// 注册名与本地化名均可匹配
 		filtered = base.stream()
 			.filter(option -> LogicMatcher.contains(option.toLowerCase(Locale.ROOT), query) || LogicMatcher.contains(
 				localized(option),
@@ -314,7 +294,7 @@ public class OptionPopupScreen extends ScrollableScreen {
 			))
 			.toList();
 	}
-	/** 具体分类只显示条目名，「全部」显示为「分类/条目」，分类名走本地化。 */
+	/** 具体分类只显示条目名，「全部」显示为「分类/条目」，分类名用本地化。 */
 	private String display(String option) {
 		var text = picker.display(option);
 		if (!sidebar) return text;
@@ -370,17 +350,13 @@ public class OptionPopupScreen extends ScrollableScreen {
 	}
 	/** 切换分组时要重算弹窗长宽，否则选项少的组会留出空白、滚动条比例失真。 */
 	private void relayout() {
-		// 分组按钮行与搜索行占的高度
 		var extra = headerH() + (searchable ? LogicSearchBox.HEIGHT + PAD : 0);
-		// 图标组宽度按图标算
-		// 文字组按整组选项算，不受过滤影响，否则搜出短名后弹窗收缩
 		if (iconGroup()) colW = ICON_W;
 		else {
 			var textW = 0;
 			for (var option : base) textW = Math.max(textW, LogicFont.width(LogicFont.text(display(option))));
 			colW = textW + CELL_PAD * 2;
 		}
-		// 分类列宽取最长的本地化组名
 		if (sidebar) {
 			sidebarW = 0;
 			for (var group : groups) sidebarW = Math.max(sidebarW, LogicFont.width(LogicFont.text(groupLabel(group))));
@@ -391,13 +367,9 @@ public class OptionPopupScreen extends ScrollableScreen {
 				sidebarW = Math.max(sidebarW, LogicFont.width(LogicFont.text(groupLabel(sideGroups.get(index)))));
 			sidebarW += CELL_PAD * 2;
 		}
-		// 至少显示一行
-		// 屏幕太矮时 Math.clamp 会因为上界小于下界而抛异常
 		var maxRows = Math.max(1, (parent.height - PAD * 2 - extra) / ROW_H);
 		visible = Math.clamp(Math.max(1, rows()), 1, maxRows);
 		var viewH = visible * ROW_H;
-		// 分类列放得下就撑到全部分类
-		// 超出屏幕高度时才启用独立滚动条
 		groupBarW = 0;
 		var sideColumn = sidebar || hasSide();
 		if (sideColumn) {
@@ -410,35 +382,27 @@ public class OptionPopupScreen extends ScrollableScreen {
 				groupBarW = ScrollBar.WIDTH;
 			}
 		}
-		// 滚动条的留位按整组计算，不受过滤结果影响，否则宽度仍会跳动
 		var scrollable = rowsFull() > visible;
 		var sideW = sideColumn ? sidebarW + groupBarW + PAD : 0;
-		// 试听列夹在分类列与选项列之间，滚动条仍按整组计算
 		var previewW = preview ? PREVIEW_W + PAD : 0;
 		var baseW = colW * cols() + sideW + previewW + PAD * 2 + (scrollable ? ScrollBar.WIDTH : 0);
-		// 顶部横排的分类按钮各占一份
-		// 文字分类按名字宽度留位
 		var minW = 0;
 		if (!sidebar && groups.size() > 1) {
 			for (var group : groups)
 				minW += Math.max(GROUP_BTN_W, LogicFont.width(LogicFont.text(groupLabel(group))) + CELL_PAD * 2);
 			minW += PAD * 2;
 		}
-		// 不滚动时不为滚动条留位，否则右侧会多出一条空档
 		width = Math.clamp(baseW, Math.min(minW, parent.width), parent.width);
 		height = viewH + PAD * 2 + extra;
-		// 以触发它的按钮为中心，越出屏幕时钳回屏内
 		var centerX = picker.anchorCenter();
 		var centerY = picker.y + ParamElement.SIZE / 2;
 		x = Math.clamp(centerX - width / 2, 0, Math.max(0, parent.width - width));
 		y = Math.clamp(centerY - height / 2, 0, Math.max(0, parent.height - height));
 		var contentW = width - PAD * 2 - sideW - previewW - (scrollable ? ScrollBar.WIDTH : 0);
-		// 文字组按内容区宽度均分列宽，任意列数都能占满，不在右侧留空
 		if (!sidebar && !iconGroup()) colW = Math.max(colW, contentW / cols());
 		grid.area(x + PAD + sideW + previewW, listTop(), contentW, viewH, barX(), colW, rows() * ROW_H);
 		if (sideColumn) {
 			groupGrid.area(x + PAD, listTop(), sidebarW, viewH, x + PAD + sidebarW, sidebarW, sideCount() * groupH);
-			// 滚轮在整列分类上都能滚，不必对着细条
 			bar(1).wheelArea(x + PAD, listTop(), sidebarW + groupBarW, viewH);
 			bar(1).step(viewH * ScrollBar.WHEEL_RATIO);
 		}
@@ -467,13 +431,11 @@ public class OptionPopupScreen extends ScrollableScreen {
 		else if (hovered) gui.fill(px, py, px + pw, py + ph, LogicColors.HOVER);
 		var playing = option.equals(previewed) && previewing != null && ClientUtil.mc.getSoundManager().isActive(previewing);
 		var icon = playing ? LogicIcons.PAUSE : LogicIcons.PLAY;
-		// 整数除会截断，宽高差为奇数时向左偏一像素
-		// 按中心取整
 		icon.render(gui, Math.round(px + pw / 2F - icon.width() / 2F), LogicIcons.centerY(py, ph), LogicColors.TEXT);
 	}
 	/**
 	 * 点同一行停止，点别的行换曲。
-	 * 试听走 UI 通道，不影响 {@code playmusic} 的音乐状态。
+	 * 试听使用 UI 通道，不影响 {@code playmusic} 的音乐状态。
 	 */
 	private void pressPreview(int row) {
 		var option = optionAt(row * cols());
@@ -500,7 +462,6 @@ public class OptionPopupScreen extends ScrollableScreen {
 		var index = firstRow() * cols() + slot;
 		return index < filtered.size() ? filtered.get(index) : null;
 	}
-	/** 首可见行，行高固定，直接由滚动量算出。 */
 	private int firstRow() {
 		return Math.clamp((int) (scrollbar.scroll() / ROW_H), 0, Math.max(0, rows() - visible));
 	}
@@ -521,17 +482,13 @@ public class OptionPopupScreen extends ScrollableScreen {
 			LogicCursor.setHand();
 			hoveredTooltip = hoverName(option);
 		}
-		// 选中与按下均绘制强调色底，悬停绘制灰底
-		// 流体组例外，高亮改画在图标之上
 		var isCurrent = option.equals(picker.get.get());
 		var active = isCurrent || pressed;
 		var highlight = active ? LogicColors.ACCENT : LogicColors.HOVER;
 		var liquid = liquidGroup();
 		if (!liquid && (active || hovered)) gui.fill(ox, oy, ox + colW, oy + ROW_H, highlight);
-		// 物品/流体只绘制图标，其余组绘制文字
 		if (!renderIcon(gui, option, ox + (colW - ICON_W) / 2, oy))
 			LogicFont.drawOutlinedCentered(gui, LogicFont.text(display(option)), ox + colW / 2, oy + (ROW_H - 8) / 2, LogicColors.TEXT);
-			// 流体贴图整块不透明，绘制在底层的高亮会被遮挡，改为叠在其上的一层边框
 		else if (liquid && (active || hovered)) outline(gui, ox, oy, colW, ROW_H, 1, highlight);
 	}
 	/** 按当前尺寸定位分组按钮，并为可见行补足选项格。 */
@@ -544,7 +501,6 @@ public class OptionPopupScreen extends ScrollableScreen {
 			var show = groups.size() > 1;
 			button.visible = show;
 			button.active = show;
-			// 侧栏的定位、偏移与裁剪都交给 groupGrid
 			if (sidebar) continue;
 			var left = Math.round(i * (float) avail / count);
 			var right = Math.round((i + 1) * (float) avail / count);
@@ -558,7 +514,6 @@ public class OptionPopupScreen extends ScrollableScreen {
 			for (var button : groupButtons) rows.add(new CellRow(ROW_H, List.of(button)));
 			groupGrid.rows(rows);
 		} else if (!sideGroups.isEmpty()) {
-			// 内容为空分类的按钮直接隐藏，也不进网格
 			var rows = new ArrayList<Row>();
 			for (var i = 0; i < sideButtons.size(); i++) {
 				var button = sideButtons.get(i);
@@ -593,10 +548,6 @@ public class OptionPopupScreen extends ScrollableScreen {
 			button.setHeight(ROW_H);
 		}
 	}
-	/**
-	 * 分组按钮，侧栏为整行分类名，横排为图标。
-	 * 选中或按下均高亮，悬停绘制灰底。
-	 */
 	private void renderGroup(LogicCellButton cell, int index, GuiGraphics gui, boolean hovered, boolean pressed) {
 		var gx = cell.getX();
 		var gy = cell.getY();
@@ -610,14 +561,12 @@ public class OptionPopupScreen extends ScrollableScreen {
 			LogicFont.drawOutlinedCentered(gui, LogicFont.text(groupLabel(groups.get(index))), gx + gw / 2, gy + (gh - 8) / 2, LogicColors.TEXT);
 			return;
 		}
-		// 不绘制 WHITE_PANE，其边距 12 在 20 高按钮上仅 0.33 倍，白边不可见
 		if (active) outline(gui, gx, gy, gw, GROUP_H, GROUP_BORDER, LogicColors.ACCENT);
 		else if (hovered) gui.fill(gx, gy, gx + gw, gy + GROUP_H, LogicColors.HOVER);
 		var icon = iconOf(groups.get(index).icon());
 		if (icon != null) icon.render(gui, Math.round(gx + gw / 2F - icon.width() / 2F), LogicIcons.centerY(gy, GROUP_H), LogicColors.TEXT);
 		else LogicFont.drawOutlinedCentered(gui, LogicFont.text(groupLabel(groups.get(index))), gx + gw / 2, gy + (GROUP_H - 8) / 2, LogicColors.TEXT);
 	}
-	/** 双维的左侧分类，整行分类名，选中或按下均高亮，悬停绘制灰底。 */
 	private void renderSide(LogicCellButton cell, int index, GuiGraphics gui, boolean hovered, boolean pressed) {
 		var gx = cell.getX();
 		var gy = cell.getY();
@@ -646,7 +595,6 @@ public class OptionPopupScreen extends ScrollableScreen {
 	private int rowsFull() {
 		return (base.size() + cols() - 1) / cols();
 	}
-	/** 分组时由组自定，否则用 {@link Picker#cols()}，上限要按整组选项数限制。 */
 	private int cols() {
 		var want = groups.isEmpty() ? picker.cols() : groups.get(selected).cols();
 		return Math.clamp(want, 1, Math.max(1, base.size()));
@@ -654,7 +602,6 @@ public class OptionPopupScreen extends ScrollableScreen {
 	private int searchY() {
 		return y + PAD + headerH();
 	}
-	/** 流体贴图整块不透明，绘制在底层的高亮会被遮挡，故高亮画法与其余组不同。 */
 	private boolean liquidGroup() {
 		return !groups.isEmpty() && "liquid".equals(groups.get(selected).icon());
 	}
@@ -684,10 +631,9 @@ public class OptionPopupScreen extends ScrollableScreen {
 		renderScrollbars(gui, mouseX, mouseY, partialTick);
 		LogicTooltip.render(gui, hoveredTooltip, mouseX, mouseY, parent.width, parent.height);
 	}
-	/** 关闭后回到编辑器，不走 {@code Screen} 默认的弹出界面栈。 */
+	/** 关闭后回到编辑器，不进入 {@code Screen} 默认的弹出界面栈。 */
 	@Override
 	public void onClose() {
-		// 记录本次的浏览状态，下次打开时恢复
 		picker.lastGroup = selected;
 		picker.lastSideGroup = selectedSide;
 		picker.lastScroll = scrollbar.scroll();
@@ -787,12 +733,9 @@ public class OptionPopupScreen extends ScrollableScreen {
 	private @Nullable Component hoverName(String option) {
 		var tip = enumTip(option);
 		if (tip != null) return tip;
-		// control 的属性名不带 @，属于白名单键
 		if (AccessRegistry.isControl(option)) return LogicFont.tip(AccessRegistry.controlTipKey(option));
 		if (!option.startsWith("@")) return null;
 		var name = option.substring(1);
-		// 内置属性返回说明文案而非列表中的名字，后者已显示在按钮上
-		// 方块属性没有说明
 		var access = AccessRegistry.byName(name);
 		if (access != null) return access.blockProperty() ? null : LogicFont.tip(access.tipKey());
 		if (!iconGroup()) return null;
@@ -808,7 +751,6 @@ public class OptionPopupScreen extends ScrollableScreen {
 		if (BuiltInRegistries.FLUID.containsKey(id)) return onLogicFont(new FluidStack(BuiltInRegistries.FLUID.get(id), 1).getHoverName());
 		return null;
 	}
-	/** 归属由字段指明（见 {@code Table#option}），未编写说明者不显示提示。 */
 	private @Nullable Component enumTip(String option) {
 		var key = picker.tipKey(option);
 		return key == null ? null : LogicFont.tip(key);
@@ -834,7 +776,6 @@ public class OptionPopupScreen extends ScrollableScreen {
 		relayout();
 		LogicSounds.button();
 	}
-	/** 切换左侧分类只影响交集，行数与宽度都要重算。 */
 	private void switchSide(int side) {
 		if (!visibleSides.contains(side)) return;
 		stopPreview();

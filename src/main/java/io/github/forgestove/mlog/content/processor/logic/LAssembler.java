@@ -25,7 +25,6 @@ public class LAssembler {
 	 */
 	public int index;
 	public LAssembler() {
-		// 必须是数值变量
 		putVar("@counter").isobj = false;
 	}
 	public static LAssembler assemble(

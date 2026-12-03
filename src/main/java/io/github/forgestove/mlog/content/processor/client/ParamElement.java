@@ -28,13 +28,11 @@ public abstract class ParamElement {
 	public static final int PAD = 4;
 	public int x, y;
 	protected int color = LogicColors.TEXT;
-	/** 宽度由所在行剩余空间决定，而非自身固定。 */
 	public boolean stretch() {
 		return false;
 	}
 	public void setWidth(int width) {}
 	public abstract void render(GuiGraphics gui, int mouseX, int mouseY);
-	/** 同步外部改动的值，被聚焦的输入框除外。 */
 	public void sync() {}
 	public void unfocus() {}
 	public void setPosition(int x, int y) {
@@ -104,13 +102,11 @@ public abstract class ParamElement {
 			this.color = color;
 			stretch = width < 0;
 			this.width = stretch ? 0 : width;
-			// 弹性字段宽度布局后才定，故先给大值
 			// 按 0 宽算会把显示起点推到文本末尾且此后不再重算
 			box = new LogicEditBox(stretch ? PLACEHOLDER_W : this.width, LogicFont.LINE_H, Component.empty());
 			box.setBordered(false);
 			box.setMaxLength(64);
 			box.setAccent(color);
-			// 下划线随输入框绘制并复用 accent 色
 			box.setUnderlined(true);
 			box.setValue(get.get());
 			box.setResponder(set);
@@ -154,11 +150,9 @@ public abstract class ParamElement {
 		public void collectWidgets(List<GuiEventListener> out) {
 			out.add(box);
 		}
-		/** 供 {@link FieldButton} 关闭输入框内置的下划线，改由整个控件统一绘制。 */
 		public void setUnderlined(boolean enabled) {
 			box.setUnderlined(enabled);
 		}
-		/** 只画输入框本身、不含底条，供与右侧按钮共用底条的 {@link Select} 使用。 */
 		public void renderBox(GuiGraphics gui, int mouseX, int mouseY) {
 			box.render(gui, mouseX, mouseY, 0F);
 		}
@@ -169,9 +163,7 @@ public abstract class ParamElement {
 		public final Supplier<List<String>> options;
 		/** 为空表示只有一组，即 {@link #options}。 */
 		public final List<OptionGroup> groups;
-		/** 分组为左侧分类列而非顶部横排。 */
 		public final boolean sidebar;
-		/** 分类列与选项列之间补一列试听按钮。 */
 		public final boolean preview;
 		private final @Nullable Function<String, String> display;
 		/**
@@ -236,7 +228,6 @@ public abstract class ParamElement {
 		) {
 			super(get, set, groups.getFirst().options(), groups, display, width, color, canvas, sidebar, preview);
 		}
-		/** 双维分组，顶部为 {@code groups}，左侧为 {@code sideGroups}。 */
 		public Select(
 			Supplier<String> get,
 			Consumer<String> set,
@@ -251,7 +242,7 @@ public abstract class ParamElement {
 			this.sideGroups = sideGroups;
 		}
 	}
-	/** 按钮行为由子类决定，铅笔绘制与左右半判定在此统一实现。 */
+	/** 按钮行为由子类决定，铅笔绘制与左右半判定在此统一处理。 */
 	public abstract static class FieldButton extends Picker {
 		/** 图标字号为全局（{@code icons.json} 的 {@code size}），故铅笔单独缩放。 */
 		private static final float PENCIL_W = 6;
@@ -371,7 +362,6 @@ public abstract class ParamElement {
 		) {
 			this(get, set, options, List.of(), display, tipKey, width, color, cols, search, canvas, false, false);
 		}
-		/** 分组列表版，分类与侧栏行为同 {@code Select}，但控件是整块按钮，不能手动输入。 */
 		public Option(
 			Supplier<String> get,
 			Consumer<String> set,
@@ -436,7 +426,6 @@ public abstract class ParamElement {
 			return tipKey == null ? null : tipKey.apply(name);
 		}
 		private void renderButton(GuiGraphics gui, boolean hovered) {
-			// 先绘底条再叠悬停底色，会连同底条一并遮挡
 			var textY = renderUnderline(gui, width);
 			if (hovered) {
 				LogicCursor.setHand();
@@ -469,7 +458,6 @@ public abstract class ParamElement {
 			super(get, set, () -> SenseNames.PARTICLES, SenseNames::display, null, width, color, 1, false, canvas);
 		}
 	}
-	/** 由画布负责拖拽连线。 */
 	public static class Node extends ParamElement {
 		/** 三角尖端相对图标边长的位置。 */
 		public static final float TIP = 0.89F;
@@ -503,7 +491,6 @@ public abstract class ParamElement {
 		}
 		@Override
 		public void render(GuiGraphics gui, int mouseX, int mouseY) {
-			// 图标是正方形，宽高要一致，否则会被压扁
 			var over = isOver(mouseX, mouseY);
 			if (over) LogicCursor.setHand();
 			LogicGuiTextures.LOGIC_NODE.renderTinted(gui, x + ICON_X, y + INSET, ICON, ICON, over ? LogicColors.PLACE : LogicColors.TEXT);

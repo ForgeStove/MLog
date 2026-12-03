@@ -51,7 +51,6 @@ public class SimplexNoise {
 	private static int floor(double x) {
 		return x > 0 ? (int) x : (int) x - 1;
 	}
-	/** 落在衰减半径之外则为 0。 */
 	private static double corner(int gradient, double x, double y) {
 		var t = 0.5 - x * x - y * y;
 		if (t < 0) return 0;

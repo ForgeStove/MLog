@@ -63,14 +63,9 @@ public class LogicEditBox extends EditBox implements Clippable {
 	private static Font metricsFont() {
 		return METRICS_FONT;
 	}
-	/** 每段文本都要带界面字体样式，否则会退回默认字体。 */
 	private static FormattedCharSequence format(String text, int offset) {
 		return FormattedCharSequence.forward(text, Style.EMPTY.withFont(LogicFont.ID));
 	}
-	/**
-	 * 逐字绘制的精确推进量。
-	 * {@code Font.width} 向上取整，光标会偏右。
-	 */
 	private static float advance(Font font, String text) {
 		return font.getSplitter().stringWidth(format(text, 0));
 	}
@@ -79,7 +74,6 @@ public class LogicEditBox extends EditBox implements Clippable {
 		setFormatter(LogicEditBox::format);
 		setTextShadow(false);
 	}
-	/** 主题色同时调制光标、选中底与下划线。 */
 	public void setAccent(int color) {
 		accent = color | 0xFF000000;
 	}
@@ -89,7 +83,6 @@ public class LogicEditBox extends EditBox implements Clippable {
 	public void setUnderlined(boolean enabled) {
 		underlined = enabled;
 	}
-	/** responder 是输入、删除、粘贴等文本变化的共同出口，历史在此收集。 */
 	@Override
 	public void setResponder(Consumer<String> responder) {
 		super.setResponder(value -> {
@@ -108,11 +101,6 @@ public class LogicEditBox extends EditBox implements Clippable {
 		}
 		lastValue = getValue();
 	}
-	/**
-	 * 原版插入时按聊天字符过滤，{@code §} 会被丢弃。
-	 * 这里的文本不是聊天消息，除控制字符外一律保留。
-	 * 同时不走原版过滤路径，历史记录在此补写。
-	 */
 	@Override
 	public void insertText(String text) {
 		if (!canConsumeInput()) return;
@@ -122,13 +110,11 @@ public class LogicEditBox extends EditBox implements Clippable {
 		var clean = new StringBuilder(text.length());
 		text.codePoints().filter(cp -> cp >= ' ' && cp != 127).forEach(clean::appendCodePoint);
 		var inserted = clean.toString();
-		// 空串用于删除选区，只有既无选区又无可插入内容时才无事可做
 		if (inserted.isEmpty() && start == end) return;
 		var room = maxLengthValue - (value.length() - (end - start));
 		if (room <= 0) return;
 		if (inserted.length() > room) {
 			inserted = inserted.substring(0, room);
-			// 截断点落在代理对中间时整体丢弃该字符
 			if (Character.isHighSurrogate(inserted.charAt(inserted.length() - 1))) inserted = inserted.substring(0, inserted.length() - 1);
 			if (inserted.isEmpty()) return;
 		}
@@ -188,10 +174,8 @@ public class LogicEditBox extends EditBox implements Clippable {
 		var text = font.plainSubstrByWidth(value.substring(displayPos), getInnerWidth());
 		var valid = cursor >= 0 && cursor <= text.length();
 		var x = getX() + INSET;
-		// 文字在控件高度内垂直居中，控件可占满整行以便点击
 		var y = getY() + (getHeight() - LogicFont.LINE_H) / 2;
 		var highlight = Mth.clamp(highlightPos - displayPos, 0, text.length());
-		// 光标画在字符边界左侧一列
 		var cursorX = x + (int) advance(font, text.substring(0, Math.clamp(cursor, 0, text.length())));
 		// 选中底色要先画，否则会遮住文字
 		if (highlight != cursor) {
@@ -274,7 +258,6 @@ public class LogicEditBox extends EditBox implements Clippable {
 		tapCount = (tapCount + 1) % 4;
 		lastTap = now;
 		switch (tapCount) {
-			// 双击选词、三击全选，第四次点击恢复为普通定位
 			case 2 -> {
 				var word = wordAt(index);
 				setCursorPosition(word[1]);
@@ -321,7 +304,6 @@ public class LogicEditBox extends EditBox implements Clippable {
 	private int cursorIndexAt(double relativeX) {
 		var font = metricsFont();
 		var value = getValue();
-		// 文本超出宽度时会滚动，定位时要把 displayPos 算进去
 		var start = displayPos;
 		for (var i = start; i < value.length(); i++) {
 			var left = advance(font, value.substring(start, i));

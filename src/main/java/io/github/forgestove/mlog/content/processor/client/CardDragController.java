@@ -27,7 +27,6 @@ public class CardDragController {
 		dragging.x = (int) mouseX - offsetX;
 		dragging.y = (int) mouseY - offsetY;
 	}
-	/** @return 未处于拖拽时返回 {@code false}。 */
 	public boolean end() {
 		var moved = dragging;
 		if (moved == null) return false;

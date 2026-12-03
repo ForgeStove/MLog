@@ -160,7 +160,6 @@ public class LogicFont {
 		var part = Component.literal(text);
 		return color == null ? part : part.withStyle(style -> style.withColor(color));
 	}
-	/** 不启用原版默认阴影。 */
 	public static void draw(GuiGraphics gui, Component text, int x, int y, int color) {
 		gui.drawString(ClientUtil.mc.font, text, x, y, color, false);
 	}
@@ -183,7 +182,6 @@ public class LogicFont {
 	public static int width(Component text) {
 		return ClientUtil.mc.font.width(text.getVisualOrderText());
 	}
-	/** 宽度超出可用区域时左右往返滚动，否则居中显示。 */
 	public static void drawScrollingCentered(GuiGraphics gui, Component text, int left, int right, int y, int color) {
 		var width = width(text);
 		var available = Math.max(0, right - left);
@@ -210,7 +208,6 @@ public class LogicFont {
 		drawOutlined(gui, text, centeredX(text, centerX), y, color);
 		pose.popPose();
 	}
-	/** 膨胀字形包含描边与正文，一次绘制完成。 */
 	public static void drawOutlined(GuiGraphics gui, Component text, int x, int y, int color) {
 		gui.drawString(ClientUtil.mc.font, outlineShift(text), x, y, color, false);
 	}

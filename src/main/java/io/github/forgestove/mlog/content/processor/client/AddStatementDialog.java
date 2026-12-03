@@ -27,9 +27,7 @@ import java.util.Locale;
 public class AddStatementDialog extends LogicDialogScreen {
 	/** 按钮尺寸与列数，按行高 40→16 的 0.4 比例折算，每行三个。 */
 	private static final int ITEM_W = 52, ITEM_H = 20, COLS = 3;
-	/** 语句按钮之间不留行距，一行高即一个 {@link #ITEM_H}。 */
 	private static final int HEADER_H = 16;
-	/** 搜索框的最小宽度。 */
 	private static final int SEARCH_MIN_W = 60;
 	/** 分类行右端的内缩，5 单位按 0.4 折算。 */
 	private static final int HEADER_PAD = 2;
@@ -44,7 +42,6 @@ public class AddStatementDialog extends LogicDialogScreen {
 	private static final int ICON_SHIFT_X = 3, ICON_SHIFT_Y = 3;
 	private final int insertAt;
 	private final List<EntryRow> rows = new ArrayList<>();
-	/** 语句格控件，与 {@link #rows} 中的条目一一对应。 */
 	private final List<LogicCellButton> cells = new ArrayList<>();
 	private final ClippedCellGrid grid = new ClippedCellGrid(scrollbar);
 	/** 由 {@link #renderItem} 记下，列表画完再统一出提示。 */
@@ -86,13 +83,11 @@ public class AddStatementDialog extends LogicDialogScreen {
 	private int viewWidth() {
 		return Math.max(columns() * ITEM_W, SEARCH_MIN_W);
 	}
-	/** 各行实际用到的最大列数。 */
 	private int columns() {
 		var columns = 0;
 		for (var row : rows) if (row.header() == null) columns = Math.max(columns, row.items().size());
 		return columns;
 	}
-	/** 分类标题与语句行的总高。 */
 	private int contentHeight() {
 		var height = 0;
 		for (var row : rows) height += row.header() == null ? ITEM_H : HEADER_H;
@@ -123,7 +118,6 @@ public class AddStatementDialog extends LogicDialogScreen {
 		var available = contentBottom() - contentTop();
 		frameHeight = Math.min(PAD + LogicSearchBox.HEIGHT + PAD + rowsHeight + frameInset(), available);
 		frameTop = contentTop() + (available - frameHeight) / 2;
-		// 宽度变化后搜索框按内容区重新定位
 		search.layout(contentLeft() + PAD, frameTop + PAD, contentRight() - PAD);
 		grid.area(contentLeft() + PAD, listTop(), viewWidth(), listHeight(), barX(), ITEM_W, rowsHeight);
 		scrollbar.reset();
@@ -174,10 +168,9 @@ public class AddStatementDialog extends LogicDialogScreen {
 	@Override
 	public void render(GuiGraphics gui, int mouseX, int mouseY, float partialTick) {
 		scrollbar.update();
-		// 不得走 super.render，控件会画在面板之前而被遮挡
+		// 不能调用 super.render，控件会画在面板之前而被遮挡
 		renderBackground(gui, mouseX, mouseY, partialTick);
 		renderPanel(gui);
-		// 内容和搜索框同处一个按钮纹理的框里
 		renderContentFrame(gui, frameTop, frameHeight);
 		hoveredTip = null;
 		grid.render(gui, mouseX, mouseY, partialTick);
@@ -188,7 +181,6 @@ public class AddStatementDialog extends LogicDialogScreen {
 	}
 	@Override
 	public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
-		// 回车插入第一个匹配项
 		if (keyCode == GLFW.GLFW_KEY_ENTER || keyCode == GLFW.GLFW_KEY_KP_ENTER) {
 			for (var row : rows) {
 				if (row.header() != null || row.items().isEmpty()) continue;
@@ -203,7 +195,6 @@ public class AddStatementDialog extends LogicDialogScreen {
 	protected void init() {
 		super.init();
 		addBottomButtons(new BottomButton("gui.back", LogicIcons.BACK, b -> onClose()));
-		// 搜索框作为控件，键盘输入交给原版处理
 		search = new LogicSearchBox();
 		search.setResponder(text -> rebuildRows());
 		addRenderableWidget(search);
@@ -226,7 +217,6 @@ public class AddStatementDialog extends LogicDialogScreen {
 			x = iconX + icon.width(ICON_SCALE) + ICON_GAP;
 		}
 		LogicFont.draw(gui, text, x, y + 4, LogicColors.DARKISH);
-		// 说明挂在分类名上
 		if (mouseX >= x && mouseX < x + LogicFont.width(text) && mouseY >= y && mouseY < y + HEADER_H)
 			hoveredTip = category.descriptionKey();
 		var barX = x + LogicFont.width(text) + BAR_GAP;
@@ -240,7 +230,6 @@ public class AddStatementDialog extends LogicDialogScreen {
 		var y = button.getY();
 		if (hovered) {
 			LogicCursor.setHand();
-			// 无说明文本的语句不显示提示
 			if (Language.getInstance().has(entry.tipKey())) hoveredTip = entry.tipKey();
 		}
 		gui.fill(x, y, x + ITEM_W, y + ITEM_H, hovered ? LogicColors.FLAT_OVER : 0xFF000000);
@@ -249,7 +238,6 @@ public class AddStatementDialog extends LogicDialogScreen {
 	@Override
 	public boolean mouseClicked(double mouseX, double mouseY, int button) {
 		var handled = super.mouseClicked(mouseX, mouseY, button);
-		// 点内容区空白处时收起搜索框焦点，避免光标持续闪烁
 		if (!handled && mouseY >= contentTop() && mouseY < contentBottom() && !search.isMouseOver(mouseX, mouseY)) setFocused(null);
 		return handled;
 	}

@@ -34,8 +34,6 @@ public class LogicTooltip {
 	 */
 	public static void render(GuiGraphics gui, @Nullable Component text, int mouseX, int mouseY, int boundW, int boundH) {
 		if (text != null) {
-			// 更换提示即重置进度并定下锚点
-			// 同一提示显示期间锚点不动
 			if (LogicTooltip.text == null || !text.getString().equals(LogicTooltip.text.getString())) {
 				progress = 0;
 				LogicTooltip.mouseX = mouseX;
@@ -67,18 +65,14 @@ public class LogicTooltip {
 		return !parentRendering;
 	}
 	private static void draw(GuiGraphics gui, Component text, float eased) {
-		// 换行由文本自身给定，不做自动折行
 		var lines = text.getString().split("\n", -1);
 		var w = 0;
 		for (var line : lines) w = Math.max(w, LogicFont.width(LogicFont.rich(line)));
 		w += PAD * 2;
 		var h = lines.length * LINE_H + PAD * 2;
-		// 优先放指针右下
-		// 下方放不下就翻到右上
 		var tx = mouseX + OFFSET_X;
 		var ty = mouseY + OFFSET_Y;
 		if (ty + h > boundH - EDGE) ty = mouseY - OFFSET_Y - h;
-		// 越出活动范围即钳回
 		tx = Math.max(tx, EDGE);
 		tx = Math.min(tx, boundW - EDGE - w);
 		ty = Math.min(ty, boundH - EDGE - h);
@@ -87,7 +81,6 @@ public class LogicTooltip {
 		var pose = gui.pose();
 		pose.pushPose();
 		pose.translate(0F, 0F, Z);
-		// 缩放以鼠标点为轴，提示位置按鼠标点计算
 		pose.translate(mouseX, mouseY, 0F);
 		pose.scale(scale, scale, 1F);
 		pose.translate(-mouseX, -mouseY, 0F);

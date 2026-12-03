@@ -47,7 +47,6 @@ public class StatementCard {
 	private static final int THIN_H = 17;
 	private final List<ParamElement> elements = new ArrayList<>();
 	private final CanvasActions canvas;
-	/** 头部三个按钮，按 {@link HeaderAction} 序排列。 */
 	private final LogicCellButton[] headerButtons = new LogicCellButton[HeaderAction.values().length];
 	/** 头部栏的拖拽区，排在子控件之后以使头部按钮优先。 */
 	private final LogicDragHandle dragHandle;
@@ -56,7 +55,6 @@ public class StatementCard {
 	public int x, y, width = 100, height;
 	/** 未压缩高度，仅用于计算九宫格边框粗细，压缩后的卡片边框不随之变细。 */
 	private int fullH;
-	/** 算子等参数变化会改变布局，置位后在下次布局时重建元素。 */
 	private boolean dirty = true;
 	/** 参数元素断成的行，宽度与元素均未变化时复用，见 {@link #measure(int)}。 */
 	private List<List<ParamElement>> rows = List.of();
@@ -105,7 +103,6 @@ public class StatementCard {
 	public void invalidate() {
 		dirty = true;
 	}
-	/** 不是 {@code jump} 语句时返回 {@code null}。 */
 	public @Nullable Node node() {
 		for (var element : elements) if (element instanceof Node node) return node;
 		return null;
@@ -113,7 +110,6 @@ public class StatementCard {
 	/** 序号与跳转目标定下后由画布调用。 */
 	public void refreshHeader() {
 		var name = LogicFont.text(statement.nameKey());
-		// jump 在标题后接上跳转目标
 		header = statement instanceof JumpStatement jump && jump.dest != null ? name.copy().append(" -> " + jump.destIndex) : name;
 		address = LogicFont.literal(String.valueOf(index));
 		addressWidth = ClientUtil.mc.font.width(address);
@@ -151,7 +147,6 @@ public class StatementCard {
 			rowsWidth = width;
 		}
 		var contentH = HEADER_H + PAD * 2 + rows.size() * ParamElement.SIZE + Math.max(0, rows.size() - 1) * GAP;
-		// 按长宽比撑开
 		// 参数行过多时以内容为准，避免被裁掉
 		fullH = Math.max(contentH, Math.round(width / ASPECT));
 		// 参数区为空的语句（{@code end} / {@code stop} / 无法解析的占位）使用窄卡片，不按长宽比撑开
