@@ -1,5 +1,6 @@
 package io.github.forgestove.mlog.logic;
 import io.github.forgestove.mlog.core.Mods;
+import io.github.forgestove.mlog.core.lang.MLogLang;
 
 import java.util.Locale;
 public interface LAccess {
@@ -23,7 +24,7 @@ public interface LAccess {
 		return false;
 	}
 	default String key() {
-		return "mlog.access." + name().toLowerCase(Locale.ROOT);
+		return MLogLang.key("access." + name().toLowerCase(Locale.ROOT));
 	}
 	default String tipKey() {
 		return key() + ".tip";

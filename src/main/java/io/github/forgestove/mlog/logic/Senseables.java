@@ -99,7 +99,7 @@ public class Senseables {
 		};
 	}
 	/**
-	 * 取值按可选值下标回绕。
+	 * 取值对候选值的个数取余。
 	 * 无该属性或无候选值返回 {@code false}。
 	 */
 	public static boolean setProperty(Level level, BlockPos pos, BlockState state, String name, double value) {
@@ -227,7 +227,7 @@ public class Senseables {
 			// redstone 非方块状态，写入虚拟源表表示该坐标应被多少红石充能，由 Mixin 参与信号判定
 			if (REDSTONE.equals(access)) {
 				if (!(level instanceof ServerLevel serverLevel) || owner == null) return false;
-				// 红石强度范围是 0 到 15，越界时按属性下标的同一套规则回绕
+				// 红石强度是 0 到 15，超出时对 16 取余
 				var strength = Math.floorMod((int) value.num(), 16);
 				// 未指定方向时六个面都接入信号源，指定方向时只接入该面
 				return face == null

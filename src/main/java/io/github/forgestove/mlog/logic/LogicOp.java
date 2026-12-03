@@ -1,5 +1,5 @@
 package io.github.forgestove.mlog.logic;
-import net.minecraft.locale.Language;
+import io.github.forgestove.mlog.core.lang.MLogLang;
 
 import java.util.Arrays;
 import java.util.HashMap;
@@ -100,14 +100,14 @@ public enum LogicOp implements Tipped {
 		return d > 180 ? d - 360 : d < -180 ? d + 360 : d;
 	}
 	public String display() {
-		return Language.getInstance().has(key()) ? key() : symbol;
+		return MLogLang.exists(key()) ? key() : symbol;
 	}
 	/**
 	 * 枚举键。
 	 * 显示名可能只是符号，故与 {@link #display()} 分开。
 	 */
 	public String key() {
-		return "mlog.enum.op." + name().toLowerCase(Locale.ROOT);
+		return MLogLang.key("enum.op." + name().toLowerCase(Locale.ROOT));
 	}
 	/** 语言文件只给容易混淆的算子提供名称。 */
 	@Override

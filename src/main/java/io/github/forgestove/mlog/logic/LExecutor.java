@@ -64,17 +64,12 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.WeakHashMap;
-/**
- * 不含队伍等概念。
- * 单位指世界中可绑定的生物实体。
- */
 public class LExecutor {
 	public static final int MAX_INSTRUCTIONS = 1000;
 	public static final int MAX_TEXT_BUFFER = 400;
 	/** 超过上限的部分会被丢弃。 */
 	public static final int MAX_GRAPHICS_BUFFER = 256;
-	/** 面操作数取 0 到 5，其他值按未指定处理。 */
-	private static final int FACES = 6;
+	public static final int FACES = Direction.values().length;
 	/** 单条 {@code effect} 语句的粒子数量上限。 */
 	private static final int MAX_PARTICLES = 64;
 	/** 单次爆炸的半径上限。 */
@@ -83,24 +78,19 @@ public class LExecutor {
 	public final StringBuilder textBuffer = new StringBuilder();
 	/** 绘制缓冲区由 {@code drawflush} 取走并清空。 */
 	public final List<DrawCmd> graphicsBuffer = new ArrayList<>();
-	/** 每种实体类型的轮换下标，供 {@code ubind} 依次切换目标。 */
 	public final Map<EntityType<?>, Integer> bindIndex = new HashMap<>();
 	private final Map<String, LVar> varIndex = new HashMap<>();
 	public LInstruction[] instructions = {};
-	/** {@code vars} 排除数字常量和内置变量。 */
 	public LVar[] vars = {};
 	public LVar counter, thisv, ipt, unit, queries, linksVar;
-	/** 由 {@code @ipt} 的初值定下，{@code setrate} 的取值以此为界。 */
 	public int iptLimit;
-	/** {@code links} 由 {@code getlink} 按序号取用。 */
 	public LogicLink[] links = {};
 	public boolean yield;
-	/** 特权方块据此拒绝非特权的读写。 */
 	public boolean privileged;
 	public @Nullable Level level;
 	/** 用来把链接的相对坐标还原成绝对坐标。 */
 	public @Nullable BlockPos selfPos;
-	/** 面操作数为对象值时表示不指定面，为数值时越界按六个面回绕。 */
+	/** 面操作数为对象值时表示不指定面，数值超出 5 时对 6 取余。 */
 	private static @Nullable Direction direction(LVar facing) {
 		if (facing.isobj) return null;
 		return Direction.from3DDataValue(Math.floorMod((int) facing.numval, FACES));

@@ -1,4 +1,6 @@
 package io.github.forgestove.mlog.logic;
+import io.github.forgestove.mlog.core.lang.MLogLang;
+
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
@@ -42,7 +44,7 @@ public enum GraphicsType implements Tipped {
 		return byName.get(name);
 	}
 	public String display() {
-		return "mlog.enum.graphicstype." + name().toLowerCase(Locale.ROOT);
+		return MLogLang.key("enum.graphicstype." + name().toLowerCase(Locale.ROOT));
 	}
 	/** 语言文件里没有这条键时不出提示。 */
 	@Override

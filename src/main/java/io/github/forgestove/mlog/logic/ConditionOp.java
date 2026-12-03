@@ -1,5 +1,5 @@
 package io.github.forgestove.mlog.logic;
-import net.minecraft.locale.Language;
+import io.github.forgestove.mlog.core.lang.MLogLang;
 
 import java.util.Arrays;
 import java.util.HashMap;
@@ -37,14 +37,14 @@ public enum ConditionOp implements Tipped {
 		return byName.get(name);
 	}
 	public String display() {
-		return Language.getInstance().has(key()) ? key() : symbol;
+		return MLogLang.exists(key()) ? key() : symbol;
 	}
 	/**
 	 * 枚举键。
 	 * 显示名可能只是符号，故与 {@link #display()} 分开。
 	 */
 	public String key() {
-		return "mlog.enum.op." + name().toLowerCase(Locale.ROOT);
+		return MLogLang.key("enum.op." + name().toLowerCase(Locale.ROOT));
 	}
 	/**
 	 * {@code equal} 和 {@code notEqual} 与 {@link LogicOp} 共用一份文案。

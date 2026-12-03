@@ -4,6 +4,7 @@ import io.github.forgestove.mlog.compat.sable.SableSubLevels;
 import io.github.forgestove.mlog.content.processor.behaviour.BehaviourType;
 import io.github.forgestove.mlog.content.processor.behaviour.EditButtonBehaviour;
 import io.github.forgestove.mlog.content.processor.behaviour.ProcessorBehaviour;
+import io.github.forgestove.mlog.core.lang.MLogLang;
 import io.github.forgestove.mlog.core.rule.MLogRules;
 import io.github.forgestove.mlog.core.rule.MLogRules.Rule;
 import io.github.forgestove.mlog.logic.GlobalVars;
@@ -310,13 +311,13 @@ public abstract class AbstractProcessorBlockEntity extends BlockEntity implement
 		displayText = text;
 	}
 	public @Nullable Component addLink(BlockPos target) {
-		if (level == null) return Component.translatable("mlog.gui.link.failed");
-		if (!linkable(level.getBlockState(target).getBlock())) return Component.translatable("mlog.gui.link.denied");
+		if (level == null) return MLogLang.translatable("gui.link.failed");
+		if (!linkable(level.getBlockState(target).getBlock())) return MLogLang.translatable("gui.link.denied");
 		var outside = !SableSubLevels.sameSpace(level, getBlockPos(), target);
-		if (!inRange(target, outside)) return Component.translatable("mlog.gui.link.far");
+		if (!inRange(target, outside)) return MLogLang.translatable("gui.link.far");
 		var pos = outside ? target : target.subtract(getBlockPos());
 		if (links.stream().anyMatch(link -> link.absolute(getBlockPos()).equals(target)))
-			return Component.translatable("mlog.gui.link.exists");
+			return MLogLang.translatable("gui.link.exists");
 		links.add(new LogicLink(pos, findLinkName(level.getBlockState(target).getBlock()), outside, true));
 		resetLinkBlocks();
 		clearRedstone();
@@ -331,7 +332,7 @@ public abstract class AbstractProcessorBlockEntity extends BlockEntity implement
 		linkBlocks = new Block[links.size()];
 	}
 	public @Nullable Component removeLink(BlockPos target) {
-		if (!links.removeIf(link -> link.absolute(getBlockPos()).equals(target))) return Component.translatable("mlog.gui.link.missing");
+		if (!links.removeIf(link -> link.absolute(getBlockPos()).equals(target))) return MLogLang.translatable("gui.link.missing");
 		resetLinkBlocks();
 		clearRedstone();
 		if (executor != null) executor.updateLinks(links);

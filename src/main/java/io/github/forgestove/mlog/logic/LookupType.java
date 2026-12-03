@@ -1,4 +1,5 @@
 package io.github.forgestove.mlog.logic;
+import io.github.forgestove.mlog.core.lang.MLogLang;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 
@@ -22,6 +23,6 @@ public enum LookupType {
 		this.registry = registry;
 	}
 	public String display() {
-		return "mlog.enum.lookuptype." + name();
+		return MLogLang.key("enum.lookuptype." + name());
 	}
 }

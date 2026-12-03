@@ -26,7 +26,7 @@ public class ExceptionDialog extends LogicDialogScreen {
 	private final List<FormattedCharSequence> lines;
 	private final int contentHeight;
 	public ExceptionDialog(ProcessorScreen parent, Throwable error) {
-		super(parent, LogicFont.text("mlog.gui.error"));
+		super(parent, LogicFont.key("gui.error"));
 		var text = error.getMessage();
 		var message = Component.literal(text == null || text.isBlank() ? error.toString() : text);
 		var wrapped = mc.font.split(message, CONTENT_W - PAD * 2);
@@ -62,7 +62,7 @@ public class ExceptionDialog extends LogicDialogScreen {
 			top + BODY_Y + bodyHeight + GAP * 2,
 			BUTTON_W,
 			BUTTON_H,
-			LogicFont.text("mlog.gui.back"),
+			LogicFont.key("gui.back"),
 			LogicIcons.BACK,
 			b -> onClose()
 		));

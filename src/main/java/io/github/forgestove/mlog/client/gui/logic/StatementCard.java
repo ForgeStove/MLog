@@ -9,6 +9,7 @@ import io.github.forgestove.mlog.client.gui.component.LogicDragHandle.Handler;
 import io.github.forgestove.mlog.client.gui.logic.ParamElement.Color;
 import io.github.forgestove.mlog.client.gui.logic.ParamElement.Effect;
 import io.github.forgestove.mlog.client.gui.logic.ParamElement.Field;
+import io.github.forgestove.mlog.client.gui.logic.ParamElement.Label;
 import io.github.forgestove.mlog.client.gui.logic.ParamElement.Node;
 import io.github.forgestove.mlog.client.gui.logic.ParamElement.Option;
 import io.github.forgestove.mlog.client.gui.logic.ParamElement.Picker;
@@ -17,7 +18,10 @@ import io.github.forgestove.mlog.client.gui.logic.ParamElement.Spacer;
 import io.github.forgestove.mlog.logic.LStatements.JumpStatement;
 import io.github.forgestove.mlog.logic.LStatements.SenseNames;
 import io.github.forgestove.mlog.logic.MLogStatement;
-import io.github.forgestove.mlog.logic.Table;
+import io.github.forgestove.mlog.logic.Param;
+import io.github.forgestove.mlog.logic.Param.GroupedOption;
+import io.github.forgestove.mlog.logic.Param.UnitTypes;
+import io.github.forgestove.mlog.logic.Table.OptionGroup;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.network.chat.Component;
@@ -26,9 +30,6 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.function.Consumer;
-import java.util.function.Function;
-import java.util.function.Supplier;
 
 import static io.github.forgestove.mlog.client.gui.LogicColors.CARD_BG;
 import static io.github.forgestove.mlog.client.gui.LogicColors.HEADER_TEXT;
@@ -104,9 +105,6 @@ public class StatementCard {
 		}
 		);
 	}
-	private static String tokenOf(String key) {
-		return key.substring(key.lastIndexOf('.') + 1);
-	}
 	/** 语句不变但参数个数可能变化，下次布局时重建控件。 */
 	public void invalidate() {
 		dirty = true;
@@ -165,14 +163,67 @@ public class StatementCard {
 	}
 	private void rebuildElements() {
 		var old = elements.stream().filter(Picker.class::isInstance).toList();
+		var params = new ArrayList<Param>();
+		statement.build(params::add);
 		elements.clear();
-		statement.build(new ElementBuilder(elements, statement.category().color, statement, canvas, this));
+		for (var param : params) elements.add(toElement(param));
 		// 参数个数未变时接回上次弹窗的浏览状态
 		// 不接回则每次选完再打开都回到第一组、滚回顶部
 		var now = elements.stream().filter(Picker.class::isInstance).toList();
 		if (old.size() == now.size()) for (var i = 0; i < now.size(); i++) ((Picker) now.get(i)).adopt((Picker) old.get(i));
 		dirty = false;
 		rowsWidth = -1;
+	}
+	private ParamElement toElement(Param param) {
+		var color = statement.category().color;
+		return switch (param) {
+			case Param.Label l -> {
+				var label = new Label(l.literal() ? LogicFont.literal(l.text()) : LogicFont.text(l.text()), TEXT, l.token());
+				if (l.tipped()) statement.param(label);
+				yield label;
+			}
+			case Param.Field f -> new Field(f.get(), f.set(), f.width(), color);
+			case Param.Color c -> new Color(c.get(), c.set(), c.width(), color, canvas);
+			case Param.Effect e -> new Effect(e.get(), e.set(), e.width(), color, canvas);
+			case Param.Option o ->
+				new Option(o.get(), o.set(), o.options(), o.display(), o.tipKey(), o.width(), color, o.cols(), o.search(), canvas);
+			case Param.Select s -> s.sideGroups().isEmpty() ? new Select(
+				s.get(),
+				s.set(),
+				s.groups(),
+				s.display(),
+				s.width(),
+				color,
+				canvas,
+				s.sidebar(),
+				s.preview()
+			) : new Select(s.get(), s.set(), s.groups(), s.sideGroups(), s.display(), s.width(), color, canvas);
+			case GroupedOption g -> new Option(
+				g.get(),
+				g.set(),
+				g.groups().getFirst().options(),
+				g.groups(),
+				g.display(),
+				g.width(),
+				color,
+				canvas,
+				g.sidebar(),
+				g.preview()
+			);
+			case UnitTypes u -> new Select(
+				u.get(),
+				u.set(),
+				List.of(new OptionGroup("", () -> UnitTypeNames.all(canvas.privileged()), u.cols())),
+				SenseNames::entityDisplay,
+				u.width(),
+				color,
+				canvas,
+				false,
+				false
+			);
+			case Param.Node n -> new Node(n.get(), n.set(), this, canvas);
+			case Param.Spacer ignored -> new Spacer();
+		};
 	}
 	private List<List<ParamElement>> split(int width) {
 		var left = PAD;
@@ -273,101 +324,6 @@ public class StatementCard {
 		final LogicIcons icon;
 		HeaderAction(LogicIcons icon) {
 			this.icon = icon;
-		}
-	}
-	/** 把 {@link Table} 的声明收集成参数元素。 */
-	private record ElementBuilder(
-		List<ParamElement> target, int color, MLogStatement statement, CanvasActions canvas, StatementCard card
-	) implements Table {
-		@Override
-		public void label(String text) {
-			var label = new ParamElement.Label(LogicFont.literal(text), TEXT, text);
-			statement.param(label);
-			target.add(label);
-		}
-		@Override
-		public void labelKey(String key) {
-			var label = new ParamElement.Label(LogicFont.text(key), TEXT, tokenOf(key));
-			if (key.startsWith(MLogStatement.TOKEN_KEY_PREFIX)) statement.param(label);
-			target.add(label);
-		}
-		@Override
-		public void field(Supplier<String> get, Consumer<String> set, int width) {
-			target.add(new Field(get, set, width, color));
-		}
-		@Override
-		public void color(Supplier<String> get, Consumer<String> set, int width) {
-			target.add(new Color(get, set, width, color, canvas));
-		}
-		@Override
-		public void effect(Supplier<String> get, Consumer<String> set, int width) {
-			target.add(new Effect(get, set, width, color, canvas));
-		}
-		@Override
-		public void option(
-			Supplier<String> get,
-			Consumer<String> set,
-			Supplier<List<String>> options,
-			@Nullable Function<String, String> display,
-			@Nullable Function<String, String> tipKey,
-			int width,
-			int cols,
-			boolean search
-		) {
-			target.add(new Option(get, set, options, display, tipKey, width, color, cols, search, canvas));
-		}
-		@Override
-		public void grouped(
-			Supplier<String> get,
-			Consumer<String> set,
-			List<OptionGroup> groups,
-			@Nullable Function<String, String> display,
-			int width,
-			boolean sidebar,
-			boolean preview
-		) {
-			target.add(new Select(get, set, groups, display, width, color, canvas, sidebar, preview));
-		}
-		@Override
-		public void groupedOption(
-			Supplier<String> get,
-			Consumer<String> set,
-			List<OptionGroup> groups,
-			@Nullable Function<String, String> display,
-			int width,
-			boolean sidebar,
-			boolean preview
-		) {
-			target.add(new Option(get, set, groups.getFirst().options(), groups, display, width, color, canvas, sidebar, preview));
-		}
-		@Override
-		public void grouped(
-			Supplier<String> get,
-			Consumer<String> set,
-			List<OptionGroup> groups,
-			List<OptionGroup> sideGroups,
-			@Nullable Function<String, String> display,
-			int width
-		) {
-			target.add(new Select(get, set, groups, sideGroups, display, width, color, canvas));
-		}
-		@Override
-		public void unitTypes(Supplier<String> get, Consumer<String> set, int width, int cols) {
-			grouped(
-				get,
-				set,
-				List.of(new OptionGroup("", () -> UnitTypeNames.all(canvas.privileged()), cols)),
-				SenseNames::entityDisplay,
-				width
-			);
-		}
-		@Override
-		public void node(Supplier<MLogStatement> get, Consumer<MLogStatement> set) {
-			target.add(new Node(get, set, card, canvas));
-		}
-		@Override
-		public void spacer() {
-			target.add(new Spacer());
 		}
 	}
 }

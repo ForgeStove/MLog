@@ -30,7 +30,7 @@ public class EditMenuDialog extends LogicDialogScreen {
 	/** 底框高度，内容不足一屏时按项数收缩。 */
 	private int frameHeight;
 	public EditMenuDialog(ProcessorScreen parent) {
-		super(parent, LogicFont.text("mlog.gui.edit"));
+		super(parent, LogicFont.key("gui.edit"));
 	}
 	@Override
 	public void render(GuiGraphics gui, int mouseX, int mouseY, float partialTick) {
@@ -44,7 +44,7 @@ public class EditMenuDialog extends LogicDialogScreen {
 	@Override
 	protected void init() {
 		super.init();
-		addBottomButtons(new BottomButton("mlog.gui.back", LogicIcons.BACK, b -> onClose()));
+		addBottomButtons(new BottomButton("gui.back", LogicIcons.BACK, b -> onClose()));
 		var inset = frameInset();
 		var bw = contentWidth() - inset * 2;
 		var list = LinearLayout.vertical();
@@ -62,7 +62,7 @@ public class EditMenuDialog extends LogicDialogScreen {
 				var iconX = x + ICON_PAD;
 				action.icon.render(gui, iconX, LogicIcons.centerY(y, ROW_H), TEXT);
 				var textCenter = (iconX + action.icon.width() + x + self.getWidth()) / 2;
-				LogicFont.drawCentered(gui, LogicFont.text(action.key), textCenter, y + ROW_H / 2 - 4, TEXT);
+				LogicFont.drawCentered(gui, LogicFont.key(action.key), textCenter, y + ROW_H / 2 - 4, TEXT);
 			}
 			));
 			button.setAction(() -> run(action));
@@ -84,8 +84,8 @@ public class EditMenuDialog extends LogicDialogScreen {
 			case CLEAR -> {
 				mc.setScreen(new ConfirmDialog(
 					parent,
-					LogicFont.text("mlog.gui.confirm"),
-					LogicFont.text("mlog.gui.edit.clear.confirm"),
+					LogicFont.key("gui.confirm"),
+					LogicFont.key("gui.edit.clear.confirm"),
 					() -> canvas.setStatements(List.of())
 				));
 				return;
@@ -112,8 +112,8 @@ public class EditMenuDialog extends LogicDialogScreen {
 				var pos = parent.getMenu().getPos();
 				mc.setScreen(new TextInputDialog(
 					parent,
-					LogicFont.text("mlog.gui.edit.name"),
-					LogicFont.text("mlog.gui.edit.name.label"),
+					LogicFont.key("gui.edit.name"),
+					LogicFont.key("gui.edit.name.label"),
 					LogicFont.literal(""),
 					ProcessorTagPayload.MAX_TAG_LENGTH,
 					processor.getTag(),
@@ -125,11 +125,11 @@ public class EditMenuDialog extends LogicDialogScreen {
 		onClose();
 	}
 	private enum Action {
-		NAME("mlog.gui.edit.name", LogicIcons.PENCIL),
-		CLEAR("mlog.gui.edit.clear", LogicIcons.CANCEL),
-		COPY("mlog.gui.edit.copy", LogicIcons.COPY),
-		LOAD("mlog.gui.edit.load", LogicIcons.DOWNLOAD),
-		RESTART("mlog.gui.edit.restart", LogicIcons.REFRESH);
+		NAME("gui.edit.name", LogicIcons.PENCIL),
+		CLEAR("gui.edit.clear", LogicIcons.CANCEL),
+		COPY("gui.edit.copy", LogicIcons.COPY),
+		LOAD("gui.edit.load", LogicIcons.DOWNLOAD),
+		RESTART("gui.edit.restart", LogicIcons.REFRESH);
 		final String key;
 		final LogicIcons icon;
 		Action(String key, LogicIcons icon) {

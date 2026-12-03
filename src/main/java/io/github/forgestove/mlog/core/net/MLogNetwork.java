@@ -4,9 +4,9 @@ import io.github.forgestove.mlog.content.display.DisplayGroup;
 import io.github.forgestove.mlog.content.display.TileLogicDisplayBlock;
 import io.github.forgestove.mlog.content.display.TileLogicDisplayBlockEntity;
 import io.github.forgestove.mlog.content.processor.AbstractProcessorBlockEntity;
+import io.github.forgestove.mlog.core.lang.MLogLang;
 import io.github.forgestove.mlog.logic.MLogUnits;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -57,8 +57,8 @@ public class MLogNetwork {
 			}
 			player.displayClientMessage(
 				removed
-					? Component.translatable("mlog.gui.link.removed")
-					: Component.translatable("mlog.gui.link.added"), true
+					? MLogLang.translatable("gui.link.removed")
+					: MLogLang.translatable("gui.link.added"), true
 			);
 		});
 	}

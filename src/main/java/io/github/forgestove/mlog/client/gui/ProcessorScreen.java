@@ -1,4 +1,6 @@
 package io.github.forgestove.mlog.client.gui;
+import com.demonwav.mcdev.annotations.Translatable;
+import io.github.forgestove.mlog.MLog;
 import io.github.forgestove.mlog.client.event.LinkMode;
 import io.github.forgestove.mlog.client.gui.component.LogicButton;
 import io.github.forgestove.mlog.client.gui.logic.AddStatementDialog;
@@ -76,20 +78,20 @@ public class ProcessorScreen extends Screen implements MenuAccess<ProcessorMenu>
 	}
 	private void addButtons(int buttonY) {
 		var buttons = new BarButton[]{
-			new BarButton("mlog.gui.back", LogicIcons.BACK, b -> onClose()),
-			new BarButton("mlog.gui.edit", LogicIcons.EDIT, b -> openDialog(new EditMenuDialog(this))),
+			new BarButton("gui.back", LogicIcons.BACK, b -> onClose()),
+			new BarButton("gui.edit", LogicIcons.EDIT, b -> openDialog(new EditMenuDialog(this))),
 			new BarButton(
-				"mlog.gui.variables",
+				"gui.variables",
 				LogicIcons.MENU,
 				b -> openDialog(hasVariables() ? new VariablesDialog(this) : new GlobalVarsDialog(this))
 			),
-			new BarButton("mlog.gui.add", LogicIcons.ADD, b -> openDialog(new AddStatementDialog(this, canvas.cards.size()))),
-			new BarButton("mlog.gui.link", LogicIcons.LINK, b -> startLinkMode()),
+			new BarButton("gui.add", LogicIcons.ADD, b -> openDialog(new AddStatementDialog(this, canvas.cards.size()))),
+			new BarButton("gui.link", LogicIcons.LINK, b -> startLinkMode()),
 		};
 		var x = (width - (BUTTON_W * buttons.length + BUTTON_GAP * (buttons.length - 1))) / 2;
 		for (var button : buttons) {
-			var widget = new LogicButton(x, buttonY, BUTTON_W, BUTTON_H, LogicFont.text(button.key()), button.icon(), button.onPress());
-			if ("mlog.gui.variables".equals(button.key())) variableButton = widget;
+			var widget = new LogicButton(x, buttonY, BUTTON_W, BUTTON_H, LogicFont.key(button.key()), button.icon(), button.onPress());
+			if ("gui.variables".equals(button.key())) variableButton = widget;
 			addRenderableWidget(widget);
 			x += BUTTON_W + BUTTON_GAP;
 		}
@@ -152,7 +154,7 @@ public class ProcessorScreen extends Screen implements MenuAccess<ProcessorMenu>
 	}
 	@Override
 	public void render(GuiGraphics gui, int mouseX, int mouseY, float partialTick) {
-		if (variableButton != null) variableButton.setMessage(LogicFont.text(hasVariables() ? "mlog.gui.variables" : "mlog.gui.globals"));
+		if (variableButton != null) variableButton.setMessage(LogicFont.key(hasVariables() ? "gui.variables" : "gui.globals"));
 		canvas.sync();
 		canvas.update();
 		super.render(gui, mouseX, mouseY, partialTick);
@@ -224,5 +226,5 @@ public class ProcessorScreen extends Screen implements MenuAccess<ProcessorMenu>
 	public LogicCanvas getCanvas() {
 		return canvas;
 	}
-	private record BarButton(String key, LogicIcons icon, LogicButton.OnPress onPress) {}
+	private record BarButton(@Translatable(prefix = MLog.ID + '.', foldMethod = true) String key, LogicIcons icon, LogicButton.OnPress onPress) {}
 }

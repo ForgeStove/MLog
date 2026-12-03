@@ -39,7 +39,7 @@ public class EffectsDialog extends LogicDialogScreen {
 	/** 每种粒子的模拟状态，重建控件时保留。 */
 	private final Map<String, Preview> previews = new HashMap<>();
 	public EffectsDialog(ProcessorScreen parent, Consumer<String> onPick) {
-		super(parent, LogicFont.text("mlog.gui.effects"));
+		super(parent, LogicFont.key("gui.effects"));
 		this.onPick = onPick;
 	}
 	private static void outline(GuiGraphics gui, int x, int y) {
@@ -75,7 +75,7 @@ public class EffectsDialog extends LogicDialogScreen {
 	@Override
 	protected void init() {
 		super.init();
-		addBottomButtons(new BottomButton("mlog.gui.back", LogicIcons.BACK, b -> onClose()));
+		addBottomButtons(new BottomButton("gui.back", LogicIcons.BACK, b -> onClose()));
 		for (var cell : cells) removeWidget(cell);
 		cells.clear();
 		var options = SenseNames.PARTICLES;

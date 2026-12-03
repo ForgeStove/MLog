@@ -1,4 +1,5 @@
 package io.github.forgestove.mlog.logic;
+import io.github.forgestove.mlog.core.lang.MLogLang;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
@@ -109,7 +110,7 @@ public class GlobalVars {
 			return new Entry(name, false);
 		}
 		public String descKey() {
-			return "mlog.global." + name;
+			return MLogLang.key("global." + name);
 		}
 	}
 }

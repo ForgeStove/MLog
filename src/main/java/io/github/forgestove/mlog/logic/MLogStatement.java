@@ -1,17 +1,18 @@
 package io.github.forgestove.mlog.logic;
+import io.github.forgestove.mlog.core.lang.MLogLang;
 import org.jetbrains.annotations.Nullable;
 /** 在 {@link LStatement} 之上提供参数区布局、文本读写与本地化 key。 */
 public abstract class MLogStatement extends LStatement {
 	/**
-	 * 参数区小词的词表 key 前缀（{@code mlog.token.<小词>}）。
+	 * 参数区小词的短键前缀（{@code token.<小词>}）。
 	 * 仅此类别名附加悬停提示。
 	 */
-	public static final String TOKEN_KEY_PREFIX = "mlog.token.";
+	public static final String TOKEN_KEY_PREFIX = "token.";
 	public static String tipKey(String id) {
 		return nameKey(id) + ".tip";
 	}
 	public static String nameKey(String id) {
-		return "mlog.lst." + id;
+		return MLogLang.key("lst." + id);
 	}
 	/**
 	 * 越界的尾部字段保持默认。

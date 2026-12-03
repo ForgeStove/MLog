@@ -1,6 +1,7 @@
 package io.github.forgestove.mlog.content.processor.behaviour;
 import io.github.forgestove.mlog.content.processor.AbstractProcessorBlockEntity;
 import io.github.forgestove.mlog.content.processor.behaviour.ValueBoxTransform.Faced;
+import io.github.forgestove.mlog.core.lang.MLogLang;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.BlockGetter;
@@ -25,6 +26,6 @@ public class EditButtonBehaviour extends ProcessorBehaviour implements ValueSett
 	}
 	@Override
 	public Component getLabel() {
-		return Component.translatable("mlog.gui.edit");
+		return MLogLang.translatable("gui.edit");
 	}
 }

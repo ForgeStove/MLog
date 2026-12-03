@@ -8,6 +8,7 @@ import io.github.forgestove.mlog.compat.sable.SableSubLevelPose;
 import io.github.forgestove.mlog.content.processor.AbstractProcessorBlock;
 import io.github.forgestove.mlog.content.processor.AbstractProcessorBlockEntity;
 import io.github.forgestove.mlog.content.processor.ProcessorRightClick;
+import io.github.forgestove.mlog.core.lang.MLogLang;
 import io.github.forgestove.mlog.core.net.LinkPayload;
 import io.github.forgestove.mlog.core.net.LinkUnitsRequestPayload;
 import io.github.forgestove.mlog.logic.LogicLink;
@@ -16,7 +17,6 @@ import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
@@ -68,7 +68,7 @@ public class LinkMode {
 		units = new int[0];
 		requestUnits();
 		LogicSounds.click();
-		if (mc.player != null) mc.player.displayClientMessage(Component.translatable("mlog.gui.link.hint"), true);
+		if (mc.player != null) mc.player.displayClientMessage(MLogLang.translatable("gui.link.hint"), true);
 	}
 	public static void onMouseButton(Pre event) {
 		if (event.getAction() != GLFW.GLFW_PRESS || processor == null || mc.screen != null) return;
@@ -91,7 +91,7 @@ public class LinkMode {
 	private static void exit() {
 		processor = null;
 		units = new int[0];
-		if (mc.player != null) mc.player.displayClientMessage(Component.translatable("mlog.gui.link.done"), true);
+		if (mc.player != null) mc.player.displayClientMessage(MLogLang.translatable("gui.link.done"), true);
 	}
 	private static boolean isLinked(BlockPos target) {
 		var origin = processor;

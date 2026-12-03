@@ -1,4 +1,5 @@
 package io.github.forgestove.mlog.logic;
+import io.github.forgestove.mlog.core.lang.MLogLang;
 /** 语句分类，决定卡片配色与语句表里的分组。 */
 public enum LCategory {
 	unknown(0xFF4D4D4D),
@@ -17,6 +18,6 @@ public enum LCategory {
 		return nameKey() + ".tip";
 	}
 	public String nameKey() {
-		return "mlog.category." + name();
+		return MLogLang.key("category." + name());
 	}
 }

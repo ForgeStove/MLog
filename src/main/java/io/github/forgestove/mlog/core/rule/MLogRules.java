@@ -1,4 +1,5 @@
 package io.github.forgestove.mlog.core.rule;
+import io.github.forgestove.mlog.core.lang.MLogLang;
 import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.MinecraftServer;
@@ -51,7 +52,7 @@ public class MLogRules extends SavedData {
 			return null;
 		}
 		public String key() {
-			return "mlog.command.gamerule." + name();
+			return MLogLang.key("command.gamerule." + name());
 		}
 	}
 }

@@ -1,6 +1,7 @@
 package io.github.forgestove.mlog.core.command;
 import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
+import io.github.forgestove.mlog.core.lang.MLogLang;
 import io.github.forgestove.mlog.core.rule.MLogRules;
 import io.github.forgestove.mlog.core.rule.MLogRules.Rule;
 import net.minecraft.commands.CommandSourceStack;
@@ -33,18 +34,18 @@ public class MLogCommand {
 		var rule = Rule.byName(name);
 		if (rule == null) return unknown(source, name);
 		var value = MLogRules.get(source.getServer()).get(rule);
-		source.sendSuccess(() -> Component.translatable("mlog.command.gamerule.query", Component.translatable(rule.key()), value), false);
+		source.sendSuccess(() -> MLogLang.translatable("command.gamerule.query", Component.translatable(rule.key()), value), false);
 		return value ? 1 : 0;
 	}
 	private static int set(CommandSourceStack source, String name, boolean value) {
 		var rule = Rule.byName(name);
 		if (rule == null) return unknown(source, name);
 		MLogRules.get(source.getServer()).set(rule, value);
-		source.sendSuccess(() -> Component.translatable("mlog.command.gamerule.set", Component.translatable(rule.key()), value), true);
+		source.sendSuccess(() -> MLogLang.translatable("command.gamerule.set", Component.translatable(rule.key()), value), true);
 		return value ? 1 : 0;
 	}
 	private static int unknown(CommandSourceStack source, String name) {
-		source.sendFailure(Component.translatable("mlog.command.gamerule.unknown", name));
+		source.sendFailure(MLogLang.translatable("command.gamerule.unknown", name));
 		return 0;
 	}
 }

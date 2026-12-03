@@ -1,4 +1,5 @@
 package io.github.forgestove.mlog.logic;
+import io.github.forgestove.mlog.core.lang.MLogLang;
 import io.github.forgestove.mlog.logic.LExecutor.LInstruction;
 import io.github.forgestove.mlog.logic.Table.Label;
 
@@ -74,7 +75,7 @@ public abstract class LStatement {
 	 * 语言文件中不存在时不显示。
 	 */
 	public void param(Label label) {
-		label.setTipKey("mlog." + typeName() + ".param." + label.token());
+		label.setTipKey(MLogLang.key(typeName() + ".param." + label.token()));
 	}
 	/**
 	 * @return 兼作 lang key 后缀与语句表搜索依据。

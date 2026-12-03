@@ -32,12 +32,12 @@ public class GlobalVarsDialog extends LogicDialogScreen {
 	private final Map<Entry, LogicText> descs = new HashMap<>();
 	/** 由变量表进入时，关闭后回到变量表。 */
 	public GlobalVarsDialog(ProcessorScreen parent, LogicDialogScreen returnTo) {
-		super(parent, LogicFont.text("mlog.gui.globals"));
+		super(parent, LogicFont.key("gui.globals"));
 		this.returnTo = returnTo;
 	}
 	/** 没有变量时直接由处理器界面进入，关闭后回到处理器。 */
 	public GlobalVarsDialog(ProcessorScreen parent) {
-		super(parent, LogicFont.text("mlog.gui.globals"));
+		super(parent, LogicFont.key("gui.globals"));
 	}
 	@Override
 	public void render(GuiGraphics gui, int mouseX, int mouseY, float partialTick) {
@@ -60,7 +60,7 @@ public class GlobalVarsDialog extends LogicDialogScreen {
 	@Override
 	protected void init() {
 		super.init();
-		addBottomButtons(new BottomButton("mlog.gui.back", LogicIcons.BACK, b -> onClose()));
+		addBottomButtons(new BottomButton("gui.back", LogicIcons.BACK, b -> onClose()));
 	}
 	/** 贴屏幕最右边并留出边距。 */
 	private int barX() {

@@ -1,5 +1,6 @@
 package io.github.forgestove.mlog.logic;
 import io.github.forgestove.mlog.core.Mods;
+import io.github.forgestove.mlog.core.lang.MLogLang;
 import io.github.forgestove.mlog.logic.Senseables.SlotSpace;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -72,7 +73,7 @@ public class AccessRegistry {
 		return access == null ? VANILLA : access.namespace();
 	}
 	public static String controlKey(String access) {
-		return "mlog.control.prop." + access;
+		return MLogLang.key("control.prop." + access);
 	}
 	public static String controlTipKey(String access) {
 		return controlKey(access) + ".tip";

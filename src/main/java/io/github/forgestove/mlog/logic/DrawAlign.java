@@ -1,4 +1,6 @@
 package io.github.forgestove.mlog.logic;
+import io.github.forgestove.mlog.core.lang.MLogLang;
+
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
@@ -38,6 +40,6 @@ public enum DrawAlign {
 		};
 	}
 	public String display() {
-		return "mlog.enum.drawalign." + name().toLowerCase(Locale.ROOT);
+		return MLogLang.key("enum.drawalign." + name().toLowerCase(Locale.ROOT));
 	}
 }

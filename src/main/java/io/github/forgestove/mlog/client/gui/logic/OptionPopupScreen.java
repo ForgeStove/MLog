@@ -12,6 +12,7 @@ import io.github.forgestove.mlog.client.gui.component.ScrollBar;
 import io.github.forgestove.mlog.client.gui.logic.ClippedCellGrid.CellRow;
 import io.github.forgestove.mlog.client.gui.logic.ClippedCellGrid.Row;
 import io.github.forgestove.mlog.client.gui.logic.ParamElement.Picker;
+import io.github.forgestove.mlog.core.lang.MLogLang;
 import io.github.forgestove.mlog.logic.AccessRegistry;
 import io.github.forgestove.mlog.logic.Table.OptionGroup;
 import net.minecraft.client.Minecraft;
@@ -268,9 +269,9 @@ public class OptionPopupScreen extends ScrollableScreen {
 		var label = group.label();
 		if (label.isEmpty()) return "";
 		var language = Language.getInstance();
-		var key = "mlog.option.group." + label;
+		var key = MLogLang.key("option.group." + label);
 		if (language.has(key)) return Component.translatable(key).getString();
-		key = "mlog.soundcategory." + label;
+		key = MLogLang.key("soundcategory." + label);
 		if (language.has(key)) return Component.translatable(key).getString();
 		// NeoForge 的模组显示名不带本地化，ModMenu 的键是模组界面通用的翻译约定
 		var modmenu = "modmenu.nameTranslation." + label;

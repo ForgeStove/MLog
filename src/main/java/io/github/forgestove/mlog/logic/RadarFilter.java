@@ -1,4 +1,5 @@
 package io.github.forgestove.mlog.logic;
+import io.github.forgestove.mlog.core.lang.MLogLang;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.Enemy;
@@ -17,7 +18,7 @@ public enum RadarFilter {
 	;
 	public static final List<String> NAMES = Arrays.stream(values()).map(Enum::name).toList();
 	public String display() {
-		return "mlog.enum.radarfilter." + name();
+		return MLogLang.key("enum.radarfilter." + name());
 	}
 	public boolean test(LivingEntity entity) {
 		return switch (this) {

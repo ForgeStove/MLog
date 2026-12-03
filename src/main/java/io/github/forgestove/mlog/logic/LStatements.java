@@ -1,6 +1,10 @@
 package io.github.forgestove.mlog.logic;
+import io.github.forgestove.mlog.core.lang.MLogLang;
 import io.github.forgestove.mlog.logic.LAccess.Slot;
 import io.github.forgestove.mlog.logic.LExecutor.*;
+import io.github.forgestove.mlog.logic.Param.GroupedOption;
+import io.github.forgestove.mlog.logic.Param.Option;
+import io.github.forgestove.mlog.logic.Param.Select;
 import io.github.forgestove.mlog.logic.Table.OptionGroup;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -31,7 +35,7 @@ public class LStatements {
 	/** 天气取值，供 {@code weathersense} 与 {@code weatherset} 使用。 */
 	private static final List<String> WEATHERS = List.of("@clear", "@rain", "@thunder");
 	private static String weatherDisplay(String value) {
-		return Component.translatable("mlog.weather." + (value.startsWith("@") ? value.substring(1) : value)).getString();
+		return MLogLang.translatable("weather." + (value.startsWith("@") ? value.substring(1) : value)).getString();
 	}
 	/** 天气名不是注册项，按名字做成字符串常量。 */
 	private static LVar weatherVar(LAssembler builder, String symbol) {
@@ -73,10 +77,10 @@ public class LStatements {
 		public void build(Table builder) {
 			builder.field(() -> result, v -> result = v, FIELD_W);
 			builder.label(" = ");
-			builder.labelKey("mlog.token.if");
+			builder.labelKey("if");
 			builder.field(() -> comp0, v -> comp0 = v, FIELD_W);
 			// 条件为纯按钮，点击展开选项列表，不带输入框
-			builder.option(
+			builder.add(new Option(
 				() -> op.name(),
 				v -> op = ConditionOp.valueOf(v),
 				() -> ConditionOp.NAMES,
@@ -85,11 +89,11 @@ public class LStatements {
 				OP_W,
 				3,
 				false
-			);
+			));
 			builder.field(() -> comp1, v -> comp1 = v, FIELD_W);
-			builder.labelKey("mlog.token.then");
+			builder.labelKey("then");
 			builder.field(() -> yes, v -> yes = v, FIELD_W);
-			builder.labelKey("mlog.token.else");
+			builder.labelKey("else");
 			builder.field(() -> no, v -> no = v, FIELD_W);
 		}
 		@Override
@@ -135,7 +139,7 @@ public class LStatements {
 		public void build(Table builder) {
 			builder.field(() -> result, v -> result = v, FIELD_W);
 			builder.label(" = ");
-			builder.labelKey("mlog.token.pack");
+			builder.labelKey("pack");
 			builder.field(() -> r, v -> r = v, FIELD_W);
 			builder.field(() -> g, v -> g = v, FIELD_W);
 			builder.field(() -> b, v -> b = v, FIELD_W);
@@ -185,7 +189,7 @@ public class LStatements {
 			builder.field(() -> b, v -> b = v, FIELD_W);
 			builder.field(() -> a, v -> a = v, FIELD_W);
 			builder.label(" = ");
-			builder.labelKey("mlog.token.unpack");
+			builder.labelKey("unpack");
 			builder.field(() -> value, v -> value = v, FIELD_W);
 		}
 		@Override
@@ -260,7 +264,7 @@ public class LStatements {
 		@Override
 		public void build(Table builder) {
 			builder.field(() -> value, v -> value = v, FIELD_W);
-			builder.labelKey("mlog.token.seconds");
+			builder.labelKey("seconds");
 		}
 		@Override
 		public LInstruction build(LAssembler builder) {
@@ -316,7 +320,7 @@ public class LStatements {
 		public void build(Table builder) {
 			builder.field(() -> output, v -> output = v, FIELD_W);
 			builder.label(" = ");
-			builder.labelKey("mlog.token.link");
+			builder.labelKey("link");
 			builder.field(() -> address, v -> address = v, FIELD_W);
 		}
 		@Override
@@ -352,7 +356,7 @@ public class LStatements {
 			builder.field(() -> output, v -> output = v, FIELD_W);
 			builder.label(" = ");
 			builder.field(() -> target, v -> target = v, FIELD_W);
-			builder.labelKey("mlog.token.at");
+			builder.labelKey("at");
 			builder.field(() -> address, v -> address = v, FIELD_W);
 		}
 		@Override
@@ -386,9 +390,9 @@ public class LStatements {
 		@Override
 		public void build(Table builder) {
 			builder.field(() -> input, v -> input = v, FIELD_W);
-			builder.labelKey("mlog.token.to");
+			builder.labelKey("to");
 			builder.field(() -> target, v -> target = v, FIELD_W);
-			builder.labelKey("mlog.token.at");
+			builder.labelKey("at");
 			builder.field(() -> address, v -> address = v, FIELD_W);
 		}
 		@Override
@@ -430,9 +434,9 @@ public class LStatements {
 		}
 		@Override
 		public void build(Table builder) {
-			builder.labelKey("mlog.token.set");
+			builder.labelKey("set");
 			// 属性只能从列表选，用整块按钮而非输入框加铅笔
-			builder.groupedOption(
+			builder.add(new GroupedOption(
 				() -> type,
 				v -> type = v,
 				SenseNames.CONTROL_GROUPS,
@@ -440,16 +444,16 @@ public class LStatements {
 				SELECT_W_LONG,
 				true,
 				false
-			);
-			builder.labelKey("mlog.token.of");
+			));
+			builder.labelKey("of");
 			builder.field(() -> target, v -> target = v, FIELD_W);
-			builder.labelKey("mlog.token.to");
+			builder.labelKey("to");
 			if (isFilter()) valueField(builder);
 			else builder.field(() -> value, v -> value = v, FIELD_W);
 			// 切换为其他属性时收起参数区，值保留，切回后仍然有效
 			if (!isRedstone() && !isValue() && !isFilter()) return;
 			// 同一个字段有三种含义：redstone 用作接入源的面，值设置用作行号，过滤槽用作过滤的面
-			builder.labelKey(isValue() ? "mlog.token.row" : isRedstone() ? "mlog.token.facing" : "mlog.token.face");
+			builder.labelKey(isValue() ? "row" : isRedstone() ? "facing" : "face");
 			builder.field(() -> facing, v -> facing = v, FIELD_W);
 		}
 		@Override
@@ -485,13 +489,13 @@ public class LStatements {
 		 * 写入文本的是 {@code @命名空间:路径}。
 		 */
 		private void valueField(Table builder) {
-			builder.grouped(
+			builder.add(new Select(
 				() -> value,
 				v -> value = v,
 				List.of(new OptionGroup("box", () -> SenseNames.ITEMS, 6)),
 				ControlStatement::display,
 				SELECT_W
-			);
+			));
 		}
 	}
 	/** {@code setprop <属性> <目标> <值>}，写入单位属性或容器内容，属性名与 {@code sensor} 相同。 */
@@ -533,8 +537,8 @@ public class LStatements {
 		}
 		@Override
 		public void build(Table builder) {
-			builder.labelKey("mlog.token.set");
-			builder.grouped(
+			builder.labelKey("set");
+			builder.add(new Select(
 				() -> type, v -> type = v,
 				// 图标顺序为物品、流体、状态效果、属性
 				List.of(
@@ -543,10 +547,10 @@ public class LStatements {
 					new OptionGroup("effect", () -> SenseNames.EFFECTS, 6),
 					new OptionGroup("tree", () -> PROPERTIES, 3)
 				), SetPropStatement::display, SELECT_W
-			);
-			builder.labelKey("mlog.token.of");
+			));
+			builder.labelKey("of");
 			builder.field(() -> of, v -> of = v, FIELD_W);
-			builder.labelKey("mlog.token.to");
+			builder.labelKey("to");
 			builder.field(() -> value, v -> value = v, FIELD_W);
 		}
 		@Override
@@ -642,7 +646,7 @@ public class LStatements {
 		}
 		private void opSelect(Table builder) {
 			// 算子为纯按钮，点击展开选项列表，不提供手动输入框
-			builder.option(
+			builder.add(new Option(
 				() -> op.name(),
 				value -> op = LogicOp.valueOf(value),
 				() -> LogicOp.NAMES,
@@ -651,7 +655,7 @@ public class LStatements {
 				OP_W_LONG,
 				4,
 				false
-			);
+			));
 		}
 	}
 	/** {@code sensor result block1 @totalItems}，从建筑或单位读一个值，末尾固定两位（序号与面）。 */
@@ -690,23 +694,23 @@ public class LStatements {
 			builder.field(() -> to, value -> to = value, FIELD_W);
 			builder.label(" = ");
 			// 顶部选种类（物品/流体/属性），左侧选模组，列表取两者交集、三列显示
-			builder.grouped(
+			builder.add(new Select(
 				() -> type,
 				value -> type = value,
 				SenseNames.SENSOR_KIND_GROUPS,
 				SenseNames.SENSOR_SIDE_GROUPS,
 				SensorStatement::display,
 				SELECT_W_LONG
-			);
-			builder.labelKey("mlog.token.in");
+			));
+			builder.labelKey("in");
 			builder.field(() -> from, value -> from = value, FIELD_W);
 			// 切换为其他属性时收起参数区，值保留，切回后仍然有效
 			if (isSlot()) {
-				builder.labelKey("mlog.token.slot");
+				builder.labelKey("slot");
 				builder.field(() -> slot, value -> slot = value, FIELD_W);
 			}
 			if (!isSided()) return;
-			builder.labelKey("mlog.token.face");
+			builder.labelKey("face");
 			builder.field(() -> facing, value -> facing = value, FIELD_W);
 		}
 		@Override
@@ -925,7 +929,7 @@ public class LStatements {
 		}
 		@Override
 		public void build(Table builder) {
-			builder.labelKey("mlog.token.if");
+			builder.labelKey("if");
 			if (op != ConditionOp.always) {
 				builder.field(() -> value, v -> value = v, FIELD_W);
 				conditionSelect(builder);
@@ -953,7 +957,7 @@ public class LStatements {
 		}
 		private void conditionSelect(Table builder) {
 			// 条件为纯按钮，点击展开选项列表，不带输入框
-			builder.option(
+			builder.add(new Option(
 				() -> op.name(),
 				v -> op = ConditionOp.valueOf(v),
 				() -> ConditionOp.NAMES,
@@ -963,7 +967,7 @@ public class LStatements {
 				// 条件列表三列排开
 				3,
 				false
-			);
+			));
 		}
 	}
 	@RegisterStatement(id = PrintStatement.ID, order = 20)
@@ -1014,15 +1018,15 @@ public class LStatements {
 		}
 		@Override
 		public void build(Table builder) {
-			builder.labelKey("mlog.token.char");
+			builder.labelKey("char");
 			// icon 指定 "char" 使弹窗按固定 16×16 格子排列，否则字符宽窄会使格子参差不齐
-			builder.grouped(
+			builder.add(new Select(
 				() -> value,
 				v -> value = v,
 				List.of(new OptionGroup("char", () -> CHAR_CODES, 8)),
 				PrintCharStatement::charText,
 				FIELD_W
-			);
+			));
 		}
 		@Override
 		public LInstruction build(LAssembler builder) {
@@ -1075,7 +1079,7 @@ public class LStatements {
 		}
 		@Override
 		public void build(Table builder) {
-			builder.labelKey("mlog.token.to");
+			builder.labelKey("to");
 			builder.field(() -> target, v -> target = v, FIELD_W);
 		}
 		@Override
@@ -1116,22 +1120,22 @@ public class LStatements {
 		}
 		@Override
 		public void build(Table builder) {
-			builder.option(
+			builder.add(new Option(
 				() -> shape.name(),
 				v -> shape = QueryShape.valueOf(v),
 				() -> QueryShape.NAMES,
 				name -> QueryShape.valueOf(name).display(),
 				OP_W_LONG,
 				2
-			);
-			builder.option(
+			));
+			builder.add(new Option(
 				() -> type.name(),
 				v -> type = QueryType.valueOf(v),
 				() -> QueryType.NAMES,
 				name -> QueryType.valueOf(name).display(),
 				OP_W_LONG,
 				2
-			);
+			));
 			builder.label("x");
 			builder.field(() -> x, v -> x = v, FIELD_W);
 			builder.label("y");
@@ -1140,15 +1144,15 @@ public class LStatements {
 			builder.field(() -> z, v -> z = v, FIELD_W);
 			// 切换为圆形时收起宽高深，值保留，切回长方形后仍然有效
 			if (shape == QueryShape.circle) {
-				builder.labelKey("mlog.token.radius");
+				builder.labelKey("radius");
 				builder.field(() -> w, v -> w = v, FIELD_W);
 				return;
 			}
-			builder.labelKey("mlog.token.width");
+			builder.labelKey("width");
 			builder.field(() -> w, v -> w = v, FIELD_W);
-			builder.labelKey("mlog.token.height");
+			builder.labelKey("height");
 			builder.field(() -> h, v -> h = v, FIELD_W);
-			builder.labelKey("mlog.token.depth");
+			builder.labelKey("depth");
 			builder.field(() -> d, v -> d = v, FIELD_W);
 		}
 		@Override
@@ -1247,14 +1251,14 @@ public class LStatements {
 		}
 		@Override
 		public void build(Table builder) {
-			builder.labelKey("mlog.token.set");
+			builder.labelKey("set");
 			builder.label("x");
 			builder.field(() -> x, v -> x = v, FIELD_W);
 			builder.label("y");
 			builder.field(() -> y, v -> y = v, FIELD_W);
 			builder.label("z");
 			builder.field(() -> z, v -> z = v, FIELD_W);
-			builder.labelKey("mlog.token.block");
+			builder.labelKey("block");
 			builder.field(() -> block, v -> block = v, FIELD_W);
 		}
 		@Override
@@ -1297,7 +1301,7 @@ public class LStatements {
 		public void build(Table builder) {
 			builder.field(() -> result, v -> result = v, FIELD_W);
 			builder.label(" = ");
-			builder.labelKey("mlog.token.flag");
+			builder.labelKey("flag");
 			builder.field(() -> flag, v -> flag = v, FIELD_W);
 		}
 		@Override
@@ -1385,20 +1389,20 @@ public class LStatements {
 		}
 		@Override
 		public void build(Table builder) {
-			builder.option(
+			builder.add(new Option(
 				() -> type.name(),
 				v -> type = MessageType.valueOf(v),
 				() -> MessageType.NAMES,
 				name -> MessageType.valueOf(name).display(),
 				OP_W_LONG,
 				2
-			);
+			));
 			// 停留时长只对标题与动作栏有意义
 			if (type == MessageType.title || type == MessageType.actionbar) {
-				builder.labelKey("mlog.token.duration");
+				builder.labelKey("duration");
 				builder.field(() -> duration, v -> duration = v, FIELD_W);
 			}
-			builder.labelKey("mlog.token.success");
+			builder.labelKey("success");
 			builder.field(() -> success, v -> success = v, FIELD_W);
 		}
 		@Override
@@ -1451,19 +1455,19 @@ public class LStatements {
 		}
 		@Override
 		public void build(Table builder) {
-			builder.option(
+			builder.add(new Option(
 				() -> positional,
 				v -> positional = v,
 				() -> POSITIONAL,
-				v -> Component.translatable("mlog.token." + ("true".equals(v) ? "positional" : "global")).getString(),
+				v -> MLogLang.translatable("token." + ("true".equals(v) ? "positional" : "global")).getString(),
 				OP_W_LONG,
 				2
-			);
-			builder.labelKey("mlog.token.sound");
-			builder.grouped(() -> sound, v -> sound = v, SenseNames.SOUND_GROUPS, SenseNames::display, SELECT_W_LONG, true, true);
-			builder.labelKey("mlog.token.volume");
+			));
+			builder.labelKey("sound");
+			builder.add(new Select(() -> sound, v -> sound = v, SenseNames.SOUND_GROUPS, SenseNames::display, SELECT_W_LONG, true, true));
+			builder.labelKey("volume");
 			builder.field(() -> volume, v -> volume = v, FIELD_W);
-			builder.labelKey("mlog.token.pitch");
+			builder.labelKey("pitch");
 			builder.field(() -> pitch, v -> pitch = v, FIELD_W);
 			if ("true".equals(positional)) {
 				builder.label("x");
@@ -1473,10 +1477,10 @@ public class LStatements {
 				builder.label("z");
 				builder.field(() -> z, v -> z = v, FIELD_W);
 			} else {
-				builder.labelKey("mlog.token.pan");
+				builder.labelKey("pan");
 				builder.field(() -> pan, v -> pan = v, FIELD_W);
 			}
-			builder.labelKey("mlog.token.limit");
+			builder.labelKey("limit");
 			builder.field(() -> limit, v -> limit = v, FIELD_W);
 		}
 		@Override
@@ -1540,9 +1544,9 @@ public class LStatements {
 		}
 		@Override
 		public void build(Table builder) {
-			builder.labelKey("mlog.token.music");
-			builder.grouped(() -> music, v -> music = v, SenseNames.MUSIC_GROUPS, SenseNames::display, SELECT_W_LONG, true, true);
-			builder.labelKey("mlog.token.interrupt");
+			builder.labelKey("music");
+			builder.add(new Select(() -> music, v -> music = v, SenseNames.MUSIC_GROUPS, SenseNames::display, SELECT_W_LONG, true, true));
+			builder.labelKey("interrupt");
 			builder.field(() -> interrupt, v -> interrupt = v, FIELD_W);
 		}
 		@Override
@@ -1583,7 +1587,7 @@ public class LStatements {
 		}
 		@Override
 		public void build(Table builder) {
-			builder.labelKey("mlog.token.particle");
+			builder.labelKey("particle");
 			builder.effect(() -> particle, v -> particle = v, SELECT_W);
 			builder.label("x");
 			builder.field(() -> x, v -> x = v, FIELD_W);
@@ -1591,7 +1595,7 @@ public class LStatements {
 			builder.field(() -> y, v -> y = v, FIELD_W);
 			builder.label("z");
 			builder.field(() -> z, v -> z = v, FIELD_W);
-			builder.labelKey("mlog.token.count");
+			builder.labelKey("count");
 			builder.field(() -> count, v -> count = v, FIELD_W);
 			builder.label("dx");
 			builder.field(() -> dx, v -> dx = v, FIELD_W);
@@ -1599,7 +1603,7 @@ public class LStatements {
 			builder.field(() -> dy, v -> dy = v, FIELD_W);
 			builder.label("dz");
 			builder.field(() -> dz, v -> dz = v, FIELD_W);
-			builder.labelKey("mlog.token.speed");
+			builder.labelKey("speed");
 			builder.field(() -> speed, v -> speed = v, FIELD_W);
 		}
 		@Override
@@ -1659,7 +1663,7 @@ public class LStatements {
 		}
 		@Override
 		public void build(Table builder) {
-			builder.labelKey("mlog.token.type");
+			builder.labelKey("type");
 			builder.unitTypes(() -> type, v -> type = v, SELECT_W, 2);
 		}
 		@Override
@@ -1696,7 +1700,7 @@ public class LStatements {
 		}
 		@Override
 		public void build(Table builder) {
-			builder.option(
+			builder.add(new Option(
 				() -> type.name(),
 				v -> type = UnitControlType.valueOf(v),
 				() -> UnitControlType.NAMES,
@@ -1705,62 +1709,62 @@ public class LStatements {
 				OP_W_LONG,
 				2,
 				false
-			);
+			));
 			switch (type) {
 				case move, approach, pathfind -> {
 					xyz(builder);
 					if (type == UnitControlType.approach) {
-						builder.labelKey("mlog.token.radius");
+						builder.labelKey("radius");
 						builder.field(() -> p4, v -> p4 = v, FIELD_W);
 					}
 				}
 				case within -> {
 					xyz(builder);
-					builder.labelKey("mlog.token.radius");
+					builder.labelKey("radius");
 					builder.field(() -> p4, v -> p4 = v, FIELD_W);
-					builder.labelKey("mlog.token.result");
+					builder.labelKey("result");
 					builder.field(() -> p5, v -> p5 = v, FIELD_W);
 				}
 				case targetp -> {
-					builder.labelKey("mlog.token.block-unit");
+					builder.labelKey("block-unit");
 					builder.field(() -> p1, v -> p1 = v, FIELD_W);
-					builder.labelKey("mlog.token.shoot");
+					builder.labelKey("shoot");
 					builder.field(() -> p2, v -> p2 = v, FIELD_W);
 				}
 				case target -> {
 					xyz(builder);
-					builder.labelKey("mlog.token.shoot");
+					builder.labelKey("shoot");
 					builder.field(() -> p4, v -> p4 = v, FIELD_W);
 				}
 				case itemDrop -> {
-					builder.labelKey("mlog.token.to");
+					builder.labelKey("to");
 					builder.field(() -> p1, v -> p1 = v, FIELD_W);
-					builder.labelKey("mlog.token.amount");
+					builder.labelKey("amount");
 					builder.field(() -> p2, v -> p2 = v, FIELD_W);
 				}
 				case itemTake -> {
-					builder.labelKey("mlog.token.from");
+					builder.labelKey("from");
 					builder.field(() -> p1, v -> p1 = v, FIELD_W);
-					builder.labelKey("mlog.token.item");
-					builder.grouped(
+					builder.labelKey("item");
+					builder.add(new Select(
 						() -> p2,
 						v -> p2 = v,
 						List.of(new OptionGroup("box", () -> SenseNames.ITEMS, 6)),
 						SenseNames::display,
 						SELECT_W
-					);
-					builder.labelKey("mlog.token.amount");
+					));
+					builder.labelKey("amount");
 					builder.field(() -> p3, v -> p3 = v, FIELD_W);
 				}
 				case flag -> {
-					builder.labelKey("mlog.token.value");
+					builder.labelKey("value");
 					builder.field(() -> p1, v -> p1 = v, FIELD_W);
 				}
 				case getBlock -> {
 					xyz(builder);
-					builder.labelKey("mlog.token.type");
+					builder.labelKey("type");
 					builder.field(() -> p4, v -> p4 = v, FIELD_W);
-					builder.labelKey("mlog.token.building");
+					builder.labelKey("building");
 					builder.field(() -> p5, v -> p5 = v, FIELD_W);
 				}
 				case idle, stop, unbind -> {}
@@ -1816,44 +1820,44 @@ public class LStatements {
 		}
 		@Override
 		public void build(Table builder) {
-			builder.labelKey("mlog.token.target");
-			builder.option(
+			builder.labelKey("target");
+			builder.add(new Option(
 				() -> target1.name(),
 				v -> target1 = RadarFilter.valueOf(v),
 				() -> RadarFilter.NAMES,
 				name -> RadarFilter.valueOf(name).display(),
 				OP_W_LONG,
 				3
-			);
-			builder.labelKey("mlog.token.and");
-			builder.option(
+			));
+			builder.labelKey("and");
+			builder.add(new Option(
 				() -> target2.name(),
 				v -> target2 = RadarFilter.valueOf(v),
 				() -> RadarFilter.NAMES,
 				name -> RadarFilter.valueOf(name).display(),
 				OP_W_LONG,
 				3
-			);
-			builder.labelKey("mlog.token.and");
-			builder.option(
+			));
+			builder.labelKey("and");
+			builder.add(new Option(
 				() -> target3.name(),
 				v -> target3 = RadarFilter.valueOf(v),
 				() -> RadarFilter.NAMES,
 				name -> RadarFilter.valueOf(name).display(),
 				OP_W_LONG,
 				3
-			);
-			builder.option(
+			));
+			builder.add(new Option(
 				() -> sort.name(),
 				v -> sort = RadarSort.valueOf(v),
 				() -> RadarSort.NAMES,
 				name -> RadarSort.valueOf(name).display(),
 				OP_W_LONG,
 				2
-			);
-			builder.labelKey("mlog.token.order");
+			));
+			builder.labelKey("order");
 			builder.field(() -> order, v -> order = v, FIELD_W);
-			builder.labelKey("mlog.token.result");
+			builder.labelKey("result");
 			builder.field(() -> result, v -> result = v, FIELD_W);
 		}
 		@Override
@@ -1903,25 +1907,25 @@ public class LStatements {
 		}
 		@Override
 		public void build(Table builder) {
-			builder.option(
+			builder.add(new Option(
 				() -> type.name(),
 				v -> type = LocateType.valueOf(v),
 				() -> LocateType.NAMES,
 				name -> LocateType.valueOf(name).display(),
 				OP_W_LONG,
 				3
-			);
+			));
 			if (type == LocateType.block) {
-				builder.labelKey("mlog.token.block");
-				builder.grouped(
+				builder.labelKey("block");
+				builder.add(new Select(
 					() -> target,
 					v -> target = v,
 					List.of(new OptionGroup("block", () -> SenseNames.BLOCKS, 6)),
 					SenseNames::blockDisplay,
 					SELECT_W
-				);
+				));
 			}
-			builder.labelKey("mlog.token.radius");
+			builder.labelKey("radius");
 			builder.field(() -> radius, v -> radius = v, FIELD_W);
 			builder.label("x");
 			builder.field(() -> outX, v -> outX = v, FIELD_W);
@@ -1929,7 +1933,7 @@ public class LStatements {
 			builder.field(() -> outY, v -> outY = v, FIELD_W);
 			builder.label("z");
 			builder.field(() -> outZ, v -> outZ = v, FIELD_W);
-			builder.labelKey("mlog.token.found");
+			builder.labelKey("found");
 			builder.field(() -> outFound, v -> outFound = v, FIELD_W);
 		}
 		@Override
@@ -1982,15 +1986,15 @@ public class LStatements {
 		@Override
 		public void build(Table builder) {
 			builder.field(() -> result, v -> result = v, FIELD_W);
-			builder.labelKey("mlog.token.-lookup");
-			builder.option(
+			builder.labelKey("-lookup");
+			builder.add(new Option(
 				() -> type.name(),
 				v -> type = LookupType.valueOf(v),
 				() -> LookupType.NAMES,
 				name -> LookupType.valueOf(name).display(),
 				OP_W_LONG,
 				2
-			);
+			));
 			builder.label(" # ");
 			builder.field(() -> id, v -> id = v, FIELD_W);
 		}
@@ -2020,7 +2024,8 @@ public class LStatements {
 			builder.field(get, set, FIELD_W);
 		}
 		private static void addLabel(Table builder, String label) {
-			if (label.startsWith("mlog.token.")) builder.labelKey(label);
+			if (label.startsWith(TOKEN_KEY_PREFIX))
+				builder.labelKey(label.substring(TOKEN_KEY_PREFIX.length()));
 			else builder.label(label);
 		}
 		private static void operands(StringBuilder builder, String... values) {
@@ -2039,7 +2044,7 @@ public class LStatements {
 		}
 		@Override
 		public void build(Table builder) {
-			builder.option(
+			builder.add(new Option(
 				() -> type.name(),
 				this::setType,
 				() -> GraphicsType.NAMES,
@@ -2048,7 +2053,7 @@ public class LStatements {
 				OP_W_LONG,
 				2,
 				false
-			);
+			));
 			switch (type) {
 				case clear -> {
 					fields(builder, "r", () -> x, v -> x = v);
@@ -2062,7 +2067,7 @@ public class LStatements {
 					fields(builder, "a", () -> p2, v -> p2 = v);
 				}
 				case col -> {
-					builder.labelKey("mlog.token.color");
+					builder.labelKey("color");
 					builder.color(() -> x, v -> x = v, FIELD_W);
 				}
 				case stroke -> fields(builder, null, () -> x, v -> x = v);
@@ -2075,15 +2080,15 @@ public class LStatements {
 				case rect, lineRect -> {
 					fields(builder, "x", () -> x, v -> x = v);
 					fields(builder, "y", () -> y, v -> y = v);
-					fields(builder, "mlog.token.width", () -> p1, v -> p1 = v);
-					fields(builder, "mlog.token.height", () -> p2, v -> p2 = v);
+					fields(builder, "token.width", () -> p1, v -> p1 = v);
+					fields(builder, "token.height", () -> p2, v -> p2 = v);
 				}
 				case poly, linePoly -> {
 					fields(builder, "x", () -> x, v -> x = v);
 					fields(builder, "y", () -> y, v -> y = v);
-					fields(builder, "mlog.token.sides", () -> p1, v -> p1 = v);
-					fields(builder, "mlog.token.radius", () -> p2, v -> p2 = v);
-					fields(builder, "mlog.token.rotation", () -> p3, v -> p3 = v);
+					fields(builder, "token.sides", () -> p1, v -> p1 = v);
+					fields(builder, "token.radius", () -> p2, v -> p2 = v);
+					fields(builder, "token.rotation", () -> p3, v -> p3 = v);
 				}
 				case triangle -> {
 					fields(builder, "x", () -> x, v -> x = v);
@@ -2096,28 +2101,28 @@ public class LStatements {
 				case image -> {
 					fields(builder, "x", () -> x, v -> x = v);
 					fields(builder, "y", () -> y, v -> y = v);
-					fields(builder, "mlog.token.image", () -> p1, v -> p1 = v);
-					fields(builder, "mlog.token.size", () -> p2, v -> p2 = v);
-					fields(builder, "mlog.token.rotation", () -> p3, v -> p3 = v);
+					fields(builder, "token.image", () -> p1, v -> p1 = v);
+					fields(builder, "token.size", () -> p2, v -> p2 = v);
+					fields(builder, "token.rotation", () -> p3, v -> p3 = v);
 				}
 				case print -> {
 					fields(builder, "x", () -> x, v -> x = v);
 					fields(builder, "y", () -> y, v -> y = v);
-					builder.labelKey("mlog.token.align");
-					builder.option(
+					builder.labelKey("align");
+					builder.add(new Option(
 						() -> align.name(),
 						v -> align = DrawAlign.valueOf(v),
 						() -> DrawAlign.NAMES,
 						name -> DrawAlign.valueOf(name).display(),
 						OP_W_LONG,
 						3
-					);
+					));
 				}
 				case translate, scale -> {
 					fields(builder, "x", () -> x, v -> x = v);
 					fields(builder, "y", () -> y, v -> y = v);
 				}
-				case rotate -> fields(builder, "mlog.token.angle", () -> p1, v -> p1 = v);
+				case rotate -> fields(builder, "token.angle", () -> p1, v -> p1 = v);
 				case reset -> {}
 			}
 		}
@@ -2178,7 +2183,7 @@ public class LStatements {
 		}
 		@Override
 		public void build(Table builder) {
-			builder.labelKey("mlog.token.to");
+			builder.labelKey("to");
 			builder.field(() -> target, v -> target = v, FIELD_W);
 		}
 		@Override
@@ -2211,17 +2216,25 @@ public class LStatements {
 		}
 		@Override
 		public void build(Table builder) {
-			builder.labelKey("mlog.token.type");
-			builder.grouped(() -> type, v -> type = v, SenseNames.ENTITY_GROUPS, SenseNames::entityDisplay, SELECT_W_LONG, true);
+			builder.labelKey("type");
+			builder.add(new Select(
+				() -> type,
+				v -> type = v,
+				SenseNames.ENTITY_GROUPS,
+				SenseNames::entityDisplay,
+				SELECT_W_LONG,
+				true,
+				false
+			));
 			builder.label("x");
 			builder.field(() -> x, v -> x = v, FIELD_W);
 			builder.label("y");
 			builder.field(() -> y, v -> y = v, FIELD_W);
 			builder.label("z");
 			builder.field(() -> z, v -> z = v, FIELD_W);
-			builder.labelKey("mlog.token.angle");
+			builder.labelKey("angle");
 			builder.field(() -> rotation, v -> rotation = v, FIELD_W);
-			builder.labelKey("mlog.token.result");
+			builder.labelKey("result");
 			builder.field(() -> result, v -> result = v, FIELD_W);
 		}
 		@Override
@@ -2281,16 +2294,16 @@ public class LStatements {
 		}
 		@Override
 		public void build(Table builder) {
-			builder.option(
+			builder.add(new Option(
 				() -> action,
 				v -> action = v,
 				() -> ACTIONS,
-				v -> Component.translatable(TOKEN_KEY_PREFIX + v).getString(),
+				v -> MLogLang.translatable(TOKEN_KEY_PREFIX + v).getString(),
 				OP_W_LONG,
 				2
-			);
+			));
 			// 状态图标与设置属性的效果分组共用同一套渲染
-			builder.groupedOption(
+			builder.add(new GroupedOption(
 				() -> effect,
 				v -> effect = v,
 				List.of(new OptionGroup("effect", () -> SenseNames.EFFECTS, 6)),
@@ -2298,10 +2311,10 @@ public class LStatements {
 				SELECT_W,
 				false,
 				false
-			);
-			builder.labelKey("mlog.token.target");
+			));
+			builder.labelKey("target");
 			builder.field(() -> unit, v -> unit = v, FIELD_W);
-			builder.labelKey("mlog.token.seconds");
+			builder.labelKey("seconds");
 			builder.field(() -> duration, v -> duration = v, FIELD_W);
 		}
 		@Override
@@ -2348,10 +2361,10 @@ public class LStatements {
 		}
 		@Override
 		public void build(Table builder) {
-			builder.labelKey("mlog.token.result");
+			builder.labelKey("result");
 			builder.field(() -> result, v -> result = v, FIELD_W);
-			builder.labelKey("mlog.token.weather");
-			builder.option(() -> weather, v -> weather = v, () -> WEATHERS, LStatements::weatherDisplay, OP_W_LONG, 3);
+			builder.labelKey("weather");
+			builder.add(new Option(() -> weather, v -> weather = v, () -> WEATHERS, LStatements::weatherDisplay, OP_W_LONG, 3));
 		}
 		@Override
 		public LInstruction build(LAssembler builder) {
@@ -2383,9 +2396,9 @@ public class LStatements {
 		}
 		@Override
 		public void build(Table builder) {
-			builder.labelKey("mlog.token.weather");
-			builder.option(() -> weather, v -> weather = v, () -> WEATHERS, LStatements::weatherDisplay, OP_W_LONG, 3);
-			builder.labelKey("mlog.token.state");
+			builder.labelKey("weather");
+			builder.add(new Option(() -> weather, v -> weather = v, () -> WEATHERS, LStatements::weatherDisplay, OP_W_LONG, 3));
+			builder.labelKey("state");
 			builder.field(() -> state, v -> state = v, FIELD_W);
 		}
 		@Override
@@ -2427,9 +2440,9 @@ public class LStatements {
 			builder.field(() -> y, v -> y = v, FIELD_W);
 			builder.label("z");
 			builder.field(() -> z, v -> z = v, FIELD_W);
-			builder.labelKey("mlog.token.radius");
+			builder.labelKey("radius");
 			builder.field(() -> radius, v -> radius = v, FIELD_W);
-			builder.labelKey("mlog.token.destroy");
+			builder.labelKey("destroy");
 			builder.field(() -> destroy, v -> destroy = v, FIELD_W);
 		}
 		@Override
@@ -2471,7 +2484,7 @@ public class LStatements {
 		}
 		@Override
 		public void build(Table builder) {
-			builder.labelKey("mlog.token.key");
+			builder.labelKey("key");
 			builder.field(() -> value, v -> value = v, FIELD_W);
 		}
 		@Override

@@ -1,6 +1,8 @@
 package io.github.forgestove.mlog.client.gui;
 import com.demonwav.mcdev.annotations.Translatable;
+import io.github.forgestove.mlog.MLog;
 import io.github.forgestove.mlog.core.Mods;
+import io.github.forgestove.mlog.core.lang.MLogLang;
 import net.minecraft.Util;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.locale.Language;
@@ -104,13 +106,17 @@ public class LogicFont {
 	}
 	/** 语言文件中不存在该 key 时返回 {@code null}。 */
 	public static @Nullable Component tip(String key) {
-		return Language.getInstance().has(key) ? text(key) : null;
+		return MLogLang.exists(key) ? text(key) : null;
 	}
 	/** key 不存在时按纯文本处理。 */
 	public static Component text(@Translatable(foldMethod = true) String key, Object... args) {
-		if (args.length > 0) return withFont(Language.getInstance().has(key) ? Component.translatable(key, args) : Component.literal(key));
+		if (args.length > 0) return withFont(MLogLang.exists(key) ? Component.translatable(key, args) : Component.literal(key));
 		refresh();
-		return TEXTS.computeIfAbsent(key, k -> withFont(Language.getInstance().has(k) ? Component.translatable(k) : Component.literal(k)));
+		return TEXTS.computeIfAbsent(key, k -> withFont(MLogLang.exists(k) ? Component.translatable(k) : Component.literal(k)));
+	}
+	/** 按命名空间内的短键取文本。 */
+	public static Component key(@Translatable(prefix = MLog.ID + '.', foldMethod = true) String path, Object... args) {
+		return text(MLogLang.key(path), args);
 	}
 	private static Component withFont(MutableComponent text) {
 		return text.withStyle(style -> style.withFont(ID));

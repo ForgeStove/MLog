@@ -84,7 +84,7 @@ public class TextInputDialog extends LogicDialogScreen {
 			by,
 			BUTTON_W,
 			BUTTON_H,
-			LogicFont.text("mlog.gui.cancel"),
+			LogicFont.key("gui.cancel"),
 			null,
 			b -> onClose()
 		));
@@ -93,7 +93,7 @@ public class TextInputDialog extends LogicDialogScreen {
 			by,
 			BUTTON_W,
 			BUTTON_H,
-			LogicFont.text("mlog.gui.ok"),
+			LogicFont.key("gui.ok"),
 			null,
 			b -> apply()
 		));

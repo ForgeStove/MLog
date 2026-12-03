@@ -1,4 +1,6 @@
 package io.github.forgestove.mlog.client.gui.logic;
+import com.demonwav.mcdev.annotations.Translatable;
+import io.github.forgestove.mlog.MLog;
 import io.github.forgestove.mlog.client.gui.LogicFont;
 import io.github.forgestove.mlog.client.gui.LogicGuiTextures;
 import io.github.forgestove.mlog.client.gui.LogicIcons;
@@ -88,7 +90,7 @@ public abstract class LogicDialogScreen extends ScrollableScreen {
 	protected void addBottomButtons(BottomButton... buttons) {
 		var row = LinearLayout.horizontal().spacing(BUTTON_GAP);
 		for (var button : buttons)
-			row.addChild(new LogicButton(0, 0, BUTTON_W, BUTTON_H, LogicFont.text(button.key()), button.icon(), button.onPress()));
+			row.addChild(new LogicButton(0, 0, BUTTON_W, BUTTON_H, LogicFont.key(button.key()), button.icon(), button.onPress()));
 		row.arrangeElements();
 		row.setPosition((width - row.getWidth()) / 2, buttonTop());
 		row.visitWidgets(this::addRenderableWidget);
@@ -149,5 +151,5 @@ public abstract class LogicDialogScreen extends ScrollableScreen {
 		super.resize(minecraft, width, height);
 		parent.resize(minecraft, width, height);
 	}
-	protected record BottomButton(String key, LogicIcons icon, LogicButton.OnPress onPress) {}
+	protected record BottomButton(@Translatable(prefix = MLog.ID + '.') String key, LogicIcons icon, LogicButton.OnPress onPress) {}
 }

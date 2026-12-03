@@ -57,7 +57,7 @@ public class ConfirmDialog extends LogicDialogScreen {
 			by,
 			BUTTON_W,
 			BUTTON_H,
-			LogicFont.text("mlog.gui.cancel"),
+			LogicFont.key("gui.cancel"),
 			LogicIcons.CANCEL,
 			b -> onClose()
 		));
@@ -66,7 +66,7 @@ public class ConfirmDialog extends LogicDialogScreen {
 			by,
 			BUTTON_W,
 			BUTTON_H,
-			LogicFont.text("mlog.gui.ok"),
+			LogicFont.key("gui.ok"),
 			LogicIcons.OK,
 			b -> confirm()
 		));
