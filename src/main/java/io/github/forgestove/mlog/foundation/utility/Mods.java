@@ -13,6 +13,7 @@ import java.util.function.Supplier;
 @SuppressWarnings("unused")
 public enum Mods {
 	create,
+	jecharacters,
 	minecraft,
 	mlog,
 	sable,

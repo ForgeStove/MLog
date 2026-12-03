@@ -70,6 +70,7 @@ dependencies {
 	compileOnly("dev.ryanhcode.sable-companion:sable-companion-common-${p("mcVersion")}:${p("sableCompanionVersion")}")
 	//endregion
 	runtimeOnly("maven.modrinth:jade:${p("jadeVersion")}+${p("loader")}")
+	compileOnly("maven.modrinth:justenoughcharacters:${p("jecharactersVersion")}")
 	compileOnly("com.demonwav.mcdev:annotations:2.1.0")
 	add("additionalRuntimeClasspath", mixinAgentNotation)
 	("org.brotli:dec:${p("brotliVersion")}").also {
