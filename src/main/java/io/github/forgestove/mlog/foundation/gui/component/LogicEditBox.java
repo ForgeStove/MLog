@@ -23,7 +23,6 @@ import java.util.Deque;
 import java.util.function.Consumer;
 public class LogicEditBox extends EditBox implements Clippable {
 	private static final long BLINK_MS = 300L, TAP_MS = 300;
-	private static final int CURSOR = 0xFFC1C1BD, SELECTION = 0xFF989AA4;
 	private static final int INSET = 4;
 	private static final int MAX_HISTORY = 64;
 	private static final Font METRICS_FONT = new Font(id -> ClientUtil.mc.font.getFontSet(LogicFont.ID), false);
@@ -185,14 +184,14 @@ public class LogicEditBox extends EditBox implements Clippable {
 				y,
 				Math.max(cursorX, highlightX),
 				y + LogicFont.LINE_H,
-				ARGB32.multiply(SELECTION, accent)
+				ARGB32.multiply(LogicColors.SELECTION, accent)
 			);
 		}
 		// 整段一次绘制，按光标切成两段时，前缀宽度与逐字推进的取整不一致，后半段会右移
 		if (!text.isEmpty()) gui.drawString(font, format(text, displayPos), x, y, color, getTextShadow());
 		if (hint != null && text.isEmpty() && !isFocused()) gui.drawString(font, hint, cursorX, y, LogicColors.HINT, getTextShadow());
 		if (isFocused() && (Util.getMillis() - focusedTime) / BLINK_MS % 2L == 0L && valid)
-			gui.fill(RenderType.guiOverlay(), cursorX, y, cursorX + 1, y + LogicFont.LINE_H, ARGB32.multiply(CURSOR, accent));
+			gui.fill(RenderType.guiOverlay(), cursorX, y, cursorX + 1, y + LogicFont.LINE_H, ARGB32.multiply(LogicColors.CURSOR, accent));
 	}
 	@Override
 	public void setMaxLength(int length) {

@@ -10,10 +10,7 @@ import org.jetbrains.annotations.Nullable;
  * 锚点在出现时确定，出现与收起时伴随缩放和淡入淡出。
  */
 public class LogicTooltip {
-	/**
-	 * 内边距、鼠标偏移 X、鼠标偏移 Y、边缘留距、行高。
-	 * 前四项由 4 / 15 / 19 / 7 按 0.4 折算。
-	 */
+	/** 内边距、鼠标偏移 X、鼠标偏移 Y、边缘留距、行高。 */
 	private static final int PAD = 2, OFFSET_X = 6, OFFSET_Y = 8, EDGE = 3, LINE_H = 8;
 	/** 物品经 {@code GuiGraphics.renderItem} 画在 z=150，要放在它上面。 */
 	private static final float Z = 200;
@@ -86,7 +83,7 @@ public class LogicTooltip {
 		pose.translate(-mouseX, -mouseY, 0F);
 		gui.fill(tx, ty, tx + w, ty + h, withAlpha(LogicColors.TIP_BG, alpha));
 		for (var i = 0; i < lines.length; i++)
-			LogicFont.drawOutlined(gui, LogicFont.rich(lines[i]), tx + PAD, ty + PAD + i * LINE_H, withAlpha(LogicColors.TIP_TEXT, alpha));
+			LogicFont.drawOutlined(gui, LogicFont.rich(lines[i]), tx + PAD, ty + PAD + i * LINE_H, withAlpha(LogicColors.TEXT_LIGHT, alpha));
 		pose.popPose();
 	}
 	private static float smoother(float t) {

@@ -13,7 +13,6 @@ public class ConfirmDialog extends LogicDialogScreen {
 	private static final int CONTENT_W = 200;
 	/** 标题压在横条上，正文与按钮沿用命名对话框的间距。 */
 	private static final int GAP = 4, BODY_H = LogicFont.LINE_H;
-	/** 取消/确定按 200×54 折算，行高 40→16 的比例为 0.375。 */
 	private static final int BUTTON_W = 75, BUTTON_H = 20, BUTTON_GAP = 4, BOTTOM_PAD = 8;
 	private static final int LABEL_Y = 0;
 	private static final int BAR_Y = LABEL_Y + LogicFont.LINE_H;

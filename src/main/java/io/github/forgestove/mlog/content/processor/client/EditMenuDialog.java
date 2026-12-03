@@ -16,11 +16,10 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import java.util.List;
 /** 编辑菜单，清除 / 复制到剪贴板 / 从剪贴板导入 / 重新运行。 */
 public class EditMenuDialog extends LogicDialogScreen {
-	/** 按行高 40→16 的 0.4 比例折算，60 × 0.4 = 24。 */
 	private static final int ROW_H = 24;
 	/** 图标贴左，文字在图标右侧剩余空间内居中。 */
 	private static final int ICON_PAD = 6;
-	/** 菜单按钮不撑满内容区，280 按行高 40→16 的 0.4 比例折算。 */
+	/** 菜单按钮不撑满内容区。 */
 	private static final int CONTENT_W = 120;
 	/** 底框在内容区里垂直居中，行的起点由此确定。 */
 	private int listTop;
@@ -54,7 +53,7 @@ public class EditMenuDialog extends LogicDialogScreen {
 				var y = self.getY();
 				// 常态纯黑底、悬停灰色底
 				// 图标贴左，文字在右侧居中
-				gui.fill(x, y, x + self.getWidth(), y + self.getHeight(), hovered ? LogicColors.FLAT_OVER : 0xFF000000);
+				gui.fill(x, y, x + self.getWidth(), y + self.getHeight(), hovered ? LogicColors.FLAT_OVER : LogicColors.BLACK);
 				if (hovered) LogicCursor.setHand();
 				var iconX = x + ICON_PAD;
 				action.icon.render(gui, iconX, LogicIcons.centerY(y, ROW_H), LogicColors.TEXT);

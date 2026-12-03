@@ -29,14 +29,10 @@ public abstract class LogicDialogScreen extends ScrollableScreen {
 	private static final int TITLE_PAD = 2, BAR_GAP = 2;
 	private static final int CONTENT_GAP = 4;
 	protected static final int TITLE_AREA_H = TITLE_PAD + 30 + BAR_GAP + LogicGuiTextures.UNDERLINE_H + CONTENT_GAP;
-	/**
-	 * 对话框按钮按 210×64 折算。
-	 * 主界面底部按钮对应 160×64，故比它更长。
-	 */
+	/** 对话框按钮比主界面底部按钮更长。 */
 	private static final int BUTTON_W = 79, BUTTON_H = 24, BUTTON_GAP = 4;
 	private static final int CONTENT_BUTTON_GAP = 6;
 	private static final int BUTTON_AREA_H = CONTENT_BUTTON_GAP + BUTTON_H + MARGIN;
-	private static final int CONTENT_DIV = 5;
 	protected final ProcessorScreen parent;
 	/** 关闭时回到的界面，嵌套对话框在构造后覆盖它。 */
 	protected Screen returnTo;
@@ -52,7 +48,7 @@ public abstract class LogicDialogScreen extends ScrollableScreen {
 		return (width - contentWidth()) / 2;
 	}
 	protected int contentWidth() {
-		return width * (CONTENT_DIV - 1) / CONTENT_DIV;
+		return width * 3 / 4;
 	}
 	protected int contentTop() {
 		return TITLE_AREA_H;

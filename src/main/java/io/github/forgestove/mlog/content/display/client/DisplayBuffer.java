@@ -18,6 +18,7 @@ import com.mojang.math.Axis;
 import io.github.forgestove.mlog.content.processor.logic.DrawAlign;
 import io.github.forgestove.mlog.content.processor.logic.DrawCmd;
 import io.github.forgestove.mlog.content.processor.logic.GraphicsType;
+import io.github.forgestove.mlog.foundation.gui.LogicColors;
 import io.github.forgestove.mlog.foundation.utility.ClientUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font.DisplayMode;
@@ -56,7 +57,7 @@ public class DisplayBuffer {
 	private static final List<DisplayBuffer> RETIRED = new ArrayList<>();
 	private final RenderType renderType;
 	private final PoseStack pose = new PoseStack();
-	private int color = 0xFFFFFFFF;
+	private int color = LogicColors.WHITE;
 	private float stroke = 1F;
 	private RenderTarget target;
 	private int width, height;
@@ -125,10 +126,10 @@ public class DisplayBuffer {
 	private static void makeOpaque(int width, int height) {
 		var builder = Tesselator.getInstance().begin(Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
 		var matrix = new Matrix4f();
-		builder.addVertex(matrix, 0F, 0F, 0F).setColor(0xFFFFFFFF);
-		builder.addVertex(matrix, width, 0F, 0F).setColor(0xFFFFFFFF);
-		builder.addVertex(matrix, width, height, 0F).setColor(0xFFFFFFFF);
-		builder.addVertex(matrix, 0F, height, 0F).setColor(0xFFFFFFFF);
+		builder.addVertex(matrix, 0F, 0F, 0F).setColor(LogicColors.WHITE);
+		builder.addVertex(matrix, width, 0F, 0F).setColor(LogicColors.WHITE);
+		builder.addVertex(matrix, width, height, 0F).setColor(LogicColors.WHITE);
+		builder.addVertex(matrix, 0F, height, 0F).setColor(LogicColors.WHITE);
 		RenderSystem.enableBlend();
 		RenderSystem.blendFuncSeparate(GlConst.GL_ZERO, GlConst.GL_ONE, GlConst.GL_ONE, GlConst.GL_ZERO);
 		RenderSystem.setShader(GameRenderer::getPositionColorShader);
@@ -307,7 +308,7 @@ public class DisplayBuffer {
 	}
 	private void reset() {
 		fillBackground();
-		color = 0xFFFFFFFF;
+		color = LogicColors.WHITE;
 		stroke = 1F;
 		pose.setIdentity();
 	}

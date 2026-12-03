@@ -22,12 +22,9 @@ import java.util.Map;
 import java.util.function.Consumer;
 /** 粒子效果，网格预览所有粒子，点击选中。 */
 public class EffectsDialog extends LogicDialogScreen {
-	/** 按 280 单位、行高 40→16 的 0.4 比例折算。 */
 	private static final int PAD = 4, CELL = 112;
 	/** 标题横条下沿再留出间距，网格从这里开始。 */
 	private static final int CONTENT_TOP = 20;
-	/** 棋盘格纹理 128 见方、每格 16 像素，悬停时叠一层黑。 */
-	private static final int HOVER_DARKEN = 0x33000000;
 	/** 每刻 50ms，一帧内最多补 4 刻，避免长时间未渲染后一次补太多。 */
 	private static final long TICK_NANOS = 50_000_000L;
 	private final Consumer<String> onPick;
@@ -40,15 +37,15 @@ public class EffectsDialog extends LogicDialogScreen {
 		this.onPick = onPick;
 	}
 	private static void outline(GuiGraphics gui, int x, int y) {
-		gui.fill(x, y, x + CELL, y + 1, 0xFF000000);
-		gui.fill(x, y + CELL - 1, x + CELL, y + CELL, 0xFF000000);
-		gui.fill(x, y + 1, x + 1, y + CELL - 1, 0xFF000000);
-		gui.fill(x + CELL - 1, y + 1, x + CELL, y + CELL - 1, 0xFF000000);
+		gui.fill(x, y, x + CELL, y + 1, LogicColors.BLACK);
+		gui.fill(x, y + CELL - 1, x + CELL, y + CELL, LogicColors.BLACK);
+		gui.fill(x, y + 1, x + 1, y + CELL - 1, LogicColors.BLACK);
+		gui.fill(x + CELL - 1, y + 1, x + CELL, y + CELL - 1, LogicColors.BLACK);
 	}
 	/** 棋盘格底一次绘制，悬停时调暗。 */
 	private static void checker(GuiGraphics gui, int x, int y, boolean hovered) {
 		LogicGuiTextures.CHECKER.render(gui, x, y, CELL, CELL);
-		if (hovered) gui.fill(x, y, x + CELL, y + CELL, HOVER_DARKEN);
+		if (hovered) gui.fill(x, y, x + CELL, y + CELL, LogicColors.HOVER_DARKEN);
 	}
 	@Override
 	protected int contentWidth() {

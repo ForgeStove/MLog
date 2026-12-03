@@ -318,6 +318,7 @@
 	"mlog.gui.back": "返回",
 	"mlog.gui.cancel": "取消",
 	"mlog.gui.confirm": "确认",
+	"mlog.gui.details": "详情",
 	"mlog.gui.edit": "编辑",
 	"mlog.gui.edit.clear": "清除",
 	"mlog.gui.edit.clear.confirm": "确定要清除此处理器中的所有代码吗？",

@@ -25,15 +25,14 @@ import java.util.List;
 import java.util.Locale;
 /** 语句表，顶部搜索，下面按分类分组列出全部语句，点击插入。 */
 public class AddStatementDialog extends LogicDialogScreen {
-	/** 按钮尺寸与列数，按行高 40→16 的 0.4 比例折算，每行三个。 */
+	/** 按钮尺寸与列数，每行三个。 */
 	private static final int ITEM_W = 52, ITEM_H = 20, COLS = 3;
 	private static final int HEADER_H = 16;
 	private static final int SEARCH_MIN_W = 60;
-	/** 分类行右端的内缩，5 单位按 0.4 折算。 */
+	/** 分类行右端的内缩。 */
 	private static final int HEADER_PAD = 2;
 	/** 内容区留白与图标、分隔线的间距。 */
 	private static final int PAD = 4, ICON_GAP = 4, BAR_GAP = 4;
-	/** 图标 15 单位按行高 40→16 的 0.4 比例折为约 6 像素，故取 {@code 0.55}。 */
 	private static final float ICON_SCALE = 0.55F;
 	/**
 	 * 字形留白与文字行高不对齐，靠这两个值校正。
@@ -232,7 +231,7 @@ public class AddStatementDialog extends LogicDialogScreen {
 			LogicCursor.setHand();
 			if (Language.getInstance().has(entry.tipKey())) hoveredTip = entry.tipKey();
 		}
-		gui.fill(x, y, x + ITEM_W, y + ITEM_H, hovered ? LogicColors.FLAT_OVER : 0xFF000000);
+		gui.fill(x, y, x + ITEM_W, y + ITEM_H, hovered ? LogicColors.FLAT_OVER : LogicColors.BLACK);
 		LogicFont.drawOutlinedCentered(gui, LogicFont.text(entry.nameKey()), x + ITEM_W / 2, y + (ITEM_H - 8) / 2, entry.category().color);
 	}
 	@Override

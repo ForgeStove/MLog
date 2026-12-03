@@ -41,9 +41,9 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 public class OptionPopupScreen extends ScrollableScreen {
-	/** 选项行高，按 0.4 折算自 40。 */
+	/** 选项行高。 */
 	private static final int ROW_H = 16, PAD = 2;
-	/** 分组按钮行的高度，按 0.4 折算自 50。 */
+	/** 分组按钮行的高度。 */
 	private static final int GROUP_H = 20;
 	/** 横排分类按钮的最小宽度，弹窗最小宽度为其总和。 */
 	private static final int GROUP_BTN_W = 24;
@@ -51,7 +51,7 @@ public class OptionPopupScreen extends ScrollableScreen {
 	private static final int ICON_W = 16;
 	/** 试听按钮与选项行同高的正方形，边长 16。 */
 	private static final int PREVIEW_W = 16;
-	/** 分组按钮选中时高亮边框的粗细，按 0.4 折算自 4 得 1.6，取 2。 */
+	/** 分组按钮选中时高亮边框的粗细。 */
 	private static final int GROUP_BORDER = 2;
 	/** 搜索行的留白要大于 {@link #PAD}（{@code PANE_SOLID} 的灰边宽 2）。 */
 	private static final int SEARCH_PAD = 4;

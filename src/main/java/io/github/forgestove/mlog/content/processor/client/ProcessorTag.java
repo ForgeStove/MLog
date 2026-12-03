@@ -3,6 +3,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.forgestove.mlog.content.processor.AbstractProcessorBlockEntity;
 import io.github.forgestove.mlog.content.processor.WorldProcessorBlock;
+import io.github.forgestove.mlog.foundation.gui.LogicColors;
 import io.github.forgestove.mlog.foundation.gui.LogicFont;
 import io.github.forgestove.mlog.foundation.utility.ClientUtil;
 import net.minecraft.client.gui.Font.DisplayMode;
@@ -16,7 +17,7 @@ import net.neoforged.neoforge.client.event.RenderLevelStageEvent.Stage;
 import org.joml.Matrix3f;
 import org.joml.Quaternionf;
 public class ProcessorTag {
-	private static final int COLOR = 0x80FFFFFF;
+	
 	public static void onRenderLevel(RenderLevelStageEvent event) {
 		if (event.getStage() != Stage.AFTER_WEATHER) return;
 		var level = ClientUtil.mc.level;
@@ -52,7 +53,7 @@ public class ProcessorTag {
 			text,
 			-width / 2F,
 			0F,
-			COLOR,
+			LogicColors.PROCESSOR_TAG,
 			false,
 			pose.last().pose(),
 			buffers,

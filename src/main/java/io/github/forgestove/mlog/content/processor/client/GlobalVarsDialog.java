@@ -17,7 +17,7 @@ import java.util.Map;
 /** 内置变量表，竖条 / 名称 / 竖条 / 说明四列，分组标题用强调色并带一条横线，说明自动换行。 */
 public class GlobalVarsDialog extends LogicDialogScreen {
 	private static final int STUB = 3, GAP = 2, NAME_W = 76;
-	/** 说明栏约 600 单位，按行高 40→16 的 0.4 比例折算，再加上名称列与竖条。 */
+	/** 说明栏的宽度，再加上名称列与竖条。 */
 	private static final int CONTENT_W = 320;
 	private static final int BAR_MARGIN = 2;
 	/** 说明会自动换行，行高取这里与文字高度的较大者。 */

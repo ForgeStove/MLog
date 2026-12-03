@@ -1,6 +1,7 @@
 package io.github.forgestove.mlog.foundation.gui.valuebox;
 import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.forgestove.mlog.content.processor.behaviour.ValueBoxTransform;
+import io.github.forgestove.mlog.foundation.gui.LogicColors;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.Level;
@@ -13,7 +14,7 @@ public abstract class ValueBox {
 	protected final Component label;
 	protected ValueBoxTransform transform;
 	protected boolean passive;
-	protected int overrideColor = 0xFFFFFFFF;
+	protected int overrideColor = LogicColors.WHITE;
 	protected ValueBoxHover outline = ValueBoxHover.PX_4;
 	protected ValueBox(Level level, BlockPos pos, Component label, ValueBoxTransform transform) {
 		this.level = level;

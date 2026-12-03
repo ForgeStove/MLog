@@ -15,7 +15,7 @@ import java.util.function.Consumer;
 
 /** 拖滑条只改预览，确定时才写回卡片。 */
 public class ColorPickerDialog extends LogicDialogScreen {
-	/** 均按纹理原始尺寸的 0.4 折算，轨道与把手同为 16 高。 */
+	/** 轨道与把手同为 16 高。 */
 	private static final int PREVIEW = 80, TRACK_W = 148, TRACK_H = 16, TRACK_GAP = 2, FIELD_W = 52;
 	private static final int GAP = 2;
 	/** 面板纹理的边框厚度为 2 像素。 */

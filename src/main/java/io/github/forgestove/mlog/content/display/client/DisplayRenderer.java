@@ -5,6 +5,7 @@ import io.github.forgestove.mlog.content.display.DisplayGroup;
 import io.github.forgestove.mlog.content.display.TileLogicDisplayBlock;
 import io.github.forgestove.mlog.content.display.TileLogicDisplayBlockEntity;
 import io.github.forgestove.mlog.content.processor.logic.DrawCmd;
+import io.github.forgestove.mlog.foundation.gui.LogicColors;
 import io.github.forgestove.mlog.foundation.networking.DisplaySyncPayload;
 import io.github.forgestove.mlog.foundation.utility.ClientUtil;
 import net.minecraft.client.renderer.LightTexture;
@@ -403,7 +404,7 @@ public class DisplayRenderer implements BlockEntityRenderer<TileLogicDisplayBloc
 			var y = HALF + normal.getY() * HALF + u.getStepY() * du + v.getStepY() * dv;
 			var z = HALF + normal.getZ() * HALF + u.getStepZ() * du + v.getStepZ() * dv;
 			consumer.addVertex(pose.last(), x, y, z)
-				.setColor(0xFFFFFFFF)
+				.setColor(LogicColors.WHITE)
 				.setUv(textureU, textureV)
 				.setUv2(LightTexture.FULL_BRIGHT & 0xFFFF, LightTexture.FULL_BRIGHT >> 16);
 		}

@@ -318,6 +318,7 @@
 	"mlog.gui.back": "Back",
 	"mlog.gui.cancel": "Cancel",
 	"mlog.gui.confirm": "Confirm",
+	"mlog.gui.details": "Details",
 	"mlog.gui.edit": "Edit",
 	"mlog.gui.edit.clear": "Clear",
 	"mlog.gui.edit.clear.confirm": "Are you sure you want to clear all code from this processor?",

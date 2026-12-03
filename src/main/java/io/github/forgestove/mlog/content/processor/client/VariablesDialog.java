@@ -19,24 +19,16 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-/** 变量表，变量名、值、类型三列以竖条分隔，末根竖条与类型标签按类型着色，值变化时闪现强调色。 */
 public class VariablesDialog extends LogicDialogScreen {
-	/** 行高，按 0.36 比例折算 45 单位，45 × 0.36 ≈ 16。 */
 	private static final int ROW_H = 16;
-	/** 竖条宽、列间距、变量名列宽、类型标签列宽，均按 0.36 折算。 */
+	/** 竖条宽、列间距、变量名列宽、类型标签列宽。 */
 	private static final int STUB = 3, GAP = 2, NAME_W = 40, TYPE_W = 44;
-	/**
-	 * 变量名列最多为默认宽度的三倍。
-	 * 更长的名字换行，不再撑宽这一列。
-	 */
 	private static final int NAME_MAX_W = NAME_W * 3;
 	private static final long FLASH_MS = 200;
-	/** 内容区宽度，各列按行高 40→16 的比例折算并计两侧内边距。 */
 	private static final int CONTENT_W = 220;
 	private final List<Entry> entries = new ArrayList<>();
 	private final Map<String, String> lastValues = new HashMap<>();
 	private final Map<String, Long> flashUntil = new HashMap<>();
-	/** 推送时整份替换，引用没变就说明内容没变，不用重排。 */
 	private @Nullable CompoundTag lastSnapshot;
 	/** 变量名列的实际宽度，随最长的名字增长，上限 {@link #NAME_MAX_W}，下限 {@link #NAME_W}。 */
 	private int nameW = NAME_W;
@@ -57,14 +49,14 @@ public class VariablesDialog extends LogicDialogScreen {
 		};
 	}
 	private static int dim(int color) {
-		return 0xFF000000 | (color >> 16 & 0xFF) / 2 << 16 | (color >> 8 & 0xFF) / 2 << 8 | (color & 0xFF) / 2;
+		return LogicColors.BLACK | (color >> 16 & 0xFF) / 2 << 16 | (color >> 8 & 0xFF) / 2 << 8 | (color & 0xFF) / 2;
 	}
 	@SuppressWarnings("SameParameterValue")
 	private static int lerp(int from, int to, float t) {
 		var r = (int) ((from >> 16 & 0xFF) + ((to >> 16 & 0xFF) - (from >> 16 & 0xFF)) * t);
 		var g = (int) ((from >> 8 & 0xFF) + ((to >> 8 & 0xFF) - (from >> 8 & 0xFF)) * t);
 		var b = (int) ((from & 0xFF) + ((to & 0xFF) - (from & 0xFF)) * t);
-		return 0xFF000000 | r << 16 | g << 8 | b;
+		return LogicColors.BLACK | r << 16 | g << 8 | b;
 	}
 	/** 快照换了才重排，变量位于服务端，客户端只有每 5 tick 推送的快照。 */
 	private void refresh() {
