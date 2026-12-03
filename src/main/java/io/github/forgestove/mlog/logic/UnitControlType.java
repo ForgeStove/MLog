@@ -1,5 +1,7 @@
 package io.github.forgestove.mlog.logic;
-import java.util.*;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Locale;
 /** {@code ucontrol} 的动作。 */
 public enum UnitControlType implements Tipped {
 	idle,

@@ -1,17 +1,25 @@
 package io.github.forgestove.mlog.client.gui.font;
-import com.mojang.blaze3d.font.*;
+import com.mojang.blaze3d.font.GlyphInfo;
 import com.mojang.blaze3d.font.GlyphInfo.SpaceGlyphInfo;
+import com.mojang.blaze3d.font.GlyphProvider;
+import com.mojang.blaze3d.font.SheetGlyphInfo;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.platform.NativeImage.Format;
 import io.github.forgestove.mlog.client.gui.LogicFont;
-import it.unimi.dsi.fastutil.ints.*;
+import it.unimi.dsi.fastutil.ints.IntArraySet;
+import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
+import it.unimi.dsi.fastutil.ints.IntSet;
 import net.minecraft.client.gui.font.glyphs.BakedGlyph;
 import net.minecraft.client.gui.font.providers.FreeTypeUtil;
 import org.jetbrains.annotations.Nullable;
-import org.lwjgl.system.*;
-import org.lwjgl.util.freetype.*;
+import org.lwjgl.system.MemoryStack;
+import org.lwjgl.system.MemoryUtil;
+import org.lwjgl.util.freetype.FT_Bitmap;
+import org.lwjgl.util.freetype.FT_Face;
+import org.lwjgl.util.freetype.FreeType;
 
-import java.nio.*;
+import java.nio.ByteBuffer;
+import java.nio.IntBuffer;
 import java.util.Objects;
 import java.util.function.Function;
 /**

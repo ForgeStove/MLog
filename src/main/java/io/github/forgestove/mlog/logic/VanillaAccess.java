@@ -1,6 +1,8 @@
 package io.github.forgestove.mlog.logic;
-import java.util.*;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.HashMap;
+import java.util.Map;
 public enum VanillaAccess implements LAccess {
 	x,
 	y,
@@ -81,21 +83,21 @@ public enum VanillaAccess implements LAccess {
 		return BY_NAME.get(name);
 	}
 	@Override
-	public boolean blockProperty() {
-		return (flags & AccessFlags.BLOCK_PROPERTY) != 0;
+	public Slot slot() {
+		if ((flags & AccessFlags.SLOT_ITEM) != 0) return Slot.ITEM;
+		if ((flags & AccessFlags.SLOT_FLUID) != 0) return Slot.FLUID;
+		return Slot.NONE;
 	}
 	@Override
 	public boolean listSize() {
 		return (flags & AccessFlags.LIST_SIZE) != 0;
 	}
 	@Override
-	public boolean writable() {
-		return (flags & AccessFlags.WRITABLE) != 0;
+	public boolean blockProperty() {
+		return (flags & AccessFlags.BLOCK_PROPERTY) != 0;
 	}
 	@Override
-	public Slot slot() {
-		if ((flags & AccessFlags.SLOT_ITEM) != 0) return Slot.ITEM;
-		if ((flags & AccessFlags.SLOT_FLUID) != 0) return Slot.FLUID;
-		return Slot.NONE;
+	public boolean writable() {
+		return (flags & AccessFlags.WRITABLE) != 0;
 	}
 }

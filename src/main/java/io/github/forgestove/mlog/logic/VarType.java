@@ -1,7 +1,8 @@
 package io.github.forgestove.mlog.logic;
 import io.github.forgestove.mlog.logic.LVarIO.EntityRef;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;

@@ -1,17 +1,24 @@
 package io.github.forgestove.mlog.client.gui.font;
-import com.mojang.blaze3d.font.*;
+import com.mojang.blaze3d.font.GlyphProvider;
+import com.mojang.blaze3d.font.TrueTypeGlyphProvider;
 import com.mojang.datafixers.util.Either;
-import com.mojang.serialization.*;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.client.gui.font.providers.*;
+import net.minecraft.client.gui.font.providers.FreeTypeUtil;
+import net.minecraft.client.gui.font.providers.GlyphProviderDefinition;
+import net.minecraft.client.gui.font.providers.GlyphProviderType;
 import net.minecraft.client.gui.font.providers.TrueTypeGlyphProviderDefinition.Shift;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import org.lwjgl.PointerBuffer;
-import org.lwjgl.system.*;
-import org.lwjgl.util.freetype.*;
+import org.lwjgl.system.MemoryStack;
+import org.lwjgl.system.MemoryUtil;
+import org.lwjgl.util.freetype.FT_Face;
+import org.lwjgl.util.freetype.FreeType;
 
-import java.io.*;
+import java.io.IOException;
+import java.io.InputStream;
 import java.nio.ByteBuffer;
 /** 常规字形的 provider，对应字体 json 中的 {@code "type": "mlog:regular"}，资源可以是 WOFF2，见 {@link FontData}。 */
 public record TTFGlyphProviderDefinition(

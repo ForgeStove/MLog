@@ -3,7 +3,10 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.*;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 /**
  * 内置变量表，既是 {@link LAssembler} 编译时查的常量表，也是内置变量界面上的文档。
  * 随世界变化的值在各处理器间共享同一 {@link LVar}，由 {@link #update} 每 tick 刷新。

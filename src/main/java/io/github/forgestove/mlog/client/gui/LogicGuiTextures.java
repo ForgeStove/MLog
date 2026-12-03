@@ -1,8 +1,10 @@
 package io.github.forgestove.mlog.client.gui;
 import io.github.forgestove.mlog.core.util.MLogUtil;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.*;
-import net.minecraft.client.renderer.texture.*;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiSpriteManager;
+import net.minecraft.client.renderer.texture.SpriteContents;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.metadata.gui.GuiSpriteScaling.NineSlice;
 import net.minecraft.client.resources.metadata.gui.GuiSpriteScaling.NineSlice.Border;
 import net.minecraft.resources.ResourceLocation;

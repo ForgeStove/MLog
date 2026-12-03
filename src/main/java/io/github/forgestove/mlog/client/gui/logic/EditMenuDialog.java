@@ -1,5 +1,9 @@
 package io.github.forgestove.mlog.client.gui.logic;
-import io.github.forgestove.mlog.client.gui.*;
+import io.github.forgestove.mlog.client.gui.LogicCursor;
+import io.github.forgestove.mlog.client.gui.LogicFont;
+import io.github.forgestove.mlog.client.gui.LogicIcons;
+import io.github.forgestove.mlog.client.gui.LogicSounds;
+import io.github.forgestove.mlog.client.gui.ProcessorScreen;
 import io.github.forgestove.mlog.client.gui.component.LogicCellButton;
 import io.github.forgestove.mlog.content.processor.AbstractProcessorBlockEntity;
 import io.github.forgestove.mlog.core.net.ProcessorTagPayload;
@@ -10,7 +14,8 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.util.List;
 
-import static io.github.forgestove.mlog.client.gui.LogicColors.*;
+import static io.github.forgestove.mlog.client.gui.LogicColors.FLAT_OVER;
+import static io.github.forgestove.mlog.client.gui.LogicColors.TEXT;
 import static io.github.forgestove.mlog.core.util.MLogClientUtil.mc;
 /** 编辑菜单，清除 / 复制到剪贴板 / 从剪贴板导入 / 重新运行。 */
 public class EditMenuDialog extends LogicDialogScreen {
@@ -90,8 +95,9 @@ public class EditMenuDialog extends LogicDialogScreen {
 				try {
 					var text = mc.keyboardHandler.getClipboard();
 					canvas.setStatements(LAssembler.read(text, parent.privileged()));
-				} catch (RuntimeException ignored) {
-					// 剪贴板里不是合法逻辑代码，保持原样
+				} catch (RuntimeException e) {
+					mc.setScreen(new ExceptionDialog(parent, e));
+					return;
 				}
 			}
 			// 即使代码没改也要重发，否则服务端不会重新编译

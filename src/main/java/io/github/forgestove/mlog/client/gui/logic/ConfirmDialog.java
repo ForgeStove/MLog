@@ -1,11 +1,16 @@
 package io.github.forgestove.mlog.client.gui.logic;
-import io.github.forgestove.mlog.client.gui.*;
+import io.github.forgestove.mlog.client.gui.LogicFont;
+import io.github.forgestove.mlog.client.gui.LogicGuiTextures;
+import io.github.forgestove.mlog.client.gui.LogicIcons;
+import io.github.forgestove.mlog.client.gui.ProcessorScreen;
 import io.github.forgestove.mlog.client.gui.component.LogicButton;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import org.lwjgl.glfw.GLFW;
 
-import static io.github.forgestove.mlog.client.gui.LogicColors.*;
+import static io.github.forgestove.mlog.client.gui.LogicColors.ACCENT;
+import static io.github.forgestove.mlog.client.gui.LogicColors.STAGE;
+import static io.github.forgestove.mlog.client.gui.LogicColors.TEXT;
 /** 确认对话框，顶部标题、中间正文与底部取消/确定。 */
 public class ConfirmDialog extends LogicDialogScreen {
 	private static final int CONTENT_W = 200;

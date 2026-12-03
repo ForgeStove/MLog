@@ -1,5 +1,9 @@
 package io.github.forgestove.mlog.client.gui.logic;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.BitSet;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
 /** 连线避让，区间重叠的曲线分到不同 lane，靠伸出距离错开。 */
 public class JumpCurveLayout {
 	/** 最内层的伸出距离。 */

@@ -1,12 +1,19 @@
 package io.github.forgestove.mlog.client.render;
-import com.mojang.blaze3d.vertex.*;
-import io.github.forgestove.mlog.content.display.*;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import io.github.forgestove.mlog.content.display.DisplayGroup;
+import io.github.forgestove.mlog.content.display.TileLogicDisplayBlock;
+import io.github.forgestove.mlog.content.display.TileLogicDisplayBlockEntity;
 import io.github.forgestove.mlog.core.net.DisplaySyncPayload;
 import io.github.forgestove.mlog.logic.DrawCmd;
-import net.minecraft.client.renderer.*;
+import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.MultiBufferSource.BufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
-import net.minecraft.core.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.FrontAndTop;
+import net.minecraft.core.Vec3i;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -17,7 +24,13 @@ import net.neoforged.neoforge.client.event.RenderLevelStageEvent.Stage;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 import static io.github.forgestove.mlog.core.util.MLogClientUtil.mc;
 /**

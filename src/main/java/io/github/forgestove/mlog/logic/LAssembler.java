@@ -1,11 +1,15 @@
 package io.github.forgestove.mlog.logic;
 import io.github.forgestove.mlog.logic.LExecutor.LInstruction;
 import io.github.forgestove.mlog.logic.LStatements.JumpStatement;
-import net.minecraft.core.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 public class LAssembler {
 	public final Map<String, LVar> vars = new LinkedHashMap<>();
 	public LInstruction[] instructions = {};

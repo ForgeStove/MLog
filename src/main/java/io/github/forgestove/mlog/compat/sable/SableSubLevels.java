@@ -1,5 +1,6 @@
 package io.github.forgestove.mlog.compat.sable;
-import dev.ryanhcode.sable.companion.*;
+import dev.ryanhcode.sable.companion.SableCompanion;
+import dev.ryanhcode.sable.companion.SubLevelAccess;
 import io.github.forgestove.mlog.core.Mods;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;

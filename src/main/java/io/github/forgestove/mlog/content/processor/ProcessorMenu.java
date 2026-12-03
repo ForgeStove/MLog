@@ -1,11 +1,14 @@
 package io.github.forgestove.mlog.content.processor;
 import io.github.forgestove.mlog.core.net.LogicVarsPayload;
-import io.github.forgestove.mlog.core.register.*;
+import io.github.forgestove.mlog.core.register.MLogBlocks;
+import io.github.forgestove.mlog.core.register.MLogMenus;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.player.*;
-import net.minecraft.world.inventory.*;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.network.PacketDistributor;

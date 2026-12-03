@@ -1,12 +1,14 @@
 package io.github.forgestove.mlog.client.audio;
 import io.github.forgestove.mlog.core.net.MusicPayload;
-import net.minecraft.client.resources.sounds.*;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.sounds.SoundSource;
 import net.neoforged.neoforge.client.event.ClientTickEvent.Post;
 import net.neoforged.neoforge.client.event.sound.PlaySoundEvent;
 
-import java.util.*;
+import java.util.HashSet;
+import java.util.Set;
 
 import static io.github.forgestove.mlog.core.util.MLogClientUtil.mc;
 /**
@@ -34,8 +36,7 @@ public class ClientMusic {
 			if (playing) return;
 			manager.stop(null, SoundSource.MUSIC);
 			PLAYING.clear();
-		}
-		else if (!PLAYING.isEmpty()) return;
+		} else if (!PLAYING.isEmpty()) return;
 		if (id == null) return;
 		var event = BuiltInRegistries.SOUND_EVENT.get(id);
 		if (event == null) return;

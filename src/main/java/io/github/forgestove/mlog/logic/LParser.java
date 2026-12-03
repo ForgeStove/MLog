@@ -1,7 +1,11 @@
 package io.github.forgestove.mlog.logic;
-import io.github.forgestove.mlog.logic.LStatements.*;
+import io.github.forgestove.mlog.logic.LStatements.InvalidStatement;
+import io.github.forgestove.mlog.logic.LStatements.JumpStatement;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 /** 逻辑代码的词法与语法分析。 */
 public class LParser {
 	private static final int MAX_TOKENS = 16, MAX_JUMPS = 500;

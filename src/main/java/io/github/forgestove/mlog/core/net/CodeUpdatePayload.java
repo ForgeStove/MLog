@@ -2,7 +2,8 @@ package io.github.forgestove.mlog.core.net;
 import io.github.forgestove.mlog.core.util.MLogUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.*;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 public record CodeUpdatePayload(BlockPos pos, String code) implements CustomPacketPayload {
 	public static final Type<CodeUpdatePayload> TYPE = new Type<>(MLogUtil.getMLogRes("code_update"));

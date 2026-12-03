@@ -1,6 +1,9 @@
 package io.github.forgestove.mlog.client.gui.logic;
-import io.github.forgestove.mlog.client.gui.*;
-import io.github.forgestove.mlog.client.gui.component.*;
+import io.github.forgestove.mlog.client.gui.LogicFont;
+import io.github.forgestove.mlog.client.gui.LogicGuiTextures;
+import io.github.forgestove.mlog.client.gui.ProcessorScreen;
+import io.github.forgestove.mlog.client.gui.component.LogicButton;
+import io.github.forgestove.mlog.client.gui.component.LogicEditBox;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.Nullable;
@@ -8,7 +11,10 @@ import org.lwjgl.glfw.GLFW;
 
 import java.util.function.Consumer;
 
-import static io.github.forgestove.mlog.client.gui.LogicColors.*;
+import static io.github.forgestove.mlog.client.gui.LogicColors.ACCENT;
+import static io.github.forgestove.mlog.client.gui.LogicColors.FIELD_LINE;
+import static io.github.forgestove.mlog.client.gui.LogicColors.STAGE;
+import static io.github.forgestove.mlog.client.gui.LogicColors.TEXT;
 public class TextInputDialog extends LogicDialogScreen {
 	private static final int CONTENT_W = 200;
 	/** 输入框比字形高 4 像素，并把下划线高计入自身，点下划线也能命中。 */

@@ -1,8 +1,11 @@
 package io.github.forgestove.mlog.core.register;
 import io.github.forgestove.mlog.MLog;
-import net.minecraft.world.item.*;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.GameMasterBlockItem;
 import net.minecraft.world.item.Item.Properties;
-import net.neoforged.neoforge.registries.*;
+import net.minecraft.world.item.Rarity;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.DeferredRegister.Items;
 public class MLogItems {
 	public static final Items ITEMS = DeferredRegister.createItems(MLog.ID);

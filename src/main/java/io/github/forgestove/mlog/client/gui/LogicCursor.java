@@ -1,8 +1,10 @@
 package io.github.forgestove.mlog.client.gui;
-import net.neoforged.neoforge.client.event.ScreenEvent.Render.*;
+import net.neoforged.neoforge.client.event.ScreenEvent.Render.Post;
+import net.neoforged.neoforge.client.event.ScreenEvent.Render.Pre;
 import org.lwjgl.glfw.GLFW;
 
-import java.util.*;
+import java.util.HashMap;
+import java.util.Map;
 
 import static io.github.forgestove.mlog.core.util.MLogClientUtil.mc;
 /**

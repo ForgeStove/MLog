@@ -1,5 +1,6 @@
 package io.github.forgestove.mlog.logic;
-import java.util.*;
+import java.util.Arrays;
+import java.util.List;
 /** {@code uradar} 的排序依据。 */
 public enum RadarSort {
 	distance,

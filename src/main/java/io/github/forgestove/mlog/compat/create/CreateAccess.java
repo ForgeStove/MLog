@@ -1,9 +1,11 @@
 package io.github.forgestove.mlog.compat.create;
 import io.github.forgestove.mlog.core.Mods;
-import io.github.forgestove.mlog.logic.*;
+import io.github.forgestove.mlog.logic.AccessFlags;
+import io.github.forgestove.mlog.logic.LAccess;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.*;
+import java.util.HashMap;
+import java.util.Map;
 public enum CreateAccess implements LAccess {
 	filter(AccessFlags.SIDED | AccessFlags.WRITABLE),
 	value(AccessFlags.WRITABLE),
@@ -57,11 +59,11 @@ public enum CreateAccess implements LAccess {
 		return (flags & AccessFlags.BLOCK_PROPERTY) != 0;
 	}
 	@Override
-	public boolean sided() {
-		return (flags & AccessFlags.SIDED) != 0;
-	}
-	@Override
 	public boolean writable() {
 		return (flags & AccessFlags.WRITABLE) != 0;
+	}
+	@Override
+	public boolean sided() {
+		return (flags & AccessFlags.SIDED) != 0;
 	}
 }

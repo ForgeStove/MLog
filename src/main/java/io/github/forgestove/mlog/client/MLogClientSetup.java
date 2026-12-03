@@ -1,7 +1,9 @@
 package io.github.forgestove.mlog.client;
 import io.github.forgestove.mlog.client.gui.ProcessorScreen;
-import io.github.forgestove.mlog.client.render.*;
-import io.github.forgestove.mlog.core.register.*;
+import io.github.forgestove.mlog.client.render.DisplayRenderer;
+import io.github.forgestove.mlog.client.render.DisplayScreenModel;
+import io.github.forgestove.mlog.core.register.MLogBlockEntities;
+import io.github.forgestove.mlog.core.register.MLogMenus;
 import io.github.forgestove.mlog.core.util.MLogUtil;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers;

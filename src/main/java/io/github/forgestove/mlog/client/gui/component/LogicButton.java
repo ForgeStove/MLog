@@ -1,5 +1,9 @@
 package io.github.forgestove.mlog.client.gui.component;
-import io.github.forgestove.mlog.client.gui.*;
+import io.github.forgestove.mlog.client.gui.LogicCursor;
+import io.github.forgestove.mlog.client.gui.LogicFont;
+import io.github.forgestove.mlog.client.gui.LogicGuiTextures;
+import io.github.forgestove.mlog.client.gui.LogicIcons;
+import io.github.forgestove.mlog.client.gui.LogicSounds;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.network.chat.Component;

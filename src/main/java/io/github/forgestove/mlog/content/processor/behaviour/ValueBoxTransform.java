@@ -1,10 +1,13 @@
 package io.github.forgestove.mlog.content.processor.behaviour;
 import io.github.forgestove.mlog.content.processor.AbstractProcessorBlock;
-import net.minecraft.core.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.*;
-import org.joml.*;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import org.joml.Matrix3d;
+import org.joml.Quaternionf;
 
 import java.util.function.BiPredicate;
 public abstract class ValueBoxTransform {

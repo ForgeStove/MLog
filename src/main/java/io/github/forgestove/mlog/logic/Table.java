@@ -2,7 +2,9 @@ package io.github.forgestove.mlog.logic;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
-import java.util.function.*;
+import java.util.function.Consumer;
+import java.util.function.Function;
+import java.util.function.Supplier;
 /** 语句参数区的布局声明，界面层按调用顺序将参数元素自左向右、自上而下排列。 */
 public interface Table {
 	/** {@code field} 的宽度取该值表示撑满所在行的剩余空间。 */

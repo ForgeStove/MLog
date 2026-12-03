@@ -1,5 +1,6 @@
 package io.github.forgestove.mlog.logic;
-import java.util.*;
+import java.util.Arrays;
+import java.util.List;
 /** {@code ulocate} 的寻找目标。 */
 public enum LocateType {
 	block,

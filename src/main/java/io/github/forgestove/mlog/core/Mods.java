@@ -6,35 +6,31 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.fml.loading.LoadingModList;
-import org.checkerframework.checker.nullness.qual.NonNull;
-import org.jetbrains.annotations.Contract;
 
-import java.util.*;
+import java.util.Locale;
+import java.util.Optional;
 import java.util.function.Supplier;
-@SuppressWarnings("unused")
 public enum Mods {
-	minecraft,
 	create,
+	minecraft,
+	mlog,
 	sable,
-	sableCompanion,
-	;
+	sableCompanion;
 	private final String id;
 	private volatile boolean loaded;
 	Mods() {
 		id = name().toLowerCase(Locale.ROOT);
 	}
-	@Contract(pure = true)
 	public String id() {
 		return id;
 	}
-	public @NonNull Block getBlock(String id) {
+	public Block getBlock(String id) {
 		return BuiltInRegistries.BLOCK.get(rl(id));
 	}
-	@Contract("_ -> new")
-	public @NonNull ResourceLocation rl(String path) {
+	public ResourceLocation rl(String path) {
 		return ResourceLocation.fromNamespaceAndPath(id, path);
 	}
-	public @NonNull Item getItem(String id) {
+	public Item getItem(String id) {
 		return BuiltInRegistries.ITEM.get(rl(id));
 	}
 	public boolean contains(ItemLike entry) {

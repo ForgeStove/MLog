@@ -1,5 +1,8 @@
 package io.github.forgestove.mlog.logic;
-import java.lang.annotation.*;
+import java.lang.annotation.ElementType;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
 /** 标记可被逻辑代码解析的语句类，供 {@link Statements} 经 NeoForge ASM 扫描自动发现并注册。 */
 @Retention(RetentionPolicy.RUNTIME)
 @Target(ElementType.TYPE)

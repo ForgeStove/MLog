@@ -1,5 +1,9 @@
 package io.github.forgestove.mlog.logic;
-import java.util.*;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 public enum GraphicsType implements Tipped {
 	clear,
 	color,

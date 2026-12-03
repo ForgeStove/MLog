@@ -1,7 +1,12 @@
 package io.github.forgestove.mlog.logic;
 import net.minecraft.locale.Language;
 
-import java.util.*;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Objects;
 /** {@code jump} 指令的跳转条件。 */
 public enum ConditionOp implements Tipped {
 	equal("==", (a, b) -> Math.abs(a - b) < 0.000001, Objects::equals),

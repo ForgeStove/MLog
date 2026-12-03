@@ -78,7 +78,7 @@ public abstract class LStatement {
 	}
 	/**
 	 * @return 兼作 lang key 后缀与语句表搜索依据。
-	 * 未注入时按类名推导。
+	 * 	未注入时按类名推导。
 	 */
 	public String typeName() {
 		return id != null ? id : getClass().getSimpleName().replace("Statement", "").toLowerCase(Locale.ROOT);

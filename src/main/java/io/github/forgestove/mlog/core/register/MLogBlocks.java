@@ -1,11 +1,15 @@
 package io.github.forgestove.mlog.core.register;
 import io.github.forgestove.mlog.MLog;
 import io.github.forgestove.mlog.content.display.TileLogicDisplayBlock;
-import io.github.forgestove.mlog.content.memory.*;
-import io.github.forgestove.mlog.content.processor.*;
+import io.github.forgestove.mlog.content.memory.MemoryBankBlock;
+import io.github.forgestove.mlog.content.memory.MemoryCellBlock;
+import io.github.forgestove.mlog.content.memory.WorldCellBlock;
+import io.github.forgestove.mlog.content.processor.MicroProcessorBlock;
+import io.github.forgestove.mlog.content.processor.WorldProcessorBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
-import net.neoforged.neoforge.registries.*;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.DeferredRegister.Blocks;
 public class MLogBlocks {
 	public static final Blocks BLOCKS = DeferredRegister.createBlocks(MLog.ID);

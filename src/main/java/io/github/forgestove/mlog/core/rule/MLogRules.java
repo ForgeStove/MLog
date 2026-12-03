@@ -3,9 +3,11 @@ import net.minecraft.core.HolderLookup.Provider;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.saveddata.SavedData;
-import org.jetbrains.annotations.*;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
-import java.util.*;
+import java.util.EnumMap;
+import java.util.Objects;
 /** 规则存于主世界的存档数据，不随维度切换。 */
 public class MLogRules extends SavedData {
 	private static final String ID = "mlog_rules";

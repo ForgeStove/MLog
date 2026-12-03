@@ -1,5 +1,7 @@
 package io.github.forgestove.mlog.client.gui.component;
-import io.github.forgestove.mlog.client.gui.*;
+import io.github.forgestove.mlog.client.gui.LogicCursor;
+import io.github.forgestove.mlog.client.gui.LogicGuiTextures;
+import io.github.forgestove.mlog.client.gui.LogicSounds;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
@@ -7,7 +9,8 @@ import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 
-import java.util.function.*;
+import java.util.function.Consumer;
+import java.util.function.Supplier;
 /**
  * 界面滑条，取值范围 {@code 0} 至 {@code max}。
  * 轨道渐变由调用方绘制，取值经两个访问器直接读写调用方，自身不留值。

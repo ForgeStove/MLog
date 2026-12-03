@@ -1,5 +1,7 @@
 package io.github.forgestove.mlog.logic;
-import java.util.*;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Locale;
 /** {@code draw print} 的文本对齐方式，决定锚点落在文本块的哪一角。 */
 public enum DrawAlign {
 	bottomLeft,

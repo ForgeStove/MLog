@@ -1,11 +1,20 @@
 package io.github.forgestove.mlog.content.memory;
-import io.github.forgestove.mlog.logic.*;
+import io.github.forgestove.mlog.logic.AccessRegistry;
+import io.github.forgestove.mlog.logic.LVar;
+import io.github.forgestove.mlog.logic.LVarIO;
 import io.github.forgestove.mlog.logic.LVarIO.EntityRef;
+import io.github.forgestove.mlog.logic.Privileged;
+import io.github.forgestove.mlog.logic.Senseable;
+import io.github.forgestove.mlog.logic.Senseables;
+import io.github.forgestove.mlog.logic.VanillaAccess;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup.Provider;
-import net.minecraft.nbt.*;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.level.block.entity.*;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.Arrays;

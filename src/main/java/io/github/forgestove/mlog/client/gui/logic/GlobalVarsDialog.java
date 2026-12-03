@@ -1,14 +1,24 @@
 package io.github.forgestove.mlog.client.gui.logic;
-import io.github.forgestove.mlog.client.gui.*;
+import io.github.forgestove.mlog.client.gui.LogicClip;
+import io.github.forgestove.mlog.client.gui.LogicFont;
+import io.github.forgestove.mlog.client.gui.LogicIcons;
+import io.github.forgestove.mlog.client.gui.LogicRow;
+import io.github.forgestove.mlog.client.gui.LogicText;
+import io.github.forgestove.mlog.client.gui.ProcessorScreen;
 import io.github.forgestove.mlog.client.gui.component.ScrollBar;
 import io.github.forgestove.mlog.logic.GlobalVars;
 import io.github.forgestove.mlog.logic.GlobalVars.Entry;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.util.FormattedCharSequence;
 
-import java.util.*;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
-import static io.github.forgestove.mlog.client.gui.LogicColors.*;
+import static io.github.forgestove.mlog.client.gui.LogicColors.ACCENT;
+import static io.github.forgestove.mlog.client.gui.LogicColors.STUB_CELL;
+import static io.github.forgestove.mlog.client.gui.LogicColors.STUB_DIM;
+import static io.github.forgestove.mlog.client.gui.LogicColors.TEXT;
 /** 内置变量表，竖条 / 名称 / 竖条 / 说明四列，分组标题用强调色并带一条横线，说明自动换行。 */
 public class GlobalVarsDialog extends LogicDialogScreen {
 	private static final int STUB = 3, GAP = 2, NAME_W = 76;

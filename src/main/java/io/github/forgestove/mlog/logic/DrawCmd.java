@@ -3,7 +3,8 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
 /**
  * 传输为 1 字节类型 + 6 个单精度分量 + 变长文本，单条约 25 字节。
  * 坐标降为单精度是因为画布只有几百像素，精度足够而体积减半。

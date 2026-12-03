@@ -1,17 +1,31 @@
 package io.github.forgestove.mlog.client.gui.logic;
-import io.github.forgestove.mlog.client.gui.*;
-import io.github.forgestove.mlog.client.gui.component.*;
-import io.github.forgestove.mlog.client.gui.logic.ClippedCellGrid.*;
-import io.github.forgestove.mlog.logic.*;
+import io.github.forgestove.mlog.client.gui.LogicCursor;
+import io.github.forgestove.mlog.client.gui.LogicFont;
+import io.github.forgestove.mlog.client.gui.LogicGuiTextures;
+import io.github.forgestove.mlog.client.gui.LogicIcons;
+import io.github.forgestove.mlog.client.gui.LogicMatcher;
+import io.github.forgestove.mlog.client.gui.LogicSounds;
+import io.github.forgestove.mlog.client.gui.ProcessorScreen;
+import io.github.forgestove.mlog.client.gui.component.LogicCellButton;
+import io.github.forgestove.mlog.client.gui.component.LogicSearchBox;
+import io.github.forgestove.mlog.client.gui.component.ScrollBar;
+import io.github.forgestove.mlog.client.gui.logic.ClippedCellGrid.CellRow;
+import io.github.forgestove.mlog.client.gui.logic.ClippedCellGrid.HeaderRow;
+import io.github.forgestove.mlog.client.gui.logic.ClippedCellGrid.Row;
+import io.github.forgestove.mlog.logic.LCategory;
+import io.github.forgestove.mlog.logic.Statements;
 import io.github.forgestove.mlog.logic.Statements.Entry;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.locale.Language;
 import org.jetbrains.annotations.Nullable;
 import org.lwjgl.glfw.GLFW;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
 
-import static io.github.forgestove.mlog.client.gui.LogicColors.*;
+import static io.github.forgestove.mlog.client.gui.LogicColors.DARKISH;
+import static io.github.forgestove.mlog.client.gui.LogicColors.FLAT_OVER;
 /** 语句表，顶部搜索，下面按分类分组列出全部语句，点击插入。 */
 public class AddStatementDialog extends LogicDialogScreen {
 	/** 按钮尺寸与列数，按行高 40→16 的 0.4 比例折算，每行三个。 */
@@ -46,8 +60,11 @@ public class AddStatementDialog extends LogicDialogScreen {
 		this.insertAt = insertAt;
 	}
 	private static boolean matches(Entry entry, String query) {
-		return LogicMatcher.contains(entry.id(), query)
-			|| LogicMatcher.contains(LogicFont.text(entry.nameKey()).getString().toLowerCase(Locale.ROOT), query);
+		return LogicMatcher.contains(entry.id(), query) || LogicMatcher.contains(
+			LogicFont.text(entry.nameKey())
+				.getString()
+				.toLowerCase(Locale.ROOT), query
+		);
 	}
 	/**
 	 * 分类标题图标，{@code unknown} 无。

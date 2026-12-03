@@ -3,7 +3,8 @@ import io.github.forgestove.mlog.core.util.MLogUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.*;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 /** 代码、链接与 {@code print} 输出随方块实体同步，不在此重复传输。 */
 public record LogicVarsPayload(BlockPos pos, CompoundTag vars) implements CustomPacketPayload {

@@ -1,10 +1,18 @@
 package io.github.forgestove.mlog.client.gui.logic;
-import io.github.forgestove.mlog.client.gui.*;
-import io.github.forgestove.mlog.client.gui.component.*;
-import io.github.forgestove.mlog.client.gui.logic.ParamElement.*;
+import io.github.forgestove.mlog.client.gui.LogicClip;
+import io.github.forgestove.mlog.client.gui.LogicFont;
+import io.github.forgestove.mlog.client.gui.LogicGuiTextures;
+import io.github.forgestove.mlog.client.gui.LogicSounds;
+import io.github.forgestove.mlog.client.gui.ProcessorScreen;
+import io.github.forgestove.mlog.client.gui.component.Clippable;
+import io.github.forgestove.mlog.client.gui.component.ScrollBar;
+import io.github.forgestove.mlog.client.gui.component.WidgetContainer;
+import io.github.forgestove.mlog.client.gui.logic.ParamElement.Node;
+import io.github.forgestove.mlog.client.gui.logic.ParamElement.Picker;
 import io.github.forgestove.mlog.client.gui.logic.StatementCard.HeaderAction;
-import io.github.forgestove.mlog.logic.*;
+import io.github.forgestove.mlog.logic.LAssembler;
 import io.github.forgestove.mlog.logic.LStatements.JumpStatement;
+import io.github.forgestove.mlog.logic.MLogStatement;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.locale.Language;
@@ -12,7 +20,8 @@ import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.Nullable;
 import org.lwjgl.glfw.GLFW;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
 
 import static io.github.forgestove.mlog.core.util.MLogClientUtil.mc;
 /**

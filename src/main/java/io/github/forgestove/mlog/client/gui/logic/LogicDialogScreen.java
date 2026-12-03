@@ -1,5 +1,9 @@
 package io.github.forgestove.mlog.client.gui.logic;
-import io.github.forgestove.mlog.client.gui.*;
+import io.github.forgestove.mlog.client.gui.LogicFont;
+import io.github.forgestove.mlog.client.gui.LogicGuiTextures;
+import io.github.forgestove.mlog.client.gui.LogicIcons;
+import io.github.forgestove.mlog.client.gui.LogicSounds;
+import io.github.forgestove.mlog.client.gui.ProcessorScreen;
 import io.github.forgestove.mlog.client.gui.component.LogicButton;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -7,7 +11,8 @@ import net.minecraft.client.gui.layouts.LinearLayout;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
-import static io.github.forgestove.mlog.client.gui.LogicColors.*;
+import static io.github.forgestove.mlog.client.gui.LogicColors.ACCENT;
+import static io.github.forgestove.mlog.client.gui.LogicColors.STAGE;
 import static io.github.forgestove.mlog.core.util.MLogClientUtil.mc;
 /** 逻辑编辑器的子对话框，占满整屏，内容居中并比屏幕窄，两侧留白仍可交互。 */
 public abstract class LogicDialogScreen extends ScrollableScreen {

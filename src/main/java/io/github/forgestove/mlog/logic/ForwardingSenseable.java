@@ -31,14 +31,7 @@ public class ForwardingSenseable implements Senseable {
 		return delegate.itemHandler();
 	}
 	@Override
-	public boolean control(
-		String access,
-		LVar value,
-		@Nullable Direction face,
-		@Nullable BlockPos owner,
-		boolean privileged,
-		int index
-	) {
+	public boolean control(String access, LVar value, @Nullable Direction face, @Nullable BlockPos owner, boolean privileged, int index) {
 		return delegate.control(access, value, face, owner, privileged, index);
 	}
 	@Override

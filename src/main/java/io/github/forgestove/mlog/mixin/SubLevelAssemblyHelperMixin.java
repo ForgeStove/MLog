@@ -4,8 +4,10 @@ import dev.ryanhcode.sable.api.SubLevelAssemblyHelper.AssemblyTransform;
 import io.github.forgestove.mlog.compat.sable.SableLinks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import org.spongepowered.asm.mixin.*;
-import org.spongepowered.asm.mixin.injection.*;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Pseudo;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Pseudo
 @Mixin(SubLevelAssemblyHelper.class)

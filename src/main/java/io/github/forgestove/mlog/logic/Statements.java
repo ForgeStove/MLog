@@ -4,7 +4,12 @@ import net.neoforged.fml.ModList;
 import org.slf4j.Logger;
 
 import java.lang.reflect.Constructor;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 import java.util.function.Supplier;
 /** 语句表收集 {@link RegisterStatement} 标注的语句类，供 {@link LParser} 分派与界面枚举。 */
 public class Statements {
@@ -39,7 +44,7 @@ public class Statements {
 	}
 	/**
 	 * @return 语句表条目。
-	 * 分类、特权、隐藏三项取自原型实例，构造器随之缓存。
+	 * 	分类、特权、隐藏三项取自原型实例，构造器随之缓存。
 	 */
 	private static Entry entry(RegisterStatement anno, Class<? extends MLogStatement> cls) throws ReflectiveOperationException {
 		var constructor = cls.getDeclaredConstructor();

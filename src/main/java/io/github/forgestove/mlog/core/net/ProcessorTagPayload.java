@@ -2,7 +2,8 @@ package io.github.forgestove.mlog.core.net;
 import io.github.forgestove.mlog.core.util.MLogUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.*;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 public record ProcessorTagPayload(BlockPos pos, String tag) implements CustomPacketPayload {
 	/** 名称的最大字符数，客户端输入与服务端解码共用。 */

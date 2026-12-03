@@ -1,6 +1,8 @@
 package io.github.forgestove.mlog.core.net;
 import io.github.forgestove.mlog.MLog;
-import io.github.forgestove.mlog.content.display.*;
+import io.github.forgestove.mlog.content.display.DisplayGroup;
+import io.github.forgestove.mlog.content.display.TileLogicDisplayBlock;
+import io.github.forgestove.mlog.content.display.TileLogicDisplayBlockEntity;
 import io.github.forgestove.mlog.content.processor.AbstractProcessorBlockEntity;
 import io.github.forgestove.mlog.logic.MLogUnits;
 import net.minecraft.core.BlockPos;
@@ -12,7 +14,9 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.*;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Optional;
 public class MLogNetwork {
 	private static final Map<Long, Long> COOLDOWN = new HashMap<>();
 	private static final int COOLDOWN_TICKS = 20;

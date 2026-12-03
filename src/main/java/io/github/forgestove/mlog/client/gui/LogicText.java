@@ -1,7 +1,9 @@
 package io.github.forgestove.mlog.client.gui;
 import net.minecraft.util.FormattedCharSequence;
 
-import java.util.*;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 import static io.github.forgestove.mlog.core.util.MLogClientUtil.mc;
 /**

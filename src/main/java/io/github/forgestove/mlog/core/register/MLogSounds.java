@@ -2,7 +2,8 @@ package io.github.forgestove.mlog.core.register;
 import io.github.forgestove.mlog.MLog;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundEvent;
-import net.neoforged.neoforge.registries.*;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 import static io.github.forgestove.mlog.core.util.MLogUtil.getMLogRes;
 public class MLogSounds {

@@ -1,14 +1,25 @@
 package io.github.forgestove.mlog.client.gui.logic;
-import io.github.forgestove.mlog.client.gui.*;
-import io.github.forgestove.mlog.client.gui.component.*;
-import io.github.forgestove.mlog.client.gui.logic.ClippedCellGrid.*;
+import io.github.forgestove.mlog.client.gui.LogicClip;
+import io.github.forgestove.mlog.client.gui.LogicCursor;
+import io.github.forgestove.mlog.client.gui.LogicFont;
+import io.github.forgestove.mlog.client.gui.LogicGuiTextures;
+import io.github.forgestove.mlog.client.gui.LogicIcons;
+import io.github.forgestove.mlog.client.gui.LogicSounds;
+import io.github.forgestove.mlog.client.gui.ProcessorScreen;
+import io.github.forgestove.mlog.client.gui.component.LogicCellButton;
+import io.github.forgestove.mlog.client.gui.component.ScrollBar;
+import io.github.forgestove.mlog.client.gui.logic.ClippedCellGrid.CellRow;
+import io.github.forgestove.mlog.client.gui.logic.ClippedCellGrid.Row;
 import io.github.forgestove.mlog.client.render.ParticlePreview;
 import io.github.forgestove.mlog.logic.LStatements.SenseNames;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.particle.Particle;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.function.Consumer;
 
 import static io.github.forgestove.mlog.client.gui.LogicColors.TEXT;

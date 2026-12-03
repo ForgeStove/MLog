@@ -4,7 +4,8 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.Nullable;
 
-import static io.github.forgestove.mlog.client.gui.LogicColors.*;
+import static io.github.forgestove.mlog.client.gui.LogicColors.TIP_BG;
+import static io.github.forgestove.mlog.client.gui.LogicColors.TIP_TEXT;
 import static io.github.forgestove.mlog.core.util.MLogClientUtil.mc;
 /**
  * 自绘悬停提示，黑底描边文字。

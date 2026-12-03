@@ -1,6 +1,10 @@
 package io.github.forgestove.mlog.client.gui.logic;
-import io.github.forgestove.mlog.client.gui.*;
-import io.github.forgestove.mlog.client.gui.component.*;
+import io.github.forgestove.mlog.client.gui.LogicFont;
+import io.github.forgestove.mlog.client.gui.LogicGuiTextures;
+import io.github.forgestove.mlog.client.gui.LogicIcons;
+import io.github.forgestove.mlog.client.gui.ProcessorScreen;
+import io.github.forgestove.mlog.client.gui.component.LogicEditBox;
+import io.github.forgestove.mlog.client.gui.component.LogicSlider;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FastColor.ARGB32;
@@ -9,7 +13,10 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Consumer;
 
-import static io.github.forgestove.mlog.client.gui.LogicColors.*;
+import static io.github.forgestove.mlog.client.gui.LogicColors.ACCENT;
+import static io.github.forgestove.mlog.client.gui.LogicColors.FIELD_LINE;
+import static io.github.forgestove.mlog.client.gui.LogicColors.FIELD_LINE_INVALID;
+import static io.github.forgestove.mlog.client.gui.LogicColors.TEXT;
 /** 拖滑条只改预览，确定时才写回卡片。 */
 public class ColorPickerDialog extends LogicDialogScreen {
 	/** 均按纹理原始尺寸的 0.4 折算，轨道与把手同为 16 高。 */

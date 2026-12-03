@@ -1,5 +1,6 @@
 package io.github.forgestove.mlog.logic;
-import java.util.*;
+import java.util.Arrays;
+import java.util.List;
 public enum QueryType {
 	unit,
 	building,

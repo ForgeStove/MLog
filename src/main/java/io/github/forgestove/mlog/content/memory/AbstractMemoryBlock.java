@@ -1,5 +1,6 @@
 package io.github.forgestove.mlog.content.memory;
-import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
 /**
  * 逻辑用 {@code read} / {@code write} 按槽位下标读写，每个槽可存数字或对象。

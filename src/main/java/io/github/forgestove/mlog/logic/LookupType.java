@@ -2,7 +2,8 @@ package io.github.forgestove.mlog.logic;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 
-import java.util.*;
+import java.util.Arrays;
+import java.util.List;
 /**
  * 可查 block / unit / item / liquid / team，顺序保持不变。
  * 队伍无对应注册表，故不出现于下拉。

@@ -1,5 +1,10 @@
 package io.github.forgestove.mlog.client.gui.logic;
-import io.github.forgestove.mlog.client.gui.*;
+import io.github.forgestove.mlog.client.gui.LogicClip;
+import io.github.forgestove.mlog.client.gui.LogicFont;
+import io.github.forgestove.mlog.client.gui.LogicIcons;
+import io.github.forgestove.mlog.client.gui.LogicRow;
+import io.github.forgestove.mlog.client.gui.LogicText;
+import io.github.forgestove.mlog.client.gui.ProcessorScreen;
 import io.github.forgestove.mlog.client.gui.component.ScrollBar;
 import io.github.forgestove.mlog.content.processor.AbstractProcessorBlockEntity;
 import io.github.forgestove.mlog.logic.VarType;
@@ -9,9 +14,23 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.FormattedCharSequence;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
-import static io.github.forgestove.mlog.client.gui.LogicColors.*;
+import static io.github.forgestove.mlog.client.gui.LogicColors.ACCENT;
+import static io.github.forgestove.mlog.client.gui.LogicColors.AMMO;
+import static io.github.forgestove.mlog.client.gui.LogicColors.BLOCKS;
+import static io.github.forgestove.mlog.client.gui.LogicColors.HEADER_TEXT;
+import static io.github.forgestove.mlog.client.gui.LogicColors.IO;
+import static io.github.forgestove.mlog.client.gui.LogicColors.OPERATIONS;
+import static io.github.forgestove.mlog.client.gui.LogicColors.PLACE;
+import static io.github.forgestove.mlog.client.gui.LogicColors.STUB_CELL;
+import static io.github.forgestove.mlog.client.gui.LogicColors.STUB_DIM;
+import static io.github.forgestove.mlog.client.gui.LogicColors.TEXT;
+import static io.github.forgestove.mlog.client.gui.LogicColors.TEXT_DIM;
+import static io.github.forgestove.mlog.client.gui.LogicColors.UNITS;
 import static io.github.forgestove.mlog.core.util.MLogClientUtil.mc;
 /** 变量表，变量名、值、类型三列以竖条分隔，末根竖条与类型标签按类型着色，值变化时闪现强调色。 */
 public class VariablesDialog extends LogicDialogScreen {

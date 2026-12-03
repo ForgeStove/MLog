@@ -2,7 +2,8 @@ package io.github.forgestove.mlog.client.gui.font;
 import org.brotli.dec.BrotliInputStream;
 import org.jetbrains.annotations.Nullable;
 
-import java.io.*;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
 import java.util.Arrays;
 /** 将 WOFF2 转换为 sfnt，LWJGL 的 FreeType 未启用 Brotli，无法直接读取 {@code wOF2}。 */
 public class Woff2Decoder {

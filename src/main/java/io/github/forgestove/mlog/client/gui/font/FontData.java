@@ -1,7 +1,8 @@
 package io.github.forgestove.mlog.client.gui.font;
 import org.lwjgl.system.MemoryUtil;
 
-import java.io.*;
+import java.io.IOException;
+import java.io.InputStream;
 import java.nio.ByteBuffer;
 /** 字形最终交给 FreeType 光栅化，它只在编入 Brotli 时才认 {@code wOF2} 头，WOFF2 因此要先还原成 sfnt。 */
 public class FontData {

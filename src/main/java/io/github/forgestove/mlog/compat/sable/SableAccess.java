@@ -3,7 +3,8 @@ import io.github.forgestove.mlog.core.Mods;
 import io.github.forgestove.mlog.logic.LAccess;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.*;
+import java.util.HashMap;
+import java.util.Map;
 public enum SableAccess implements LAccess {
 	plotX,
 	plotY,

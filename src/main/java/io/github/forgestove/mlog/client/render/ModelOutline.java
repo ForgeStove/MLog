@@ -12,7 +12,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.event.RenderHighlightEvent.Block;
 import net.neoforged.neoforge.client.model.data.ModelData;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.WeakHashMap;
 
 import static io.github.forgestove.mlog.core.util.MLogClientUtil.mc;
 public class ModelOutline {

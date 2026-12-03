@@ -1,13 +1,19 @@
 package io.github.forgestove.mlog.logic;
 import net.minecraft.core.HolderLookup.Provider;
-import net.minecraft.nbt.*;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.saveddata.SavedData;
-import org.jetbrains.annotations.*;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
-import java.util.*;
+import java.util.HashSet;
+import java.util.Objects;
+import java.util.Set;
 /** {@code setflag} / {@code getflag} 的全局标记，跨维度共用一份并随存档保存。 */
 public class Flags extends SavedData {
 	private static final String ID = "mlog_flags", KEY = "flags";
