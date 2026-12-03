@@ -1,10 +1,10 @@
 package io.github.forgestove.mlog.client.gui;
+import io.github.forgestove.mlog.core.Mods;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
 import static io.github.forgestove.mlog.core.util.MLogClientUtil.mc;
-import static io.github.forgestove.mlog.core.util.MLogUtil.getMLogRes;
 /**
  * 图标以字体渲染，位图仅用于生成字体。
  * 码点由字体生成器配置分配，枚举名与图集名可能不同（{@code search} 对应 {@code zoom}、{@code pencil} 对应 {@code pencil_}）。
@@ -167,7 +167,7 @@ public enum LogicIcons {
 		this((char) i);
 	}
 	public static ResourceLocation fontId() {
-		return getMLogRes("icons");
+		return Mods.mlog.rl("icons");
 	}
 	/**
 	 * 垂直居中要用的 {@code y}。

@@ -1,5 +1,5 @@
 package io.github.forgestove.mlog.core.net;
-import io.github.forgestove.mlog.core.util.MLogUtil;
+import io.github.forgestove.mlog.core.Mods;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -11,7 +11,7 @@ import java.util.Optional;
  * 对应请求见 {@link UnitOwnerRequestPayload}。
  */
 public record UnitOwnerPayload(int entityId, Optional<BlockPos> owner) implements CustomPacketPayload {
-	public static final Type<UnitOwnerPayload> TYPE = new Type<>(MLogUtil.getMLogRes("unit_owner"));
+	public static final Type<UnitOwnerPayload> TYPE = new Type<>(Mods.mlog.rl("unit_owner"));
 	public static final StreamCodec<RegistryFriendlyByteBuf, UnitOwnerPayload> STREAM_CODEC = StreamCodec.of(
 		(buf, payload) -> {
 			buf.writeVarInt(payload.entityId());

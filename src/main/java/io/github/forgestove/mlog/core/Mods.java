@@ -10,6 +10,7 @@ import net.neoforged.fml.loading.LoadingModList;
 import java.util.Locale;
 import java.util.Optional;
 import java.util.function.Supplier;
+@SuppressWarnings("unused")
 public enum Mods {
 	create,
 	minecraft,

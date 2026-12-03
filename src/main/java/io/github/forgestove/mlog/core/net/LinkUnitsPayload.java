@@ -1,5 +1,5 @@
 package io.github.forgestove.mlog.core.net;
-import io.github.forgestove.mlog.core.util.MLogUtil;
+import io.github.forgestove.mlog.core.Mods;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -9,7 +9,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
  * 对应请求见 {@link LinkUnitsRequestPayload}。
  */
 public record LinkUnitsPayload(BlockPos pos, int[] ids) implements CustomPacketPayload {
-	public static final Type<LinkUnitsPayload> TYPE = new Type<>(MLogUtil.getMLogRes("link_units"));
+	public static final Type<LinkUnitsPayload> TYPE = new Type<>(Mods.mlog.rl("link_units"));
 	public static final StreamCodec<RegistryFriendlyByteBuf, LinkUnitsPayload> STREAM_CODEC = StreamCodec.of(
 		(buf, payload) -> {
 			buf.writeBlockPos(payload.pos());

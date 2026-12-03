@@ -1,5 +1,6 @@
 package io.github.forgestove.mlog.client.gui;
 import com.demonwav.mcdev.annotations.Translatable;
+import io.github.forgestove.mlog.core.Mods;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
@@ -14,16 +15,15 @@ import java.util.List;
 
 import static io.github.forgestove.mlog.client.gui.LogicColors.ACCENT;
 import static io.github.forgestove.mlog.core.util.MLogClientUtil.mc;
-import static io.github.forgestove.mlog.core.util.MLogUtil.getMLogRes;
 public class HoverTip {
-	private static final ResourceLocation FONT = getMLogRes("tip");
+	private static final ResourceLocation FONT = Mods.mlog.rl("tip");
 	private static final int TICKS = 11, FADE = 5;
 	private static final int BOTTOM = 75, LINE_H = 12;
 	private static int hoverTicks;
 	private static @Nullable List<Component> tip;
 	private static int deltaX, deltaY;
 	public static void register(RegisterGuiLayersEvent event) {
-		event.registerAbove(VanillaGuiLayers.HOTBAR, getMLogRes("hover_tip"), HoverTip::render);
+		event.registerAbove(VanillaGuiLayers.HOTBAR, Mods.mlog.rl("hover_tip"), HoverTip::render);
 	}
 	public static void render(GuiGraphics gui, DeltaTracker ignoredDelta) {
 		if (mc.options.hideGui || hoverTicks == 0 || tip == null) return;

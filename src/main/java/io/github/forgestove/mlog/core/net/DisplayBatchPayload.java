@@ -1,4 +1,5 @@
 package io.github.forgestove.mlog.core.net;
+import io.github.forgestove.mlog.core.Mods;
 import io.github.forgestove.mlog.logic.DrawCmd;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -7,10 +8,8 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 
 import java.util.List;
-
-import static io.github.forgestove.mlog.core.util.MLogUtil.getMLogRes;
 public record DisplayBatchPayload(List<Entry> entries) implements CustomPacketPayload {
-	public static final Type<DisplayBatchPayload> TYPE = new Type<>(getMLogRes("display_batch"));
+	public static final Type<DisplayBatchPayload> TYPE = new Type<>(Mods.mlog.rl("display_batch"));
 	public static final StreamCodec<RegistryFriendlyByteBuf, Entry> ENTRY_CODEC = StreamCodec.composite(
 		BlockPos.STREAM_CODEC,
 		Entry::pos,

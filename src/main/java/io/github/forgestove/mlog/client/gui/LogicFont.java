@@ -1,5 +1,6 @@
 package io.github.forgestove.mlog.client.gui;
 import com.demonwav.mcdev.annotations.Translatable;
+import io.github.forgestove.mlog.core.Mods;
 import net.minecraft.Util;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.locale.Language;
@@ -17,10 +18,9 @@ import java.util.Map;
 import java.util.Optional;
 
 import static io.github.forgestove.mlog.core.util.MLogClientUtil.mc;
-import static io.github.forgestove.mlog.core.util.MLogUtil.getMLogRes;
 /** 界面字体，配置见 {@code assets/mlog/font/font.json}。 */
 public class LogicFont {
-	public static final ResourceLocation ID = getMLogRes("font");
+	public static final ResourceLocation ID = Mods.mlog.rl("font");
 	public static final int LINE_H = 8;
 	/** 描边环的深灰分量（{@code 0x3f3f3f}），绘制时再乘以正文色。 */
 	public static final int OUTLINE_FACTOR = 0x3F;
@@ -107,7 +107,7 @@ public class LogicFont {
 		return Language.getInstance().has(key) ? text(key) : null;
 	}
 	/** key 不存在时按纯文本处理。 */
-	public static Component text(@Translatable String key, Object... args) {
+	public static Component text(@Translatable(foldMethod = true) String key, Object... args) {
 		if (args.length > 0) return withFont(Language.getInstance().has(key) ? Component.translatable(key, args) : Component.literal(key));
 		refresh();
 		return TEXTS.computeIfAbsent(key, k -> withFont(Language.getInstance().has(k) ? Component.translatable(k) : Component.literal(k)));

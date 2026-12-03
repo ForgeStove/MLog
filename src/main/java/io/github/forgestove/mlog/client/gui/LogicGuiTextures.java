@@ -1,5 +1,5 @@
 package io.github.forgestove.mlog.client.gui;
-import io.github.forgestove.mlog.core.util.MLogUtil;
+import io.github.forgestove.mlog.core.Mods;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.GuiSpriteManager;
@@ -49,12 +49,12 @@ public enum LogicGuiTextures {
 	private final int width, height;
 	LogicGuiTextures(String name) {
 		standalone = false;
-		id = MLogUtil.getMLogRes(name);
+		id = Mods.mlog.rl(name);
 		width = height = 0;
 	}
 	LogicGuiTextures(String name, int width, int height) {
 		standalone = true;
-		id = MLogUtil.getMLogRes("textures/gui/" + name + ".png");
+		id = Mods.mlog.rl("textures/gui/" + name + ".png");
 		this.width = width;
 		this.height = height;
 	}
