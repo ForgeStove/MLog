@@ -10,19 +10,15 @@ import net.minecraft.client.resources.metadata.gui.GuiSpriteScaling.NineSlice.Bo
 import net.minecraft.resources.ResourceLocation;
 public enum LogicGuiTextures {
 	PANE_SOLID("pane_solid"),
-	BUTTON("button"),
-	BUTTON_OVER("button_over"),
-	BUTTON_DOWN("button_down"),
-	BUTTON_DISABLED("button_disabled"),
+	BUTTON("button", 36, 27, 12, 12, 12, 12),
+	BUTTON_OVER("button_over", 36, 27, 12, 12, 12, 12),
+	BUTTON_DOWN("button_down", 36, 27, 12, 12, 12, 12),
+	BUTTON_DISABLED("button_disabled", 36, 27, 12, 12, 12, 12),
 	WHITE_PANE("white_pane"),
 	CHECKER("checker"),
 	ALPHA_LINE("alpha_line"),
 	ALPHA_BG("alpha_bg"),
 	UNDERLINE("underline"),
-	/**
-	 * 不进图集。
-	 * 缩放依赖 mcmeta 的 {@code texture.blur}，而图集的过滤是全局的，烘进图集后 GUI scale ≥ 2 会被最近邻放大成色块。
-	 */
 	LOGIC_NODE("logic_node", 32, 32),
 	SCROLL("scroll"),
 	SCROLL_KNOB("scroll_knob"),
@@ -33,27 +29,31 @@ public enum LogicGuiTextures {
 	;
 	public static final int UNDERLINE_H = 2;
 	public static final int CORNER = 12;
-	/**
-	 * 限制四角占比。
-	 * 圆角按原尺寸画在矮按钮上会占满整条边，取 0.2 使 24 高的按钮落在 0.4 的缩放上（{@code 缩放 = 2 × MAX_CORNER}）。
-	 */
 	private static final float MAX_CORNER = 0.2F;
-	/** UV 分母，取 2¹⁶ 可使图集 UV 处于 {@code blit} 的 {@code int uWidth} 可表示范围内。 */
 	private static final float UV = 1 << 16;
 	private static final Border NO_BORDER = new Border(0, 0, 0, 0);
 	private final boolean standalone;
 	private final ResourceLocation id;
 	private final int width, height;
+	private final Border standaloneBorder;
 	LogicGuiTextures(String name) {
 		standalone = false;
 		id = Mods.mlog.rl(name);
 		width = height = 0;
+		standaloneBorder = new Border(0, 0, 0, 0);
 	}
 	LogicGuiTextures(String name, int width, int height) {
+		this(name, width, height, new Border(0, 0, 0, 0));
+	}
+	LogicGuiTextures(String name, int width, int height, int left, int top, int right, int bottom) {
+		this(name, width, height, new Border(left, top, right, bottom));
+	}
+	LogicGuiTextures(String name, int width, int height, Border border) {
 		standalone = true;
 		id = Mods.mlog.rl("textures/gui/" + name + ".png");
 		this.width = width;
 		this.height = height;
+		standaloneBorder = border;
 	}
 	private static Border border(GuiSpriteManager atlas, TextureAtlasSprite sprite) {
 		return atlas.getSpriteScaling(sprite) instanceof NineSlice nine ? nine.border() : NO_BORDER;
@@ -69,7 +69,6 @@ public enum LogicGuiTextures {
 	private static int spriteHeight(TextureAtlasSprite sprite) {
 		return getContents(sprite).height();
 	}
-	/** {@code blitSprite} 的取子区重载只能 1:1 绘制，可换目标尺寸的重载又要图集 UV，故用 {@code getU}/{@code getV} 换算并以 {@link #UV} 为分母。 */
 	private static void blit(
 		GuiGraphics gui,
 		TextureAtlasSprite sprite,
@@ -111,7 +110,7 @@ public enum LogicGuiTextures {
 		return Math.max(Math.max(border.left(), border.right()), Math.max(border.top(), border.bottom()));
 	}
 	private Border border() {
-		if (standalone) return NO_BORDER;
+		if (standalone) return standaloneBorder;
 		var atlas = Minecraft.getInstance().getGuiSprites();
 		return border(atlas, atlas.getSprite(id));
 	}
@@ -134,20 +133,42 @@ public enum LogicGuiTextures {
 	 */
 	public void render(GuiGraphics gui, int x, int y, int w, int h, float scale) {
 		if (standalone) {
-			renderStandalone(gui, x, y, w, h);
+			renderStandalone(gui, x, y, w, h, scale);
 			return;
 		}
 		var atlas = Minecraft.getInstance().getGuiSprites();
 		var sprite = atlas.getSprite(id);
 		render(gui, sprite, border(atlas, sprite), x, y, w, h, scale);
 	}
-	/**
-	 * 独立纹理无九宫格，整张拉伸一次。
-	 * 用 {@code blit} 而非图集精灵，纹理自身的 {@code texture.blur} 才会生效。
-	 */
-	private void renderStandalone(GuiGraphics gui, int x, int y, int w, int h) {
+	/** 独立纹理按九宫格绘制，缩放由 {@code texture.blur} 平滑。 */
+	private void renderStandalone(GuiGraphics gui, int x, int y, int w, int h, float scale) {
 		if (w <= 0 || h <= 0) return;
-		gui.blit(id, x, y, w, h, 0, 0, width, height, width, height);
+		var left = standaloneBorder.left();
+		var right = standaloneBorder.right();
+		var top = standaloneBorder.top();
+		var bottom = standaloneBorder.bottom();
+		var s = Math.clamp(scale, 0F, 1F);
+		var l = Math.round(left * s);
+		var r = Math.round(right * s);
+		var t = Math.round(top * s);
+		var b = Math.round(bottom * s);
+		var midW = Math.max(0, w - l - r);
+		var midH = Math.max(0, h - t - b);
+		var srcMidW = Math.max(0, width - left - right);
+		var srcMidH = Math.max(0, height - top - bottom);
+		blitStandalone(gui, x, y, l, t, 0, 0, left, top);
+		blitStandalone(gui, x + w - r, y, r, t, width - right, 0, right, top);
+		blitStandalone(gui, x, y + h - b, l, b, 0, height - bottom, left, bottom);
+		blitStandalone(gui, x + w - r, y + h - b, r, b, width - right, height - bottom, right, bottom);
+		blitStandalone(gui, x + l, y, midW, t, left, 0, srcMidW, top);
+		blitStandalone(gui, x + l, y + h - b, midW, b, left, height - bottom, srcMidW, bottom);
+		blitStandalone(gui, x, y + t, l, midH, 0, top, left, srcMidH);
+		blitStandalone(gui, x + w - r, y + t, r, midH, width - right, top, right, srcMidH);
+		blitStandalone(gui, x + l, y + t, midW, midH, left, top, srcMidW, srcMidH);
+	}
+	private void blitStandalone(GuiGraphics gui, int x, int y, int w, int h, int u, int v, int uWidth, int vHeight) {
+		if (w <= 0 || h <= 0 || uWidth <= 0 || vHeight <= 0) return;
+		gui.blit(id, x, y, w, h, u, v, uWidth, vHeight, width, height);
 	}
 	private void render(GuiGraphics gui, TextureAtlasSprite sprite, Border border, int x, int y, int w, int h, float scale) {
 		var sw = spriteWidth(sprite);
@@ -178,7 +199,7 @@ public enum LogicGuiTextures {
 	}
 	public void render(GuiGraphics gui, int x, int y, int w, int h) {
 		if (standalone) {
-			renderStandalone(gui, x, y, w, h);
+			renderStandalone(gui, x, y, w, h, marginScale(standaloneBorder, w, h));
 			return;
 		}
 		var atlas = Minecraft.getInstance().getGuiSprites();
