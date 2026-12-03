@@ -5,6 +5,7 @@ import io.github.forgestove.mlog.content.display.DisplayGroup;
 import io.github.forgestove.mlog.content.display.TileLogicDisplayBlock;
 import io.github.forgestove.mlog.content.display.TileLogicDisplayBlockEntity;
 import io.github.forgestove.mlog.core.net.DisplaySyncPayload;
+import io.github.forgestove.mlog.core.util.ClientUtil;
 import io.github.forgestove.mlog.logic.DrawCmd;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -31,8 +32,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-
-import static io.github.forgestove.mlog.core.util.MLogClientUtil.mc;
 /**
  * 每格绘制本格对应的画布区域。
  * 画布按其成员格登记。
@@ -80,7 +79,7 @@ public class DisplayRenderer implements BlockEntityRenderer<TileLogicDisplayBloc
 	}
 	public static void onClientTick(Post ignoredEvent) {
 		GROUPS.clear();
-		var level = mc.level;
+		var level = ClientUtil.mc.level;
 		if (level == null) return;
 		if (level != lastLevel) {
 			lastLevel = level;

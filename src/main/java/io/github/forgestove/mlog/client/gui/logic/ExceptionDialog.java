@@ -1,20 +1,17 @@
 package io.github.forgestove.mlog.client.gui.logic;
+import io.github.forgestove.mlog.client.gui.LogicColors;
 import io.github.forgestove.mlog.client.gui.LogicFont;
 import io.github.forgestove.mlog.client.gui.LogicGuiTextures;
 import io.github.forgestove.mlog.client.gui.LogicIcons;
 import io.github.forgestove.mlog.client.gui.ProcessorScreen;
 import io.github.forgestove.mlog.client.gui.component.LogicButton;
+import io.github.forgestove.mlog.core.util.ClientUtil;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 import org.lwjgl.glfw.GLFW;
 
 import java.util.List;
-
-import static io.github.forgestove.mlog.client.gui.LogicColors.ACCENT;
-import static io.github.forgestove.mlog.client.gui.LogicColors.STAGE;
-import static io.github.forgestove.mlog.client.gui.LogicColors.TEXT;
-import static io.github.forgestove.mlog.core.util.MLogClientUtil.mc;
 public class ExceptionDialog extends LogicDialogScreen {
 	private static final int CONTENT_W = 220;
 	private static final int PAD = 6, GAP = 4;
@@ -29,7 +26,7 @@ public class ExceptionDialog extends LogicDialogScreen {
 		super(parent, LogicFont.key("gui.error"));
 		var text = error.getMessage();
 		var message = Component.literal(text == null || text.isBlank() ? error.toString() : text);
-		var wrapped = mc.font.split(message, CONTENT_W - PAD * 2);
+		var wrapped = ClientUtil.mc.font.split(message, CONTENT_W - PAD * 2);
 		lines = wrapped.size() > MAX_LINES ? wrapped.subList(0, MAX_LINES) : wrapped;
 		var bodyHeight = Math.max(LogicFont.LINE_H, lines.size() * LogicFont.LINE_H);
 		var buttonY = BODY_Y + bodyHeight + GAP * 2;
@@ -46,11 +43,11 @@ public class ExceptionDialog extends LogicDialogScreen {
 	@Override
 	protected void renderPanel(GuiGraphics gui) {
 		renderParent(gui);
-		gui.fill(0, 0, width, height, STAGE);
+		gui.fill(0, 0, width, height, LogicColors.STAGE);
 		var left = contentLeft();
 		var top = contentTop();
-		LogicGuiTextures.UNDERLINE.renderTinted(gui, left, top + BAR_Y, CONTENT_W, LogicGuiTextures.UNDERLINE_H, ACCENT);
-		LogicFont.drawCentered(gui, title, width / 2, top + LABEL_Y, ACCENT);
+		LogicGuiTextures.UNDERLINE.renderTinted(gui, left, top + BAR_Y, CONTENT_W, LogicGuiTextures.UNDERLINE_H, LogicColors.ACCENT);
+		LogicFont.drawCentered(gui, title, width / 2, top + LABEL_Y, LogicColors.ACCENT);
 	}
 	@Override
 	protected void init() {
@@ -72,7 +69,7 @@ public class ExceptionDialog extends LogicDialogScreen {
 		renderPanel(gui);
 		var y = contentTop() + BODY_Y;
 		for (var line : lines) {
-			LogicFont.draw(gui, line, width / 2 - mc.font.width(line) / 2, y, TEXT);
+			LogicFont.draw(gui, line, width / 2 - ClientUtil.mc.font.width(line) / 2, y, LogicColors.TEXT);
 			y += LogicFont.LINE_H;
 		}
 		renderContent(gui, mouseX, mouseY, partialTick);

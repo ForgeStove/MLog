@@ -1,6 +1,7 @@
 package io.github.forgestove.mlog.client.event;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
+import io.github.forgestove.mlog.client.gui.LogicColors;
 import io.github.forgestove.mlog.client.gui.LogicFont;
 import io.github.forgestove.mlog.client.gui.LogicSounds;
 import io.github.forgestove.mlog.client.render.OutlineRenderer;
@@ -11,6 +12,7 @@ import io.github.forgestove.mlog.content.processor.ProcessorRightClick;
 import io.github.forgestove.mlog.core.lang.MLogLang;
 import io.github.forgestove.mlog.core.net.LinkPayload;
 import io.github.forgestove.mlog.core.net.LinkUnitsRequestPayload;
+import io.github.forgestove.mlog.core.util.ClientUtil;
 import io.github.forgestove.mlog.logic.LogicLink;
 import net.minecraft.client.gui.Font.DisplayMode;
 import net.minecraft.client.gui.screens.PauseScreen;
@@ -38,47 +40,41 @@ import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
 import java.util.List;
-
-import static io.github.forgestove.mlog.client.gui.LogicColors.ACCENT;
-import static io.github.forgestove.mlog.client.gui.LogicColors.GRAY;
-import static io.github.forgestove.mlog.client.gui.LogicColors.PLACE;
-import static io.github.forgestove.mlog.client.gui.LogicColors.TEXT_DIM;
-import static io.github.forgestove.mlog.core.util.MLogClientUtil.mc;
 public class LinkMode {
 	private static @Nullable BlockPos processor;
 	private static int[] units = new int[0];
 	private static long nextUnitRequest;
 	public static void onRightClickBlock(RightClickBlock event) {
 		if (event.getSide() != LogicalSide.CLIENT) return;
-		if (!mc.options.keyUse.isDown()) return;
+		if (!ClientUtil.mc.options.keyUse.isDown()) return;
 		if (!ProcessorRightClick.canOverride(event)) return;
 		event.setCanceled(true);
 		event.setCancellationResult(InteractionResult.SUCCESS);
 		start(event.getPos());
 	}
 	private static boolean accessible(Level level, BlockPos pos) {
-		return ProcessorRightClick.accessible(level, pos, mc.player);
+		return ProcessorRightClick.accessible(level, pos, ClientUtil.mc.player);
 	}
 	public static boolean active() {
 		return processor != null;
 	}
 	public static void start(BlockPos pos) {
-		if (mc.level == null || !accessible(mc.level, pos)) return;
+		if (ClientUtil.mc.level == null || !accessible(ClientUtil.mc.level, pos)) return;
 		processor = pos;
 		units = new int[0];
 		requestUnits();
 		LogicSounds.click();
-		if (mc.player != null) mc.player.displayClientMessage(MLogLang.translatable("gui.link.hint"), true);
+		if (ClientUtil.mc.player != null) ClientUtil.mc.player.displayClientMessage(MLogLang.translatable("gui.link.hint"), true);
 	}
 	public static void onMouseButton(Pre event) {
-		if (event.getAction() != GLFW.GLFW_PRESS || processor == null || mc.screen != null) return;
+		if (event.getAction() != GLFW.GLFW_PRESS || processor == null || ClientUtil.mc.screen != null) return;
 		if (event.getButton() == GLFW.GLFW_MOUSE_BUTTON_RIGHT) {
 			exit();
 			event.setCanceled(true);
 			return;
 		}
 		if (event.getButton() != GLFW.GLFW_MOUSE_BUTTON_LEFT) return;
-		if (!(mc.hitResult instanceof BlockHitResult hit) || hit.getType() != Type.BLOCK) return;
+		if (!(ClientUtil.mc.hitResult instanceof BlockHitResult hit) || hit.getType() != Type.BLOCK) return;
 		var target = hit.getBlockPos();
 		if (target.equals(processor)) {
 			exit();
@@ -91,7 +87,7 @@ public class LinkMode {
 	private static void exit() {
 		processor = null;
 		units = new int[0];
-		if (mc.player != null) mc.player.displayClientMessage(MLogLang.translatable("gui.link.done"), true);
+		if (ClientUtil.mc.player != null) ClientUtil.mc.player.displayClientMessage(MLogLang.translatable("gui.link.done"), true);
 	}
 	private static boolean isLinked(BlockPos target) {
 		var origin = processor;
@@ -100,7 +96,7 @@ public class LinkMode {
 		return linked != null && linked.stream().anyMatch(link -> link.absolute(origin).equals(target));
 	}
 	private static @Nullable List<LogicLink> linksOf(BlockPos origin) {
-		if (mc.level == null || !(mc.level.getBlockEntity(origin) instanceof AbstractProcessorBlockEntity be)) return null;
+		if (ClientUtil.mc.level == null || !(ClientUtil.mc.level.getBlockEntity(origin) instanceof AbstractProcessorBlockEntity be)) return null;
 		be.refreshLinks();
 		return be.getLinks();
 	}
@@ -108,7 +104,7 @@ public class LinkMode {
 		if (event.getStage() != Stage.AFTER_WEATHER) return;
 		var pose = event.getPoseStack();
 		var cam = event.getCamera().getPosition();
-		var buffers = mc.renderBuffers().bufferSource();
+		var buffers = ClientUtil.mc.renderBuffers().bufferSource();
 		pose.pushPose();
 		pose.last().pose().identity();
 		pose.last().normal().identity();
@@ -117,19 +113,19 @@ public class LinkMode {
 			var range = linkRange(origin);
 			if (range != null && range > 0) renderRangeBox(pose, cam, origin, range);
 			var boxes = new ArrayList<BoxSpec>();
-			boxes.add(new BoxSpec(Vec3.atLowerCornerOf(origin), shapeBox(origin), ACCENT));
+			boxes.add(new BoxSpec(Vec3.atLowerCornerOf(origin), shapeBox(origin), LogicColors.ACCENT));
 			var linked = linksOf(origin);
 			if (linked != null) for (var link : linked) {
 				var pos = link.absolute(origin);
-				boxes.add(new BoxSpec(Vec3.atLowerCornerOf(pos), shapeBox(pos), link.valid() ? PLACE : TEXT_DIM));
+				boxes.add(new BoxSpec(Vec3.atLowerCornerOf(pos), shapeBox(pos), link.valid() ? LogicColors.PLACE : LogicColors.TEXT_DIM));
 			}
 			var partial = event.getPartialTick().getGameTimeDeltaPartialTick(false);
-			if (mc.level != null) for (var id : units) {
-				var entity = mc.level.getEntity(id);
+			if (ClientUtil.mc.level != null) for (var id : units) {
+				var entity = ClientUtil.mc.level.getEntity(id);
 				if (entity != null) boxes.add(new BoxSpec(
 					null,
 					entity.getBoundingBox().move(entity.getPosition(partial).subtract(entity.position())),
-					ACCENT
+					LogicColors.ACCENT
 				));
 			}
 			for (var box : boxes) renderBoxLayer(pose, cam, box, true);
@@ -142,7 +138,7 @@ public class LinkMode {
 					buffers,
 					SableSubLevelPose.toWorld(Vec3.atLowerCornerOf(pos).add(0.5, 1.3, 0.5)),
 					link.name(),
-					link.valid() ? ACCENT : TEXT_DIM
+					link.valid() ? LogicColors.ACCENT : LogicColors.TEXT_DIM
 				);
 			}
 		}
@@ -152,7 +148,7 @@ public class LinkMode {
 	private static void renderRangeBox(PoseStack pose, Vec3 cam, BlockPos origin, int range) {
 		var local = SableSubLevelPose.push(pose, Vec3.atLowerCornerOf(origin), cam);
 		var camera = local != null ? local : cam;
-		OutlineRenderer.renderOutlinedBox(pose, camera, new AABB(origin).inflate(range), GRAY, ACCENT);
+		OutlineRenderer.renderOutlinedBox(pose, camera, new AABB(origin).inflate(range), LogicColors.GRAY, LogicColors.ACCENT);
 		if (local != null) pose.popPose();
 	}
 	private static void renderBoxLayer(PoseStack pose, Vec3 cam, BoxSpec spec, boolean outline) {
@@ -162,17 +158,17 @@ public class LinkMode {
 		if (local != null) pose.popPose();
 	}
 	private static @Nullable Integer linkRange(BlockPos pos) {
-		var level = mc.level;
+		var level = ClientUtil.mc.level;
 		return level != null && level.getBlockState(pos).getBlock() instanceof AbstractProcessorBlock block ? block.linkRange() : null;
 	}
 	private static AABB shapeBox(BlockPos pos) {
-		var level = mc.level;
+		var level = ClientUtil.mc.level;
 		if (level == null) return new AABB(pos);
 		var shape = level.getBlockState(pos).getShape(level, pos);
 		return shape.isEmpty() ? new AABB(pos) : shape.bounds().move(pos);
 	}
 	private static void renderLinkName(PoseStack pose, Vec3 cam, MultiBufferSource buffers, Vec3 at, String name, int color) {
-		var font = mc.font;
+		var font = ClientUtil.mc.font;
 		var text = LogicFont.literal(name);
 		var width = LogicFont.width(text);
 		pose.pushPose();
@@ -206,17 +202,17 @@ public class LinkMode {
 		event.setCanceled(true);
 	}
 	public static void onClientTick(Post ignoredEvent) {
-		if (processor == null || mc.level == null) return;
-		if (!(mc.level.getBlockEntity(processor) instanceof AbstractProcessorBlockEntity)) {
+		if (processor == null || ClientUtil.mc.level == null) return;
+		if (!(ClientUtil.mc.level.getBlockEntity(processor) instanceof AbstractProcessorBlockEntity)) {
 			units = new int[0];
 			return;
 		}
-		if (mc.level.getGameTime() < nextUnitRequest) return;
+		if (ClientUtil.mc.level.getGameTime() < nextUnitRequest) return;
 		requestUnits();
 	}
 	private static void requestUnits() {
 		if (processor == null) return;
-		if (mc.level != null) nextUnitRequest = mc.level.getGameTime() + 20;
+		if (ClientUtil.mc.level != null) nextUnitRequest = ClientUtil.mc.level.getGameTime() + 20;
 		PacketDistributor.sendToServer(new LinkUnitsRequestPayload(processor));
 	}
 	public static void applyUnits(BlockPos pos, int[] ids) {

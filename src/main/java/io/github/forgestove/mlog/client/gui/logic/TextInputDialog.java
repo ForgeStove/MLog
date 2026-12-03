@@ -1,4 +1,5 @@
 package io.github.forgestove.mlog.client.gui.logic;
+import io.github.forgestove.mlog.client.gui.LogicColors;
 import io.github.forgestove.mlog.client.gui.LogicFont;
 import io.github.forgestove.mlog.client.gui.LogicGuiTextures;
 import io.github.forgestove.mlog.client.gui.ProcessorScreen;
@@ -11,10 +12,6 @@ import org.lwjgl.glfw.GLFW;
 
 import java.util.function.Consumer;
 
-import static io.github.forgestove.mlog.client.gui.LogicColors.ACCENT;
-import static io.github.forgestove.mlog.client.gui.LogicColors.FIELD_LINE;
-import static io.github.forgestove.mlog.client.gui.LogicColors.STAGE;
-import static io.github.forgestove.mlog.client.gui.LogicColors.TEXT;
 public class TextInputDialog extends LogicDialogScreen {
 	private static final int CONTENT_W = 200;
 	/** 输入框比字形高 4 像素，并把下划线高计入自身，点下划线也能命中。 */
@@ -57,11 +54,11 @@ public class TextInputDialog extends LogicDialogScreen {
 	@Override
 	protected void renderPanel(GuiGraphics gui) {
 		renderParent(gui);
-		gui.fill(0, 0, width, height, STAGE);
+		gui.fill(0, 0, width, height, LogicColors.STAGE);
 		var left = contentLeft();
 		var top = contentTop();
-		LogicGuiTextures.UNDERLINE.renderTinted(gui, left, top + BAR_Y, CONTENT_W, LogicGuiTextures.UNDERLINE_H, ACCENT);
-		LogicFont.drawCentered(gui, label, width / 2, top + LABEL_Y, TEXT);
+		LogicGuiTextures.UNDERLINE.renderTinted(gui, left, top + BAR_Y, CONTENT_W, LogicGuiTextures.UNDERLINE_H, LogicColors.ACCENT);
+		LogicFont.drawCentered(gui, label, width / 2, top + LABEL_Y, LogicColors.TEXT);
 	}
 	@Override
 	protected void init() {
@@ -73,8 +70,8 @@ public class TextInputDialog extends LogicDialogScreen {
 		box.setMaxLength(maxLength);
 		box.setValue(initial);
 		// 主题色传白，光标与选中底按 accent 调制后保持底色灰
-		box.setAccent(TEXT);
-		box.setUnderlineColor(FIELD_LINE);
+		box.setAccent(LogicColors.TEXT);
+		box.setUnderlineColor(LogicColors.FIELD_LINE);
 		box.setUnderlined(true);
 		addRenderableWidget(box);
 		setInitialFocus(box);

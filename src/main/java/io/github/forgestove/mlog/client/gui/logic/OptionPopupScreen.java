@@ -1,4 +1,5 @@
 package io.github.forgestove.mlog.client.gui.logic;
+import io.github.forgestove.mlog.client.gui.LogicColors;
 import io.github.forgestove.mlog.client.gui.LogicCursor;
 import io.github.forgestove.mlog.client.gui.LogicFont;
 import io.github.forgestove.mlog.client.gui.LogicGuiTextures;
@@ -13,6 +14,7 @@ import io.github.forgestove.mlog.client.gui.logic.ClippedCellGrid.CellRow;
 import io.github.forgestove.mlog.client.gui.logic.ClippedCellGrid.Row;
 import io.github.forgestove.mlog.client.gui.logic.ParamElement.Picker;
 import io.github.forgestove.mlog.core.lang.MLogLang;
+import io.github.forgestove.mlog.core.util.ClientUtil;
 import io.github.forgestove.mlog.logic.AccessRegistry;
 import io.github.forgestove.mlog.logic.Table.OptionGroup;
 import net.minecraft.client.Minecraft;
@@ -39,11 +41,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-
-import static io.github.forgestove.mlog.client.gui.LogicColors.ACCENT;
-import static io.github.forgestove.mlog.client.gui.LogicColors.HOVER;
-import static io.github.forgestove.mlog.client.gui.LogicColors.TEXT;
-import static io.github.forgestove.mlog.core.util.MLogClientUtil.mc;
 public class OptionPopupScreen extends ScrollableScreen {
 	/** 选项行高，按 0.4 折算自 40。 */
 	private static final int ROW_H = 16, PAD = 2;
@@ -185,7 +182,7 @@ public class OptionPopupScreen extends ScrollableScreen {
 	}
 	/** 注册表里存在、但 sounds.json 没定义的音效（如 {@code item.goat_horn.play}）不会出声，选项里直接剔除。 */
 	private static List<String> playable(List<String> options) {
-		var manager = mc.getSoundManager();
+		var manager = ClientUtil.mc.getSoundManager();
 		return options.stream().filter(option -> {
 			if (!option.startsWith("@")) return true;
 			var id = ResourceLocation.tryParse(option.substring(1));
@@ -200,7 +197,7 @@ public class OptionPopupScreen extends ScrollableScreen {
 	 * 注册表查询开销大（上千条）故做缓存，进入时先校验语言是否变化。
 	 */
 	private static String localized(String option) {
-		var language = mc.getLanguageManager().getSelected();
+		var language = ClientUtil.mc.getLanguageManager().getSelected();
 		if (!language.equals(localizedLanguage)) {
 			localizedLanguage = language;
 			LOCALIZED.clear();
@@ -467,13 +464,13 @@ public class OptionPopupScreen extends ScrollableScreen {
 		var py = self.getY();
 		var pw = self.getWidth();
 		var ph = self.getHeight();
-		if (pressed) outline(gui, px + 1, py + 1, pw - 2, ph - 2, 1, ACCENT);
-		else if (hovered) gui.fill(px, py, px + pw, py + ph, HOVER);
-		var playing = option.equals(previewed) && previewing != null && mc.getSoundManager().isActive(previewing);
+		if (pressed) outline(gui, px + 1, py + 1, pw - 2, ph - 2, 1, LogicColors.ACCENT);
+		else if (hovered) gui.fill(px, py, px + pw, py + ph, LogicColors.HOVER);
+		var playing = option.equals(previewed) && previewing != null && ClientUtil.mc.getSoundManager().isActive(previewing);
 		var icon = playing ? LogicIcons.PAUSE : LogicIcons.PLAY;
 		// 整数除会截断，宽高差为奇数时向左偏一像素
 		// 按中心取整
-		icon.render(gui, Math.round(px + pw / 2F - icon.width() / 2F), LogicIcons.centerY(py, ph), TEXT);
+		icon.render(gui, Math.round(px + pw / 2F - icon.width() / 2F), LogicIcons.centerY(py, ph), LogicColors.TEXT);
 	}
 	/**
 	 * 点同一行停止，点别的行换曲。
@@ -482,7 +479,7 @@ public class OptionPopupScreen extends ScrollableScreen {
 	private void pressPreview(int row) {
 		var option = optionAt(row * cols());
 		if (option == null) return;
-		var manager = mc.getSoundManager();
+		var manager = ClientUtil.mc.getSoundManager();
 		if (option.equals(previewed) && previewing != null && manager.isActive(previewing)) {
 			stopPreview();
 			return;
@@ -496,7 +493,7 @@ public class OptionPopupScreen extends ScrollableScreen {
 		manager.play(previewing);
 	}
 	private void stopPreview() {
-		if (previewing != null) mc.getSoundManager().stop(previewing);
+		if (previewing != null) ClientUtil.mc.getSoundManager().stop(previewing);
 		previewing = null;
 		previewed = null;
 	}
@@ -529,12 +526,12 @@ public class OptionPopupScreen extends ScrollableScreen {
 		// 流体组例外，高亮改画在图标之上
 		var isCurrent = option.equals(picker.get.get());
 		var active = isCurrent || pressed;
-		var highlight = active ? ACCENT : HOVER;
+		var highlight = active ? LogicColors.ACCENT : LogicColors.HOVER;
 		var liquid = liquidGroup();
 		if (!liquid && (active || hovered)) gui.fill(ox, oy, ox + colW, oy + ROW_H, highlight);
 		// 物品/流体只绘制图标，其余组绘制文字
 		if (!renderIcon(gui, option, ox + (colW - ICON_W) / 2, oy))
-			LogicFont.drawOutlinedCentered(gui, LogicFont.text(display(option)), ox + colW / 2, oy + (ROW_H - 8) / 2, TEXT);
+			LogicFont.drawOutlinedCentered(gui, LogicFont.text(display(option)), ox + colW / 2, oy + (ROW_H - 8) / 2, LogicColors.TEXT);
 			// 流体贴图整块不透明，绘制在底层的高亮会被遮挡，改为叠在其上的一层边框
 		else if (liquid && (active || hovered)) outline(gui, ox, oy, colW, ROW_H, 1, highlight);
 	}
@@ -609,17 +606,17 @@ public class OptionPopupScreen extends ScrollableScreen {
 		if (hovered) LogicCursor.setHand();
 		var active = index == selected || pressed;
 		if (sidebar) {
-			if (active) gui.fill(gx, gy, gx + gw, gy + gh, ACCENT);
-			else if (hovered) gui.fill(gx, gy, gx + gw, gy + gh, HOVER);
-			LogicFont.drawOutlinedCentered(gui, LogicFont.text(groupLabel(groups.get(index))), gx + gw / 2, gy + (gh - 8) / 2, TEXT);
+			if (active) gui.fill(gx, gy, gx + gw, gy + gh, LogicColors.ACCENT);
+			else if (hovered) gui.fill(gx, gy, gx + gw, gy + gh, LogicColors.HOVER);
+			LogicFont.drawOutlinedCentered(gui, LogicFont.text(groupLabel(groups.get(index))), gx + gw / 2, gy + (gh - 8) / 2, LogicColors.TEXT);
 			return;
 		}
 		// 不绘制 WHITE_PANE，其边距 12 在 20 高按钮上仅 0.33 倍，白边不可见
-		if (active) outline(gui, gx, gy, gw, GROUP_H, GROUP_BORDER, ACCENT);
-		else if (hovered) gui.fill(gx, gy, gx + gw, gy + GROUP_H, HOVER);
+		if (active) outline(gui, gx, gy, gw, GROUP_H, GROUP_BORDER, LogicColors.ACCENT);
+		else if (hovered) gui.fill(gx, gy, gx + gw, gy + GROUP_H, LogicColors.HOVER);
 		var icon = iconOf(groups.get(index).icon());
-		if (icon != null) icon.render(gui, Math.round(gx + gw / 2F - icon.width() / 2F), LogicIcons.centerY(gy, GROUP_H), TEXT);
-		else LogicFont.drawOutlinedCentered(gui, LogicFont.text(groupLabel(groups.get(index))), gx + gw / 2, gy + (GROUP_H - 8) / 2, TEXT);
+		if (icon != null) icon.render(gui, Math.round(gx + gw / 2F - icon.width() / 2F), LogicIcons.centerY(gy, GROUP_H), LogicColors.TEXT);
+		else LogicFont.drawOutlinedCentered(gui, LogicFont.text(groupLabel(groups.get(index))), gx + gw / 2, gy + (GROUP_H - 8) / 2, LogicColors.TEXT);
 	}
 	/** 双维的左侧分类，整行分类名，选中或按下均高亮，悬停绘制灰底。 */
 	private void renderSide(LogicCellButton cell, int index, GuiGraphics gui, boolean hovered, boolean pressed) {
@@ -629,9 +626,9 @@ public class OptionPopupScreen extends ScrollableScreen {
 		var gh = cell.getHeight();
 		if (hovered) LogicCursor.setHand();
 		var active = index == selectedSide || pressed;
-		if (active) gui.fill(gx, gy, gx + gw, gy + gh, ACCENT);
-		else if (hovered) gui.fill(gx, gy, gx + gw, gy + gh, HOVER);
-		LogicFont.drawOutlinedCentered(gui, LogicFont.text(groupLabel(sideGroups.get(index))), gx + gw / 2, gy + (gh - 8) / 2, TEXT);
+		if (active) gui.fill(gx, gy, gx + gw, gy + gh, LogicColors.ACCENT);
+		else if (hovered) gui.fill(gx, gy, gx + gw, gy + gh, LogicColors.HOVER);
+		LogicFont.drawOutlinedCentered(gui, LogicFont.text(groupLabel(sideGroups.get(index))), gx + gw / 2, gy + (gh - 8) / 2, LogicColors.TEXT);
 	}
 	private int headerH() {
 		return sidebar || groups.size() <= 1 ? 0 : GROUP_H;
@@ -667,13 +664,13 @@ public class OptionPopupScreen extends ScrollableScreen {
 		var pose = gui.pose();
 		pose.pushPose();
 		pose.translate(0, 0, -100);
-		var previous = mc.screen;
-		mc.screen = parent;
+		var previous = ClientUtil.mc.screen;
+		ClientUtil.mc.screen = parent;
 		try {
 			LogicTooltip.whileRenderingParent(() -> parent.render(gui, -1, -1, partialTick));
 		} finally {
-			// 父界面渲染若抛异常，mc.screen 会永久停在父界面上
-			mc.screen = previous;
+			// 父界面渲染若抛异常，ClientUtil.mc.screen 会永久停在父界面上
+			ClientUtil.mc.screen = previous;
 		}
 		pose.popPose();
 		updateScrollbars();
@@ -697,14 +694,14 @@ public class OptionPopupScreen extends ScrollableScreen {
 		picker.lastScroll = scrollbar.scroll();
 		picker.lastQuery = search == null ? "" : search.getValue();
 		stopPreview();
-		mc.setScreen(parent);
+		ClientUtil.mc.setScreen(parent);
 	}
 	@Override
 	public void tick() {
 		super.tick();
 		// 编辑界面在单人游戏里按暂停界面处理，声音引擎的 tick 不会推进
 		// 已播完的试听实例会一直被视为活跃，试听期间手动推进一次
-		if (previewing != null && mc.isPaused()) mc.getSoundManager().tick(false);
+		if (previewing != null && ClientUtil.mc.isPaused()) ClientUtil.mc.getSoundManager().tick(false);
 	}
 	@Override
 	public void removed() {
@@ -754,8 +751,8 @@ public class OptionPopupScreen extends ScrollableScreen {
 				return true;
 			}
 			// 没有物品形态的方块（水、火焰等）用模型粒子贴图，模型缺失时退回文字
-			var model = mc.getBlockRenderer().getBlockModel(BuiltInRegistries.BLOCK.get(id).defaultBlockState());
-			if (model == mc.getModelManager().getMissingModel()) return false;
+			var model = ClientUtil.mc.getBlockRenderer().getBlockModel(BuiltInRegistries.BLOCK.get(id).defaultBlockState());
+			if (model == ClientUtil.mc.getModelManager().getMissingModel()) return false;
 			gui.blit(x, y, 0, ICON_W, ICON_W, model.getParticleIcon(ModelData.EMPTY));
 			return true;
 		}
@@ -763,7 +760,7 @@ public class OptionPopupScreen extends ScrollableScreen {
 			if (!BuiltInRegistries.MOB_EFFECT.containsKey(id)) return false;
 			// 状态效果图标是独立贴图，不在图集里，缺失时退回文字
 			var texture = ResourceLocation.fromNamespaceAndPath(id.getNamespace(), "textures/mob_effect/" + id.getPath() + ".png");
-			if (mc.getResourceManager().getResource(texture).isEmpty()) return false;
+			if (ClientUtil.mc.getResourceManager().getResource(texture).isEmpty()) return false;
 			gui.blit(texture, x, y, 0, 0, ICON_W, ICON_W, ICON_W, ICON_W);
 			return true;
 		}
@@ -772,7 +769,7 @@ public class OptionPopupScreen extends ScrollableScreen {
 		var stack = new FluidStack(BuiltInRegistries.FLUID.get(id), 1);
 		var ext = IClientFluidTypeExtensions.of(stack.getFluid());
 		var still = ext.getStillTexture(stack);
-		var sprite = mc.getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(still);
+		var sprite = ClientUtil.mc.getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(still);
 		var tint = ext.getTintColor(stack);
 		gui.blit(
 			x,

@@ -15,6 +15,7 @@ import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat.Mode;
 import com.mojang.blaze3d.vertex.VertexSorting;
 import com.mojang.math.Axis;
+import io.github.forgestove.mlog.core.util.ClientUtil;
 import io.github.forgestove.mlog.logic.DrawAlign;
 import io.github.forgestove.mlog.logic.DrawCmd;
 import io.github.forgestove.mlog.logic.GraphicsType;
@@ -43,8 +44,6 @@ import org.lwjgl.opengl.GL30;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
-
-import static io.github.forgestove.mlog.core.util.MLogClientUtil.mc;
 /**
  * 画布的离屏缓冲。
  * 命令按到达顺序增量绘制，绘制结果与状态跨帧保留。
@@ -208,7 +207,7 @@ public class DisplayBuffer {
 		if (item == Items.AIR) return;
 		// 取物品的粒子图标
 		// 物品与方块均有该贴图
-		var sprite = mc.getItemRenderer().getModel(new ItemStack(item), null, null, 0).getParticleIcon(ModelData.EMPTY);
+		var sprite = ClientUtil.mc.getItemRenderer().getModel(new ItemStack(item), null, null, 0).getParticleIcon(ModelData.EMPTY);
 		RenderSystem.setShaderTexture(0, sprite.atlasLocation());
 		var rotation = Math.toRadians(command.p3());
 		var cos = (float) Math.cos(rotation);
@@ -225,7 +224,7 @@ public class DisplayBuffer {
 	private static void print(PoseStack pose, DrawCmd command, int color) {
 		var text = command.text();
 		if (text.isEmpty()) return;
-		var font = mc.font;
+		var font = ClientUtil.mc.font;
 		var align = DrawAlign.values()[Mth.clamp((int) command.p1(), 0, DrawAlign.values().length - 1)];
 		var lines = text.split("\n", -1);
 		var lineHeight = font.lineHeight;
@@ -324,12 +323,12 @@ public class DisplayBuffer {
 		target.bindWrite(true);
 		clear(BACKGROUND >> 16 & 0xFF, BACKGROUND >> 8 & 0xFF, BACKGROUND & 0xFF);
 		restoreScissor(scissor);
-		mc.getMainRenderTarget().bindWrite(true);
+		ClientUtil.mc.getMainRenderTarget().bindWrite(true);
 	}
 	/** 越界部分由 GL 裁剪，此处不进行边界检查。 */
 	public void copyFrom(DisplayBuffer source, int dx, int dy) {
 		blitFrom(source.target, source.width, source.height, dx, dy);
-		mc.getMainRenderTarget().bindWrite(true);
+		ClientUtil.mc.getMainRenderTarget().bindWrite(true);
 	}
 	/** 调用方负责恢复帧缓冲绑定。 */
 	private void blitFrom(RenderTarget source, int sourceWidth, int sourceHeight, int dx, int dy) {
@@ -425,7 +424,7 @@ public class DisplayBuffer {
 		blitFrom(previous, previousWidth, previousHeight, dx, dy);
 		// destroyBuffers 会把帧缓冲绑定回 0，恢复要放在它后面
 		previous.destroyBuffers();
-		mc.getMainRenderTarget().bindWrite(true);
+		ClientUtil.mc.getMainRenderTarget().bindWrite(true);
 	}
 	public boolean matches(int width, int height) {
 		return this.width == width && this.height == height;
@@ -434,7 +433,7 @@ public class DisplayBuffer {
 		target.destroyBuffers();
 		// destroyBuffers 会将帧缓冲绑定回 0
 		// 不恢复则本帧剩余绘制写入屏幕帧缓冲
-		mc.getMainRenderTarget().bindWrite(true);
+		ClientUtil.mc.getMainRenderTarget().bindWrite(true);
 	}
 	/** 本帧仍可能被绘制，故推迟至下一次渲染前释放。 */
 	public void retire() {
@@ -448,7 +447,7 @@ public class DisplayBuffer {
 	 * 不进行半格平移，否则奇数尺寸图形会偏移。
 	 */
 	public void apply(List<DrawCmd> commands) {
-		var main = mc.getMainRenderTarget();
+		var main = ClientUtil.mc.getMainRenderTarget();
 		target.bindWrite(true);
 		var scissor = offscreen();
 		RenderSystem.backupProjectionMatrix();

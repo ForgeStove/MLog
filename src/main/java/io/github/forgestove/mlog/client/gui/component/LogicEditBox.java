@@ -4,6 +4,7 @@ import io.github.forgestove.mlog.client.gui.LogicCursor;
 import io.github.forgestove.mlog.client.gui.LogicFont;
 import io.github.forgestove.mlog.client.gui.LogicGuiTextures;
 import io.github.forgestove.mlog.client.gui.LogicSounds;
+import io.github.forgestove.mlog.core.util.ClientUtil;
 import net.minecraft.Util;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -20,8 +21,6 @@ import org.lwjgl.glfw.GLFW;
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.function.Consumer;
-
-import static io.github.forgestove.mlog.core.util.MLogClientUtil.mc;
 public class LogicEditBox extends EditBox implements Clippable {
 	/** 光标闪烁周期的一半与连击判定窗口，单位毫秒。 */
 	private static final long BLINK_MS = 300L, TAP_MS = 300;
@@ -33,7 +32,7 @@ public class LogicEditBox extends EditBox implements Clippable {
 	 * {@code EditBox} 定位字符用自身 {@code font}、渲染用 {@code formatter} 的字体，故统一取界面字体。
 	 * 查找延迟，资源重载后仍取到新的 FontSet。
 	 */
-	private static final Font METRICS_FONT = new Font(id -> mc.font.getFontSet(LogicFont.ID), false);
+	private static final Font METRICS_FONT = new Font(id -> ClientUtil.mc.font.getFontSet(LogicFont.ID), false);
 	private final Deque<String> undoStack = new ArrayDeque<>(), redoStack = new ArrayDeque<>();
 	private long lastTap;
 	private int accent = -1;

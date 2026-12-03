@@ -1,4 +1,5 @@
 package io.github.forgestove.mlog.client.gui.logic;
+import io.github.forgestove.mlog.client.gui.LogicColors;
 import io.github.forgestove.mlog.client.gui.LogicCursor;
 import io.github.forgestove.mlog.client.gui.LogicFont;
 import io.github.forgestove.mlog.client.gui.LogicGuiTextures;
@@ -7,6 +8,7 @@ import io.github.forgestove.mlog.client.gui.component.LogicCellButton;
 import io.github.forgestove.mlog.client.gui.component.LogicDragHandle;
 import io.github.forgestove.mlog.client.gui.component.LogicDragHandle.Handler;
 import io.github.forgestove.mlog.client.gui.component.LogicEditBox;
+import io.github.forgestove.mlog.core.util.ClientUtil;
 import io.github.forgestove.mlog.logic.LStatements.SenseNames;
 import io.github.forgestove.mlog.logic.MLogStatement;
 import io.github.forgestove.mlog.logic.Table;
@@ -20,17 +22,12 @@ import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Supplier;
-
-import static io.github.forgestove.mlog.client.gui.LogicColors.PLACE;
-import static io.github.forgestove.mlog.client.gui.LogicColors.TEXT;
-import static io.github.forgestove.mlog.client.gui.LogicColors.flatOver;
-import static io.github.forgestove.mlog.core.util.MLogClientUtil.mc;
 /** 布局与事件由 {@link LogicCanvas} 自行管理，以便滚动时控制位置与 z 序，并避免控件移出可滚动区后仍响应。 */
 public abstract class ParamElement {
 	public static final int SIZE = 14;
 	public static final int PAD = 4;
 	public int x, y;
-	protected int color = TEXT;
+	protected int color = LogicColors.TEXT;
 	/** 宽度由所在行剩余空间决定，而非自身固定。 */
 	public boolean stretch() {
 		return false;
@@ -89,7 +86,7 @@ public abstract class ParamElement {
 		@Override
 		public int width() {
 			// 不含左右内边距，行首留白由卡片内边距提供，元素之间只保留 GAP
-			return mc.font.width(text);
+			return ClientUtil.mc.font.width(text);
 		}
 		@Override
 		public @Nullable String tipKey() {
@@ -304,7 +301,7 @@ public abstract class ParamElement {
 			var by = self.getY();
 			if (hovered) {
 				LogicCursor.setHand();
-				gui.fill(bx, by, bx + SIZE, by + SIZE, flatOver(color));
+				gui.fill(bx, by, bx + SIZE, by + SIZE, LogicColors.flatOver(color));
 			}
 			// 缩放定点与居中基准为同一点，缩小后字形中心不会偏移
 			var scale = PENCIL_W / LogicIcons.PENCIL.width();
@@ -313,7 +310,7 @@ public abstract class ParamElement {
 			pose.translate(bx + SIZE / 2F, by + SIZE / 2F, 0F);
 			pose.scale(scale, scale, 1F);
 			pose.translate(-(bx + SIZE / 2F), -(by + SIZE / 2F), 0F);
-			LogicIcons.PENCIL.render(gui, bx + (SIZE - LogicIcons.PENCIL.width()) / 2, LogicIcons.centerY(by, SIZE), TEXT);
+			LogicIcons.PENCIL.render(gui, bx + (SIZE - LogicIcons.PENCIL.width()) / 2, LogicIcons.centerY(by, SIZE), LogicColors.TEXT);
 			pose.popPose();
 		}
 		@Override
@@ -443,9 +440,9 @@ public abstract class ParamElement {
 			var textY = renderUnderline(gui, width);
 			if (hovered) {
 				LogicCursor.setHand();
-				gui.fill(x, y, x + width, y + SIZE, flatOver(color));
+				gui.fill(x, y, x + width, y + SIZE, LogicColors.flatOver(color));
 			}
-			LogicFont.drawScrollingCentered(gui, LogicFont.text(display(get.get())), x + 2, x + width - 2, textY, TEXT);
+			LogicFont.drawScrollingCentered(gui, LogicFont.text(display(get.get())), x + 2, x + width - 2, textY, LogicColors.TEXT);
 		}
 		@Override
 		public void render(GuiGraphics gui, int mouseX, int mouseY) {
@@ -509,7 +506,7 @@ public abstract class ParamElement {
 			// 图标是正方形，宽高要一致，否则会被压扁
 			var over = isOver(mouseX, mouseY);
 			if (over) LogicCursor.setHand();
-			LogicGuiTextures.LOGIC_NODE.renderTinted(gui, x + ICON_X, y + INSET, ICON, ICON, over ? PLACE : TEXT);
+			LogicGuiTextures.LOGIC_NODE.renderTinted(gui, x + ICON_X, y + INSET, ICON, ICON, over ? LogicColors.PLACE : LogicColors.TEXT);
 		}
 		@Override
 		public void setPosition(int x, int y) {

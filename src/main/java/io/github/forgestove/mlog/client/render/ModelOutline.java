@@ -2,6 +2,7 @@ package io.github.forgestove.mlog.client.render;
 import com.mojang.blaze3d.vertex.PoseStack.Pose;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import io.github.forgestove.mlog.content.processor.AbstractProcessorBlock;
+import io.github.forgestove.mlog.core.util.ClientUtil;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -16,8 +17,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
-
-import static io.github.forgestove.mlog.core.util.MLogClientUtil.mc;
 public class ModelOutline {
 	private static final float RED = 0F, GREEN = 0F, BLUE = 0F, ALPHA = 0.4F;
 	private static final RandomSource RANDOM = RandomSource.create(42L);
@@ -31,7 +30,7 @@ public class ModelOutline {
 		ALPHA_CACHE.clear();
 	}
 	public static void onRenderHighlight(Block event) {
-		var level = mc.level;
+		var level = ClientUtil.mc.level;
 		if (level == null) return;
 		var pos = event.getTarget().getBlockPos();
 		var state = level.getBlockState(pos);
@@ -54,7 +53,7 @@ public class ModelOutline {
 	private static List<BakedQuad> quads(BlockState state) {
 		return QUAD_CACHE.computeIfAbsent(
 			state, s -> {
-				var model = mc.getBlockRenderer().getBlockModel(s);
+				var model = ClientUtil.mc.getBlockRenderer().getBlockModel(s);
 				var list = new ArrayList<>(model.getQuads(s, null, RANDOM, ModelData.EMPTY, null));
 				for (var side : Direction.values())
 					list.addAll(model.getQuads(s, side, RANDOM, ModelData.EMPTY, null));

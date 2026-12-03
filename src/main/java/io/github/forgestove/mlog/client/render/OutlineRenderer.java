@@ -5,6 +5,7 @@ import com.mojang.blaze3d.vertex.PoseStack.Pose;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat.Mode;
+import io.github.forgestove.mlog.core.util.ClientUtil;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -13,8 +14,6 @@ import net.minecraft.util.FastColor.ARGB32;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-
-import static io.github.forgestove.mlog.core.util.MLogClientUtil.mc;
 public class OutlineRenderer {
 	/** 参与深度测试但不写入深度，层次由 {@link #LAYER_BIAS} 处理。 */
 	private static final RenderType RANGE = RenderTypes.RANGE;
@@ -169,7 +168,7 @@ public class OutlineRenderer {
 	 * 相邻的框要先绘制全部外层，再统一绘制主色层。
 	 */
 	public static void renderBoxLayer(PoseStack pose, Vec3 camera, AABB box, boolean outline, int color) {
-		var buffers = mc.renderBuffers().bufferSource();
+		var buffers = ClientUtil.mc.renderBuffers().bufferSource();
 		var consumer = buffers.getBuffer(RANGE);
 		boxEdges(consumer, pose.last(), camera, box, outline ? OUTLINE_W : LINE_W, color, outline ? 0F : LAYER_BIAS);
 		buffers.endBatch(RANGE);
@@ -179,7 +178,7 @@ public class OutlineRenderer {
 	 * 外层粗描边、内层细主色。
 	 */
 	public static void renderOutlinedBox(PoseStack pose, Vec3 camera, AABB box, int outlineColor, int color) {
-		var buffers = mc.renderBuffers().bufferSource();
+		var buffers = ClientUtil.mc.renderBuffers().bufferSource();
 		var consumer = buffers.getBuffer(RANGE);
 		var pose1 = pose.last();
 		boxEdges(consumer, pose1, camera, box, OUTLINE_W, outlineColor, 0F);
@@ -192,7 +191,7 @@ public class OutlineRenderer {
 	 */
 	public static void renderQuad(Pose pose, Vec3 camera, int color, Vec3... points) {
 		if (points.length < 3) return;
-		var buffers = mc.renderBuffers().bufferSource();
+		var buffers = ClientUtil.mc.renderBuffers().bufferSource();
 		var consumer = buffers.getBuffer(RECT);
 		var red = ARGB32.red(color) / 255F;
 		var green = ARGB32.green(color) / 255F;
@@ -218,7 +217,7 @@ public class OutlineRenderer {
 	 * 用于单位旁的指示箭头。
 	 */
 	public static void renderTriangle(Pose pose, Vec3 camera, int color, Vec3 a, Vec3 b, Vec3 c) {
-		var buffers = mc.renderBuffers().bufferSource();
+		var buffers = ClientUtil.mc.renderBuffers().bufferSource();
 		var consumer = buffers.getBuffer(TRIANGLE);
 		var red = ARGB32.red(color) / 255F;
 		var green = ARGB32.green(color) / 255F;
@@ -253,7 +252,7 @@ public class OutlineRenderer {
 	}
 	/** 在 pose 的 XY 平面上绘制实心矩形，用于文字下划线。 */
 	public static void renderRect(Pose pose, float minX, float minY, float maxX, float maxY, int color) {
-		var buffers = mc.renderBuffers().bufferSource();
+		var buffers = ClientUtil.mc.renderBuffers().bufferSource();
 		rect(buffers.getBuffer(SEE_THROUGH), pose, minX, minY, maxX, maxY, color);
 		buffers.endBatch(SEE_THROUGH);
 	}
@@ -275,7 +274,7 @@ public class OutlineRenderer {
 	 * 以整块大矩形代替时深度相同，遮挡关系仅取决于绘制顺序，会出现闪烁。
 	 */
 	public static void renderFrame(Pose pose, float minX, float minY, float maxX, float maxY, float thickness, int color) {
-		var buffers = mc.renderBuffers().bufferSource();
+		var buffers = ClientUtil.mc.renderBuffers().bufferSource();
 		var consumer = buffers.getBuffer(SEE_THROUGH);
 		rect(consumer, pose, minX - thickness, minY - thickness, maxX + thickness, minY, color);
 		rect(consumer, pose, minX - thickness, maxY, maxX + thickness, maxY + thickness, color);

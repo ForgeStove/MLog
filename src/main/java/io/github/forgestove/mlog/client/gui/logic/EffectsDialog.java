@@ -1,5 +1,6 @@
 package io.github.forgestove.mlog.client.gui.logic;
 import io.github.forgestove.mlog.client.gui.LogicClip;
+import io.github.forgestove.mlog.client.gui.LogicColors;
 import io.github.forgestove.mlog.client.gui.LogicCursor;
 import io.github.forgestove.mlog.client.gui.LogicFont;
 import io.github.forgestove.mlog.client.gui.LogicGuiTextures;
@@ -21,8 +22,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
-
-import static io.github.forgestove.mlog.client.gui.LogicColors.TEXT;
 /** 粒子效果，网格预览所有粒子，点击选中。 */
 public class EffectsDialog extends LogicDialogScreen {
 	/** 按 280 单位、行高 40→16 的 0.4 比例折算。 */
@@ -123,7 +122,7 @@ public class EffectsDialog extends LogicDialogScreen {
 		} finally {
 			clip.end();
 		}
-		LogicFont.drawOutlined(gui, LogicFont.text(SenseNames.display(option)), x + 2, y + CELL - 10, TEXT);
+		LogicFont.drawOutlined(gui, LogicFont.text(SenseNames.display(option)), x + 2, y + CELL - 10, LogicColors.TEXT);
 		outline(gui, x, y);
 	}
 	@Override

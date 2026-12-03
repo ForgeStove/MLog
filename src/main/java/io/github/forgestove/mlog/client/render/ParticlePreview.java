@@ -5,6 +5,7 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.VertexFormat.Mode;
+import io.github.forgestove.mlog.core.util.ClientUtil;
 import net.minecraft.client.Camera;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.particle.Particle;
@@ -24,8 +25,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-
-import static io.github.forgestove.mlog.core.util.MLogClientUtil.mc;
 /**
  * 在界面中预览粒子。
  * 直接提交粒子顶点，不经过世界粒子引擎。
@@ -50,7 +49,7 @@ public class ParticlePreview {
 	}
 	public static @Nullable Particle create(String option) {
 		var id = idOf(option);
-		if (id == null || UNAVAILABLE.contains(id) || mc.level == null) return null;
+		if (id == null || UNAVAILABLE.contains(id) || ClientUtil.mc.level == null) return null;
 		if (!(BuiltInRegistries.PARTICLE_TYPE.get(id) instanceof SimpleParticleType type)) return null;
 		var provider = providers().get(id);
 		if (provider == null) {
@@ -59,7 +58,7 @@ public class ParticlePreview {
 		}
 		try {
 			@SuppressWarnings("unchecked") var typed = (ParticleProvider<SimpleParticleType>) provider;
-			var particle = typed.createParticle(type, mc.level, 0, ORIGIN_Y, 0, 0, 0, 0);
+			var particle = typed.createParticle(type, ClientUtil.mc.level, 0, ORIGIN_Y, 0, 0, 0, 0);
 			if (particle == null) UNAVAILABLE.add(id);
 			return particle;
 		} catch (RuntimeException ignored) {
@@ -142,7 +141,7 @@ public class ParticlePreview {
 		try {
 			var field = ParticleEngine.class.getDeclaredField("providers");
 			field.setAccessible(true);
-			@SuppressWarnings("unchecked") var map = (Map<ResourceLocation, ParticleProvider<?>>) field.get(mc.particleEngine);
+			@SuppressWarnings("unchecked") var map = (Map<ResourceLocation, ParticleProvider<?>>) field.get(ClientUtil.mc.particleEngine);
 			return providers = map;
 		} catch (ReflectiveOperationException ignored) {
 			return providers = Map.of();

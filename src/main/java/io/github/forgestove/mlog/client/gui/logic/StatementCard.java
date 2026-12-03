@@ -1,4 +1,5 @@
 package io.github.forgestove.mlog.client.gui.logic;
+import io.github.forgestove.mlog.client.gui.LogicColors;
 import io.github.forgestove.mlog.client.gui.LogicCursor;
 import io.github.forgestove.mlog.client.gui.LogicFont;
 import io.github.forgestove.mlog.client.gui.LogicGuiTextures;
@@ -15,6 +16,7 @@ import io.github.forgestove.mlog.client.gui.logic.ParamElement.Option;
 import io.github.forgestove.mlog.client.gui.logic.ParamElement.Picker;
 import io.github.forgestove.mlog.client.gui.logic.ParamElement.Select;
 import io.github.forgestove.mlog.client.gui.logic.ParamElement.Spacer;
+import io.github.forgestove.mlog.core.util.ClientUtil;
 import io.github.forgestove.mlog.logic.LStatements.JumpStatement;
 import io.github.forgestove.mlog.logic.LStatements.SenseNames;
 import io.github.forgestove.mlog.logic.MLogStatement;
@@ -30,12 +32,6 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-
-import static io.github.forgestove.mlog.client.gui.LogicColors.CARD_BG;
-import static io.github.forgestove.mlog.client.gui.LogicColors.HEADER_TEXT;
-import static io.github.forgestove.mlog.client.gui.LogicColors.SHADOW;
-import static io.github.forgestove.mlog.client.gui.LogicColors.TEXT;
-import static io.github.forgestove.mlog.core.util.MLogClientUtil.mc;
 /** 语句卡片，包含类别配色的边框与头部栏、参数区。 */
 public class StatementCard {
 	private static final float ASPECT = 12.85F;
@@ -82,7 +78,7 @@ public class StatementCard {
 					gui,
 					self.getX() + Math.round((BTN - action.icon.width()) / 2F),
 					LogicIcons.centerY(self.getY(), BTN),
-					HEADER_TEXT
+					LogicColors.HEADER_TEXT
 				)
 			);
 			button.setAction(() -> canvas.handleHeaderAction(this, action));
@@ -120,7 +116,7 @@ public class StatementCard {
 		// jump 在标题后接上跳转目标
 		header = statement instanceof JumpStatement jump && jump.dest != null ? name.copy().append(" -> " + jump.destIndex) : name;
 		address = LogicFont.literal(String.valueOf(index));
-		addressWidth = mc.font.width(address);
+		addressWidth = ClientUtil.mc.font.width(address);
 	}
 	public void sync() {
 		for (var element : elements) element.sync();
@@ -178,7 +174,7 @@ public class StatementCard {
 		var color = statement.category().color;
 		return switch (param) {
 			case Param.Label l -> {
-				var label = new Label(l.literal() ? LogicFont.literal(l.text()) : LogicFont.text(l.text()), TEXT, l.token());
+				var label = new Label(l.literal() ? LogicFont.literal(l.text()) : LogicFont.text(l.text()), LogicColors.TEXT, l.token());
 				if (l.tipped()) statement.param(label);
 				yield label;
 			}
@@ -300,8 +296,8 @@ public class StatementCard {
 		// 悬停在头部栏上时显示手型，它整条都能按下拖动
 		if (mouseX >= x && mouseX < x + width && mouseY >= y && mouseY < y + HEADER_H) LogicCursor.setHand();
 		// 绘制顺序为投影 → 半透明黑底 → 头部实心条 → 类别色边框
-		gui.fill(x + 2, y + 2, x + width + 2, y + height + 2, SHADOW);
-		gui.fill(x, y, x + width, y + height, CARD_BG);
+		gui.fill(x + 2, y + 2, x + width + 2, y + height + 2, LogicColors.SHADOW);
+		gui.fill(x, y, x + width, y + height, LogicColors.CARD_BG);
 		gui.fill(x, y, x + width, y + HEADER_H, color);
 		LogicGuiTextures.WHITE_PANE.renderTinted(gui, x, y, width, height, color, LogicGuiTextures.WHITE_PANE.scaleFor(width, fullH));
 		LogicFont.drawOutlined(gui, header, x + HEADER_X, y + (HEADER_H - 8) / 2, color);

@@ -9,6 +9,7 @@ import io.github.forgestove.mlog.content.processor.ProcessorRightClick;
 import io.github.forgestove.mlog.content.processor.behaviour.EditButtonBehaviour;
 import io.github.forgestove.mlog.content.processor.behaviour.ProcessorBehaviour;
 import io.github.forgestove.mlog.content.processor.behaviour.ValueBoxTransform.Sided;
+import io.github.forgestove.mlog.core.util.ClientUtil;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult.Type;
 import net.minecraft.world.phys.Vec3;
@@ -18,8 +19,6 @@ import net.neoforged.neoforge.client.event.RenderLevelStageEvent.Stage;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
-
-import static io.github.forgestove.mlog.core.util.MLogClientUtil.mc;
 public class EditButtonRenderer {
 	public static void onRenderLevel(RenderLevelStageEvent event) {
 		if (event.getStage() != Stage.AFTER_WEATHER) return;
@@ -30,14 +29,14 @@ public class EditButtonRenderer {
 		pose.last().normal().identity();
 		render(pose, cam);
 		pose.popPose();
-		mc.renderBuffers().bufferSource().endBatch();
+		ClientUtil.mc.renderBuffers().bufferSource().endBatch();
 	}
 	private static void render(PoseStack pose, Vec3 cam) {
 		var hit = hitOnProcessor();
 		if (hit == null) return;
 		var behaviour = behaviour(hit);
 		if (behaviour == null) return;
-		var level = mc.level;
+		var level = ClientUtil.mc.level;
 		if (level == null) return;
 		var pos = hit.getBlockPos();
 		var transform = behaviour.getSlotPositioning();
@@ -57,23 +56,23 @@ public class EditButtonRenderer {
 		var hit = hitOnProcessor();
 		if (hit == null) return;
 		var behaviour = behaviour(hit);
-		if (behaviour == null || mc.level == null) return;
-		if (!behaviour.testHit(mc.level, hit.getBlockPos(), mc.level.getBlockState(hit.getBlockPos()), hit)) return;
+		if (behaviour == null || ClientUtil.mc.level == null) return;
+		if (!behaviour.testHit(ClientUtil.mc.level, hit.getBlockPos(), ClientUtil.mc.level.getBlockState(hit.getBlockPos()), hit)) return;
 		HoverTip.show(List.of(HoverTip.withTipFont(behaviour.getLabel())));
 	}
 	private static @Nullable EditButtonBehaviour behaviour(@Nullable BlockHitResult hit) {
-		var player = mc.player;
-		if (hit == null || mc.level == null || player == null) return null;
-		var behaviour = ProcessorBehaviour.get(mc.level, hit.getBlockPos(), EditButtonBehaviour.TYPE);
+		var player = ClientUtil.mc.player;
+		if (hit == null || ClientUtil.mc.level == null || player == null) return null;
+		var behaviour = ProcessorBehaviour.get(ClientUtil.mc.level, hit.getBlockPos(), EditButtonBehaviour.TYPE);
 		if (behaviour == null || !behaviour.isActive() || !behaviour.mayInteract(player)) return null;
 		return behaviour;
 	}
 	private static @Nullable BlockHitResult hitOnProcessor() {
-		var player = mc.player;
-		var level = mc.level;
+		var player = ClientUtil.mc.player;
+		var level = ClientUtil.mc.level;
 		if (player == null || level == null) return null;
 		if (player.isSpectator() || player.isShiftKeyDown() || !player.mayBuild()) return null;
-		if (!(mc.hitResult instanceof BlockHitResult hit) || hit.getType() != Type.BLOCK) return null;
+		if (!(ClientUtil.mc.hitResult instanceof BlockHitResult hit) || hit.getType() != Type.BLOCK) return null;
 		var pos = hit.getBlockPos();
 		if (!(level.getBlockState(pos).getBlock() instanceof AbstractProcessorBlock)) return null;
 		if (!ProcessorRightClick.accessible(level, pos, player)) return null;

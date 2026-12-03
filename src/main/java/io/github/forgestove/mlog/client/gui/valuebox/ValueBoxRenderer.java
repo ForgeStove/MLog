@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat.Mode;
+import io.github.forgestove.mlog.core.util.ClientUtil;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
@@ -12,12 +13,10 @@ import org.joml.Matrix4f;
 
 import java.util.HashMap;
 import java.util.Map;
-
-import static io.github.forgestove.mlog.core.util.MLogClientUtil.mc;
 public class ValueBoxRenderer {
 	private static final Map<ResourceLocation, RenderType> SPRITES = new HashMap<>();
 	public static void renderSprite(PoseStack pose, int color, ValueBoxHover hover) {
-		var buffers = mc.renderBuffers().bufferSource();
+		var buffers = ClientUtil.mc.renderBuffers().bufferSource();
 		var type = sprite(hover.texture());
 		var consumer = buffers.getBuffer(type);
 		var matrix = pose.last().pose();

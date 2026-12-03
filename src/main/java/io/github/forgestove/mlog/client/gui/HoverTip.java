@@ -1,6 +1,7 @@
 package io.github.forgestove.mlog.client.gui;
 import com.demonwav.mcdev.annotations.Translatable;
 import io.github.forgestove.mlog.core.Mods;
+import io.github.forgestove.mlog.core.util.ClientUtil;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
@@ -12,9 +13,6 @@ import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
-
-import static io.github.forgestove.mlog.client.gui.LogicColors.ACCENT;
-import static io.github.forgestove.mlog.core.util.MLogClientUtil.mc;
 public class HoverTip {
 	private static final ResourceLocation FONT = Mods.mlog.rl("tip");
 	private static final int TICKS = 11, FADE = 5;
@@ -26,11 +24,11 @@ public class HoverTip {
 		event.registerAbove(VanillaGuiLayers.HOTBAR, Mods.mlog.rl("hover_tip"), HoverTip::render);
 	}
 	public static void render(GuiGraphics gui, DeltaTracker ignoredDelta) {
-		if (mc.options.hideGui || hoverTicks == 0 || tip == null) return;
+		if (ClientUtil.mc.options.hideGui || hoverTicks == 0 || tip == null) return;
 		var x = gui.guiWidth() / 2 + deltaX;
 		var y = gui.guiHeight() - BOTTOM - tip.size() * LINE_H + deltaY;
 		var fade = hoverTicks > FADE ? (TICKS - hoverTicks) / (float) FADE : Math.min(1, hoverTicks / (float) FADE);
-		var color = ARGB32.color((int) (fade * 255), ACCENT);
+		var color = ARGB32.color((int) (fade * 255), LogicColors.ACCENT);
 		for (var line : tip) {
 			LogicFont.drawCentered(gui, line, x, y, color);
 			y += LINE_H;
@@ -49,7 +47,7 @@ public class HoverTip {
 		show(tip, 0, 0);
 	}
 	public static void show(List<Component> tip, int x, int y) {
-		if (mc.screen != null) return;
+		if (ClientUtil.mc.screen != null) return;
 		hoverTicks = hoverTicks == 0 ? TICKS : Math.max(hoverTicks, TICKS - FADE);
 		HoverTip.tip = tip;
 		deltaX = x;

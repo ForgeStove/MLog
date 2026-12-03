@@ -1,12 +1,10 @@
 package io.github.forgestove.mlog.client.gui.logic;
+import io.github.forgestove.mlog.client.gui.LogicColors;
 import io.github.forgestove.mlog.client.gui.LogicFont;
+import io.github.forgestove.mlog.core.util.ClientUtil;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.Nullable;
-
-import static io.github.forgestove.mlog.client.gui.LogicColors.TIP_BG;
-import static io.github.forgestove.mlog.client.gui.LogicColors.TIP_TEXT;
-import static io.github.forgestove.mlog.core.util.MLogClientUtil.mc;
 /**
  * 自绘悬停提示，黑底描边文字。
  * 锚点在出现时确定，出现与收起时伴随缩放和淡入淡出。
@@ -47,7 +45,7 @@ public class LogicTooltip {
 			LogicTooltip.boundW = boundW;
 			LogicTooltip.boundH = boundH;
 		} else if (LogicTooltip.text == null) return;
-		var step = mc.getTimer().getRealtimeDeltaTicks() / 20F / (text == null ? HIDE_TIME : SHOW_TIME);
+		var step = ClientUtil.mc.getTimer().getRealtimeDeltaTicks() / 20F / (text == null ? HIDE_TIME : SHOW_TIME);
 		progress = Math.clamp(progress + (text == null ? -step : step), 0, 1);
 		var tip = LogicTooltip.text;
 		if (tip == null || progress <= 0) {
@@ -93,9 +91,9 @@ public class LogicTooltip {
 		pose.translate(mouseX, mouseY, 0F);
 		pose.scale(scale, scale, 1F);
 		pose.translate(-mouseX, -mouseY, 0F);
-		gui.fill(tx, ty, tx + w, ty + h, withAlpha(TIP_BG, alpha));
+		gui.fill(tx, ty, tx + w, ty + h, withAlpha(LogicColors.TIP_BG, alpha));
 		for (var i = 0; i < lines.length; i++)
-			LogicFont.drawOutlined(gui, LogicFont.rich(lines[i]), tx + PAD, ty + PAD + i * LINE_H, withAlpha(TIP_TEXT, alpha));
+			LogicFont.drawOutlined(gui, LogicFont.rich(lines[i]), tx + PAD, ty + PAD + i * LINE_H, withAlpha(LogicColors.TIP_TEXT, alpha));
 		pose.popPose();
 	}
 	private static float smoother(float t) {

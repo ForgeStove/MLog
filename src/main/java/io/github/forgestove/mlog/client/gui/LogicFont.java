@@ -3,6 +3,7 @@ import com.demonwav.mcdev.annotations.Translatable;
 import io.github.forgestove.mlog.MLog;
 import io.github.forgestove.mlog.core.Mods;
 import io.github.forgestove.mlog.core.lang.MLogLang;
+import io.github.forgestove.mlog.core.util.ClientUtil;
 import net.minecraft.Util;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.locale.Language;
@@ -18,8 +19,6 @@ import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
-
-import static io.github.forgestove.mlog.core.util.MLogClientUtil.mc;
 /** 界面字体，配置见 {@code assets/mlog/font/font.json}。 */
 public class LogicFont {
 	public static final ResourceLocation ID = Mods.mlog.rl("font");
@@ -163,16 +162,16 @@ public class LogicFont {
 	}
 	/** 不启用原版默认阴影。 */
 	public static void draw(GuiGraphics gui, Component text, int x, int y, int color) {
-		gui.drawString(mc.font, text, x, y, color, false);
+		gui.drawString(ClientUtil.mc.font, text, x, y, color, false);
 	}
 	public static void draw(GuiGraphics gui, FormattedCharSequence text, int x, int y, int color) {
-		gui.drawString(mc.font, text, x, y, color, false);
+		gui.drawString(ClientUtil.mc.font, text, x, y, color, false);
 	}
 	public static void drawCentered(GuiGraphics gui, Component text, int centerX, int y, int color) {
 		var pose = gui.pose();
 		pose.pushPose();
 		pose.translate(centerOffset(text), 0F, 0F);
-		gui.drawString(mc.font, text, centeredX(text, centerX), y, color, false);
+		gui.drawString(ClientUtil.mc.font, text, centeredX(text, centerX), y, color, false);
 		pose.popPose();
 	}
 	private static float centerOffset(Component text) {
@@ -182,7 +181,7 @@ public class LogicFont {
 		return centerX - width(text) / 2;
 	}
 	public static int width(Component text) {
-		return mc.font.width(text.getVisualOrderText());
+		return ClientUtil.mc.font.width(text.getVisualOrderText());
 	}
 	/** 宽度超出可用区域时左右往返滚动，否则居中显示。 */
 	public static void drawScrollingCentered(GuiGraphics gui, Component text, int left, int right, int y, int color) {
@@ -213,6 +212,6 @@ public class LogicFont {
 	}
 	/** 膨胀字形包含描边与正文，一次绘制完成。 */
 	public static void drawOutlined(GuiGraphics gui, Component text, int x, int y, int color) {
-		gui.drawString(mc.font, outlineShift(text), x, y, color, false);
+		gui.drawString(ClientUtil.mc.font, outlineShift(text), x, y, color, false);
 	}
 }

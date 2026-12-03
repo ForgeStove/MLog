@@ -1,4 +1,5 @@
 package io.github.forgestove.mlog.client.gui.logic;
+import io.github.forgestove.mlog.client.gui.LogicColors;
 import io.github.forgestove.mlog.client.gui.LogicFont;
 import io.github.forgestove.mlog.client.gui.LogicGuiTextures;
 import io.github.forgestove.mlog.client.gui.LogicIcons;
@@ -13,10 +14,6 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Consumer;
 
-import static io.github.forgestove.mlog.client.gui.LogicColors.ACCENT;
-import static io.github.forgestove.mlog.client.gui.LogicColors.FIELD_LINE;
-import static io.github.forgestove.mlog.client.gui.LogicColors.FIELD_LINE_INVALID;
-import static io.github.forgestove.mlog.client.gui.LogicColors.TEXT;
 /** 拖滑条只改预览，确定时才写回卡片。 */
 public class ColorPickerDialog extends LogicDialogScreen {
 	/** 均按纹理原始尺寸的 0.4 折算，轨道与把手同为 16 高。 */
@@ -41,7 +38,7 @@ public class ColorPickerDialog extends LogicDialogScreen {
 		this.onPick = onPick;
 		var rgba = initial == null ? null : ColorHex.parse(initial);
 		// 字段非颜色字面量时以界面强调色初始化
-		if (rgba == null) rgba = new int[]{ARGB32.red(ACCENT), ARGB32.green(ACCENT), ARGB32.blue(ACCENT), 0xFF};
+		if (rgba == null) rgba = new int[]{ARGB32.red(LogicColors.ACCENT), ARGB32.green(LogicColors.ACCENT), ARGB32.blue(LogicColors.ACCENT), 0xFF};
 		var hsv = ColorHex.toHsv(rgba[0], rgba[1], rgba[2]);
 		h = hsv[0];
 		s = hsv[1];
@@ -53,8 +50,8 @@ public class ColorPickerDialog extends LogicDialogScreen {
 		field.setBordered(false);
 		field.setMaxLength(64);
 		// 主题色传白，光标与选中底按 accent 调制后保持底色灰
-		field.setAccent(TEXT);
-		field.setUnderlineColor(FIELD_LINE);
+		field.setAccent(LogicColors.TEXT);
+		field.setUnderlineColor(LogicColors.FIELD_LINE);
 		field.setUnderlined(true);
 		field.setResponder(this::onFieldChanged);
 		// 色相 0~360，其余三级 0~1
@@ -83,8 +80,8 @@ public class ColorPickerDialog extends LogicDialogScreen {
 		// 值不是颜色字面量时下划线转红，空值同样视为非法
 		// 光标与选中底仍按 accent 保持灰/红
 		var valid = ColorHex.parse(field.getValue()) != null;
-		field.setAccent(valid ? TEXT : FIELD_LINE_INVALID);
-		field.setUnderlineColor(valid ? FIELD_LINE : FIELD_LINE_INVALID);
+		field.setAccent(valid ? LogicColors.TEXT : LogicColors.FIELD_LINE_INVALID);
+		field.setUnderlineColor(valid ? LogicColors.FIELD_LINE : LogicColors.FIELD_LINE_INVALID);
 		super.render(gui, mouseX, mouseY, partialTick);
 	}
 	@Override

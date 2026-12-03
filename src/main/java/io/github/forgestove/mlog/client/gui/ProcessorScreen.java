@@ -28,8 +28,6 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
-
-import static io.github.forgestove.mlog.client.gui.LogicColors.DIM;
 /**
  * 逻辑处理器界面，包含语句画布与底部按钮栏。
  * 整屏自绘且无物品槽，故不继承 {@code AbstractContainerScreen}，只用 {@link ProcessorMenu} 承载生命周期。
@@ -195,7 +193,7 @@ public class ProcessorScreen extends Screen implements MenuAccess<ProcessorMenu>
 	 */
 	@Override
 	public void renderBackground(GuiGraphics gui, int mouseX, int mouseY, float partialTick) {
-		gui.fill(0, 0, width, height, DIM);
+		gui.fill(0, 0, width, height, LogicColors.DIM);
 	}
 	/**
 	 * 逻辑编辑器暂停游戏。
@@ -226,5 +224,9 @@ public class ProcessorScreen extends Screen implements MenuAccess<ProcessorMenu>
 	public LogicCanvas getCanvas() {
 		return canvas;
 	}
-	private record BarButton(@Translatable(prefix = MLog.ID + '.', foldMethod = true) String key, LogicIcons icon, LogicButton.OnPress onPress) {}
+	private record BarButton(
+		@Translatable(prefix = MLog.ID + '.', foldMethod = true) String key,
+		LogicIcons icon,
+		LogicButton.OnPress onPress
+	) {}
 }

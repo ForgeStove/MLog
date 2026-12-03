@@ -4,13 +4,12 @@ import com.mojang.math.Axis;
 import io.github.forgestove.mlog.client.gui.LogicFont;
 import io.github.forgestove.mlog.client.gui.LogicIcons;
 import io.github.forgestove.mlog.content.processor.behaviour.ValueBoxTransform;
+import io.github.forgestove.mlog.core.util.ClientUtil;
 import net.minecraft.client.gui.Font.DisplayMode;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.Level;
-
-import static io.github.forgestove.mlog.core.util.MLogClientUtil.mc;
 /**
  * 以字形图标作为内容的面板。
  * 与 Create 的 {@code IconValueBox} 同构；{@link #spin} 为本项目对编辑按钮菱形的扩展。
@@ -44,7 +43,7 @@ public class IconValueBox extends ValueBox {
 		pose.pushPose();
 		spin(pose);
 		pose.scale(scale, scale, scale);
-		mc.font.drawInBatch(
+		ClientUtil.mc.font.drawInBatch(
 			glyph,
 			-width / 2F,
 			// 高度为 0 的容器居中，即字形中心位于原点
@@ -52,7 +51,7 @@ public class IconValueBox extends ValueBox {
 			overrideColor,
 			false,
 			pose.last().pose(),
-			mc.renderBuffers().bufferSource(),
+			ClientUtil.mc.renderBuffers().bufferSource(),
 			DisplayMode.SEE_THROUGH,
 			0,
 			LightTexture.FULL_BRIGHT

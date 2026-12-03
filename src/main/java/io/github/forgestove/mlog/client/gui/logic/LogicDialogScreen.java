@@ -1,21 +1,19 @@
 package io.github.forgestove.mlog.client.gui.logic;
 import com.demonwav.mcdev.annotations.Translatable;
 import io.github.forgestove.mlog.MLog;
+import io.github.forgestove.mlog.client.gui.LogicColors;
 import io.github.forgestove.mlog.client.gui.LogicFont;
 import io.github.forgestove.mlog.client.gui.LogicGuiTextures;
 import io.github.forgestove.mlog.client.gui.LogicIcons;
 import io.github.forgestove.mlog.client.gui.LogicSounds;
 import io.github.forgestove.mlog.client.gui.ProcessorScreen;
 import io.github.forgestove.mlog.client.gui.component.LogicButton;
+import io.github.forgestove.mlog.core.util.ClientUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.layouts.LinearLayout;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-
-import static io.github.forgestove.mlog.client.gui.LogicColors.ACCENT;
-import static io.github.forgestove.mlog.client.gui.LogicColors.STAGE;
-import static io.github.forgestove.mlog.core.util.MLogClientUtil.mc;
 /** 逻辑编辑器的子对话框，占满整屏，内容居中并比屏幕窄，两侧留白仍可交互。 */
 public abstract class LogicDialogScreen extends ScrollableScreen {
 	/**
@@ -99,8 +97,8 @@ public abstract class LogicDialogScreen extends ScrollableScreen {
 	protected void renderPanel(GuiGraphics gui) {
 		renderParent(gui);
 		// 绘制的是调暗层而非纯黑，下方的父界面能够透出
-		gui.fill(0, 0, width, height, STAGE);
-		LogicFont.drawCentered(gui, title, width / 2, TITLE_PAD, ACCENT);
+		gui.fill(0, 0, width, height, LogicColors.STAGE);
+		LogicFont.drawCentered(gui, title, width / 2, TITLE_PAD, LogicColors.ACCENT);
 		// 横条跟随屏幕宽度，两侧仅留 MARGIN，不随内容区宽度变化
 		LogicGuiTextures.UNDERLINE.renderTinted(
 			gui,
@@ -108,7 +106,7 @@ public abstract class LogicDialogScreen extends ScrollableScreen {
 			TITLE_PAD + 9 + BAR_GAP,
 			width - MARGIN * 2,
 			LogicGuiTextures.UNDERLINE_H,
-			ACCENT
+			LogicColors.ACCENT
 		);
 	}
 	/**
@@ -119,13 +117,13 @@ public abstract class LogicDialogScreen extends ScrollableScreen {
 		var pose = gui.pose();
 		pose.pushPose();
 		pose.translate(0, 0, -100);
-		var previous = mc.screen;
-		mc.screen = parent;
+		var previous = ClientUtil.mc.screen;
+		ClientUtil.mc.screen = parent;
 		try {
 			LogicTooltip.whileRenderingParent(() -> parent.render(gui, -1, -1, 0F));
 		} finally {
 			// 父界面渲染若抛异常，mc.screen 会永久停在父界面上
-			mc.screen = previous;
+			ClientUtil.mc.screen = previous;
 		}
 		pose.popPose();
 	}
@@ -138,7 +136,7 @@ public abstract class LogicDialogScreen extends ScrollableScreen {
 	public void onClose() {
 		// 每次收起对话框播放 uiBack
 		LogicSounds.back();
-		mc.setScreen(returnTo);
+		ClientUtil.mc.setScreen(returnTo);
 	}
 	/** 对话框默认暂停，只有需要看实时数据的界面才覆盖它。 */
 	@Override

@@ -1,5 +1,6 @@
 package io.github.forgestove.mlog.client.audio;
 import io.github.forgestove.mlog.core.net.MusicPayload;
+import io.github.forgestove.mlog.core.util.ClientUtil;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -9,8 +10,6 @@ import net.neoforged.neoforge.client.event.sound.PlaySoundEvent;
 
 import java.util.HashSet;
 import java.util.Set;
-
-import static io.github.forgestove.mlog.core.util.MLogClientUtil.mc;
 /**
  * 音乐播放的客户端入口。
  * 原版 MusicManager 的曲目同样经过此处，可用于判断是否已有音乐播放。
@@ -24,11 +23,11 @@ public class ClientMusic {
 	}
 	public static void onClientTick(Post ignoredEvent) {
 		if (PLAYING.isEmpty()) return;
-		var manager = mc.getSoundManager();
+		var manager = ClientUtil.mc.getSoundManager();
 		PLAYING.removeIf(sound -> !manager.isActive(sound));
 	}
 	public static void apply(MusicPayload payload) {
-		var manager = mc.getSoundManager();
+		var manager = ClientUtil.mc.getSoundManager();
 		var id = payload.sound().orElse(null);
 		// 同一首仍在播放时忽略中断请求，避免脚本每 tick 调用时反复停止并重建音频流
 		var playing = id != null && PLAYING.stream().anyMatch(sound -> id.equals(sound.getLocation()));

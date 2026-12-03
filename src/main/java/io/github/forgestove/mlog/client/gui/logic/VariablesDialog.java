@@ -1,5 +1,6 @@
 package io.github.forgestove.mlog.client.gui.logic;
 import io.github.forgestove.mlog.client.gui.LogicClip;
+import io.github.forgestove.mlog.client.gui.LogicColors;
 import io.github.forgestove.mlog.client.gui.LogicFont;
 import io.github.forgestove.mlog.client.gui.LogicIcons;
 import io.github.forgestove.mlog.client.gui.LogicRow;
@@ -7,6 +8,7 @@ import io.github.forgestove.mlog.client.gui.LogicText;
 import io.github.forgestove.mlog.client.gui.ProcessorScreen;
 import io.github.forgestove.mlog.client.gui.component.ScrollBar;
 import io.github.forgestove.mlog.content.processor.AbstractProcessorBlockEntity;
+import io.github.forgestove.mlog.core.util.ClientUtil;
 import io.github.forgestove.mlog.logic.VarType;
 import net.minecraft.Util;
 import net.minecraft.client.gui.GuiGraphics;
@@ -18,20 +20,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
-import static io.github.forgestove.mlog.client.gui.LogicColors.ACCENT;
-import static io.github.forgestove.mlog.client.gui.LogicColors.AMMO;
-import static io.github.forgestove.mlog.client.gui.LogicColors.BLOCKS;
-import static io.github.forgestove.mlog.client.gui.LogicColors.HEADER_TEXT;
-import static io.github.forgestove.mlog.client.gui.LogicColors.IO;
-import static io.github.forgestove.mlog.client.gui.LogicColors.OPERATIONS;
-import static io.github.forgestove.mlog.client.gui.LogicColors.PLACE;
-import static io.github.forgestove.mlog.client.gui.LogicColors.STUB_CELL;
-import static io.github.forgestove.mlog.client.gui.LogicColors.STUB_DIM;
-import static io.github.forgestove.mlog.client.gui.LogicColors.TEXT;
-import static io.github.forgestove.mlog.client.gui.LogicColors.TEXT_DIM;
-import static io.github.forgestove.mlog.client.gui.LogicColors.UNITS;
-import static io.github.forgestove.mlog.core.util.MLogClientUtil.mc;
 /** 变量表，变量名、值、类型三列以竖条分隔，末根竖条与类型标签按类型着色，值变化时闪现强调色。 */
 public class VariablesDialog extends LogicDialogScreen {
 	/** 行高，按 0.36 比例折算 45 单位，45 × 0.36 ≈ 16。 */
@@ -59,14 +47,14 @@ public class VariablesDialog extends LogicDialogScreen {
 	}
 	private static int colorOf(VarType type) {
 		return switch (type) {
-			case NUMBER -> PLACE;
-			case NULL -> TEXT_DIM;
-			case STRING -> AMMO;
-			case BLOCK, LINK, BLOCK_POS -> BLOCKS;
-			case ITEM, FLUID -> OPERATIONS;
-			case ENTITY, ENTITY_TYPE -> UNITS;
-			case ENUM -> IO;
-			case LIST, OBJECT -> TEXT;
+			case NUMBER -> LogicColors.PLACE;
+			case NULL -> LogicColors.TEXT_DIM;
+			case STRING -> LogicColors.AMMO;
+			case BLOCK, LINK, BLOCK_POS -> LogicColors.BLOCKS;
+			case ITEM, FLUID -> LogicColors.OPERATIONS;
+			case ENTITY, ENTITY_TYPE -> LogicColors.UNITS;
+			case ENUM -> LogicColors.IO;
+			case LIST, OBJECT -> LogicColors.TEXT;
 		};
 	}
 	private static int dim(int color) {
@@ -130,7 +118,7 @@ public class VariablesDialog extends LogicDialogScreen {
 		super.init();
 		addBottomButtons(
 			new BottomButton("gui.back", LogicIcons.BACK, b -> onClose()),
-			new BottomButton("gui.globals", LogicIcons.MENU, b -> mc.setScreen(new GlobalVarsDialog(parent, this)))
+			new BottomButton("gui.globals", LogicIcons.MENU, b -> ClientUtil.mc.setScreen(new GlobalVarsDialog(parent, this)))
 		);
 	}
 	private int contentArea() {
@@ -197,12 +185,12 @@ public class VariablesDialog extends LogicDialogScreen {
 		var typeColor = colorOf(entry.type());
 		// 前两条竖条为灰色，仅类型竖条跟随类型
 		// 名字格与类型块各占半行高居中
-		gui.fill(rowLeft, rowY, rowLeft + STUB, rowY + rowH, STUB_DIM);
-		gui.fill(stubMid, rowY, stubMid + STUB, rowY + rowH, STUB_DIM);
+		gui.fill(rowLeft, rowY, rowLeft + STUB, rowY + rowH, LogicColors.STUB_DIM);
+		gui.fill(stubMid, rowY, stubMid + STUB, rowY + rowH, LogicColors.STUB_DIM);
 		gui.fill(stubType, rowY, stubType + STUB, rowY + rowH, dim(typeColor));
 		// 变量名绘制灰底、过长换行
 		// 值位于面板纹理内，文字内边距再空出一个面板边框宽
-		LogicRow.cell(gui, nameX, rowY, nameW, rowH, STUB_CELL, GAP, ACCENT, entry.nameLines(nameW - GAP * 2));
+		LogicRow.cell(gui, nameX, rowY, nameW, rowH, LogicColors.STUB_CELL, GAP, LogicColors.ACCENT, entry.nameLines(nameW - GAP * 2));
 		LogicRow.pane(
 			gui,
 			valueX,
@@ -214,7 +202,7 @@ public class VariablesDialog extends LogicDialogScreen {
 			entry.valueLines(valueW - GAP * 2 - panelInset())
 		);
 		gui.fill(typeX, rowY, typeX + TYPE_W, rowY + rowH, typeColor);
-		LogicFont.draw(gui, LogicFont.literal(entry.type().display()), typeX + GAP, rowY + rowH / 2 - 4, HEADER_TEXT);
+		LogicFont.draw(gui, LogicFont.literal(entry.type().display()), typeX + GAP, rowY + rowH / 2 - 4, LogicColors.HEADER_TEXT);
 	}
 	/**
 	 * 名字列撑宽时表一并变宽、值格宽度不变，避免名字变长挤压值列。
@@ -235,8 +223,8 @@ public class VariablesDialog extends LogicDialogScreen {
 		// 首次出现不算变化
 		if (last != null && !last.equals(entry.value())) flashUntil.put(entry.name(), now + FLASH_MS);
 		var remain = flashUntil.getOrDefault(entry.name(), 0L) - now;
-		if (remain <= 0) return TEXT;
-		return lerp(TEXT, ACCENT, remain / (float) FLASH_MS);
+		if (remain <= 0) return LogicColors.TEXT;
+		return lerp(LogicColors.TEXT, LogicColors.ACCENT, remain / (float) FLASH_MS);
 	}
 	/** 折行结果由 {@link LogicText} 按列宽缓存。 */
 	private static class Entry {

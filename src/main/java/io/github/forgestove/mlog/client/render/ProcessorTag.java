@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.forgestove.mlog.client.gui.LogicFont;
 import io.github.forgestove.mlog.content.processor.AbstractProcessorBlockEntity;
 import io.github.forgestove.mlog.content.processor.WorldProcessorBlock;
+import io.github.forgestove.mlog.core.util.ClientUtil;
 import net.minecraft.client.gui.Font.DisplayMode;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -14,16 +15,14 @@ import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent.Stage;
 import org.joml.Matrix3f;
 import org.joml.Quaternionf;
-
-import static io.github.forgestove.mlog.core.util.MLogClientUtil.mc;
 public class ProcessorTag {
 	private static final int COLOR = 0x80FFFFFF;
 	public static void onRenderLevel(RenderLevelStageEvent event) {
 		if (event.getStage() != Stage.AFTER_WEATHER) return;
-		var level = mc.level;
-		var player = mc.player;
+		var level = ClientUtil.mc.level;
+		var player = ClientUtil.mc.player;
 		if (level == null || player == null) return;
-		if (!(mc.hitResult instanceof BlockHitResult hit) || hit.getType() != Type.BLOCK) return;
+		if (!(ClientUtil.mc.hitResult instanceof BlockHitResult hit) || hit.getType() != Type.BLOCK) return;
 		var pos = hit.getBlockPos();
 		if (!(level.getBlockState(pos).getBlock() instanceof WorldProcessorBlock)) return;
 		if (!player.canUseGameMasterBlocks()) return;
@@ -32,7 +31,7 @@ public class ProcessorTag {
 		if (tag.isEmpty()) return;
 		var pose = event.getPoseStack();
 		var cam = event.getCamera().getPosition();
-		var buffers = mc.renderBuffers().bufferSource();
+		var buffers = ClientUtil.mc.renderBuffers().bufferSource();
 		pose.pushPose();
 		pose.last().pose().identity();
 		pose.last().normal().identity();
@@ -49,7 +48,7 @@ public class ProcessorTag {
 		var view = new Quaternionf().setFromNormalized(new Matrix3f(RenderSystem.getModelViewMatrix()));
 		pose.mulPose(view.conjugate());
 		pose.scale(0.025F, -0.025F, 0.025F);
-		mc.font.drawInBatch(
+		ClientUtil.mc.font.drawInBatch(
 			text,
 			-width / 2F,
 			0F,

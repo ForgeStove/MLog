@@ -1,4 +1,5 @@
 package io.github.forgestove.mlog.client.gui.logic;
+import io.github.forgestove.mlog.client.gui.LogicColors;
 import io.github.forgestove.mlog.client.gui.LogicCursor;
 import io.github.forgestove.mlog.client.gui.LogicFont;
 import io.github.forgestove.mlog.client.gui.LogicIcons;
@@ -7,16 +8,13 @@ import io.github.forgestove.mlog.client.gui.ProcessorScreen;
 import io.github.forgestove.mlog.client.gui.component.LogicCellButton;
 import io.github.forgestove.mlog.content.processor.AbstractProcessorBlockEntity;
 import io.github.forgestove.mlog.core.net.ProcessorTagPayload;
+import io.github.forgestove.mlog.core.util.ClientUtil;
 import io.github.forgestove.mlog.logic.LAssembler;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.layouts.LinearLayout;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.util.List;
-
-import static io.github.forgestove.mlog.client.gui.LogicColors.FLAT_OVER;
-import static io.github.forgestove.mlog.client.gui.LogicColors.TEXT;
-import static io.github.forgestove.mlog.core.util.MLogClientUtil.mc;
 /** 编辑菜单，清除 / 复制到剪贴板 / 从剪贴板导入 / 重新运行。 */
 public class EditMenuDialog extends LogicDialogScreen {
 	/** 按行高 40→16 的 0.4 比例折算，60 × 0.4 = 24。 */
@@ -57,12 +55,12 @@ public class EditMenuDialog extends LogicDialogScreen {
 				var y = self.getY();
 				// 常态纯黑底、悬停灰色底
 				// 图标贴左，文字在右侧居中
-				gui.fill(x, y, x + self.getWidth(), y + self.getHeight(), hovered ? FLAT_OVER : 0xFF000000);
+				gui.fill(x, y, x + self.getWidth(), y + self.getHeight(), hovered ? LogicColors.FLAT_OVER : 0xFF000000);
 				if (hovered) LogicCursor.setHand();
 				var iconX = x + ICON_PAD;
-				action.icon.render(gui, iconX, LogicIcons.centerY(y, ROW_H), TEXT);
+				action.icon.render(gui, iconX, LogicIcons.centerY(y, ROW_H), LogicColors.TEXT);
 				var textCenter = (iconX + action.icon.width() + x + self.getWidth()) / 2;
-				LogicFont.drawCentered(gui, LogicFont.key(action.key), textCenter, y + ROW_H / 2 - 4, TEXT);
+				LogicFont.drawCentered(gui, LogicFont.key(action.key), textCenter, y + ROW_H / 2 - 4, LogicColors.TEXT);
 			}
 			));
 			button.setAction(() -> run(action));
@@ -82,7 +80,7 @@ public class EditMenuDialog extends LogicDialogScreen {
 		var canvas = parent.getCanvas();
 		switch (action) {
 			case CLEAR -> {
-				mc.setScreen(new ConfirmDialog(
+				ClientUtil.mc.setScreen(new ConfirmDialog(
 					parent,
 					LogicFont.key("gui.confirm"),
 					LogicFont.key("gui.edit.clear.confirm"),
@@ -90,13 +88,13 @@ public class EditMenuDialog extends LogicDialogScreen {
 				));
 				return;
 			}
-			case COPY -> mc.keyboardHandler.setClipboard(LAssembler.write(canvas.statements()));
+			case COPY -> ClientUtil.mc.keyboardHandler.setClipboard(LAssembler.write(canvas.statements()));
 			case LOAD -> {
 				try {
-					var text = mc.keyboardHandler.getClipboard();
+					var text = ClientUtil.mc.keyboardHandler.getClipboard();
 					canvas.setStatements(LAssembler.read(text, parent.privileged()));
 				} catch (RuntimeException e) {
-					mc.setScreen(new ExceptionDialog(parent, e));
+					ClientUtil.mc.setScreen(new ExceptionDialog(parent, e));
 					return;
 				}
 			}
@@ -110,7 +108,7 @@ public class EditMenuDialog extends LogicDialogScreen {
 			case NAME -> {
 				if (!(parent.getMenu().getBlockEntity() instanceof AbstractProcessorBlockEntity processor)) return;
 				var pos = parent.getMenu().getPos();
-				mc.setScreen(new TextInputDialog(
+				ClientUtil.mc.setScreen(new TextInputDialog(
 					parent,
 					LogicFont.key("gui.edit.name"),
 					LogicFont.key("gui.edit.name.label"),

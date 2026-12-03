@@ -1,5 +1,5 @@
 package io.github.forgestove.mlog.client.gui.logic;
-import static io.github.forgestove.mlog.client.gui.LogicColors.TEXT;
+import io.github.forgestove.mlog.client.gui.LogicColors;
 /** 一条 {@code jump} 连线，两端是语句卡片，{@code lane} 决定它向右伸多远。 */
 public class JumpCurve {
 	public final StatementCard from, to;
@@ -14,6 +14,6 @@ public class JumpCurve {
 		this.to = to;
 	}
 	public int color() {
-		return TEXT;
+		return LogicColors.TEXT;
 	}
 }

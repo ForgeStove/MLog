@@ -1,8 +1,10 @@
 package io.github.forgestove.mlog.client.render;
 import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.forgestove.mlog.client.event.LinkMode;
+import io.github.forgestove.mlog.client.gui.LogicColors;
 import io.github.forgestove.mlog.client.gui.LogicFont;
 import io.github.forgestove.mlog.core.net.UnitOwnerRequestPayload;
+import io.github.forgestove.mlog.core.util.ClientUtil;
 import net.minecraft.client.Camera;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Mob;
@@ -17,10 +19,6 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.Map;
-
-import static io.github.forgestove.mlog.client.gui.LogicColors.ACCENT;
-import static io.github.forgestove.mlog.client.gui.LogicColors.GRAY;
-import static io.github.forgestove.mlog.core.util.MLogClientUtil.mc;
 /** 准星指向受处理器控制的单位时，在单位旁绘制指向处理器的箭头，并为处理器绘制橙色描边。 */
 public class UnitMarker {
 	/** 三角外接圆半径与灰色描边的外扩量，单位为格。 */
@@ -37,18 +35,18 @@ public class UnitMarker {
 	private static @Nullable Level lastLevel;
 	private static int hovered = -1;
 	public static void onClientTick(Post ignoredEvent) {
-		if (mc.level != lastLevel) {
-			lastLevel = mc.level;
+		if (ClientUtil.mc.level != lastLevel) {
+			lastLevel = ClientUtil.mc.level;
 			OWNERS.clear();
 			hovered = -1;
 		}
-		var level = mc.level;
-		if (level == null || mc.player == null || LinkMode.active()) {
+		var level = ClientUtil.mc.level;
+		if (level == null || ClientUtil.mc.player == null || LinkMode.active()) {
 			hovered = -1;
 			return;
 		}
 		// 仅有 Mob 可能受控制，指向其它实体时不查询
-		var id = mc.crosshairPickEntity instanceof Mob mob ? mob.getId() : -1;
+		var id = ClientUtil.mc.crosshairPickEntity instanceof Mob mob ? mob.getId() : -1;
 		if (id == hovered) return;
 		hovered = id;
 		// 首次指向该实体时查询一次
@@ -67,7 +65,7 @@ public class UnitMarker {
 		if (event.getStage() != Stage.AFTER_WEATHER || LinkMode.active()) return;
 		var pos = OWNERS.get(hovered);
 		if (pos == null) return;
-		var level = mc.level;
+		var level = ClientUtil.mc.level;
 		if (level == null) return;
 		var entity = level.getEntity(hovered);
 		if (entity == null) return;
@@ -84,8 +82,8 @@ public class UnitMarker {
 			pose,
 			cam,
 			shape.isEmpty() ? new AABB(pos) : shape.bounds().move(pos),
-			LogicFont.outlineColor(ACCENT),
-			ACCENT
+			LogicFont.outlineColor(LogicColors.ACCENT),
+			LogicColors.ACCENT
 		);
 		// 位置按 partial tick 插值，否则标记将比单位模型滞后一 tick
 		var partial = event.getPartialTick().getGameTimeDeltaPartialTick(false);
@@ -116,7 +114,7 @@ public class UnitMarker {
 		OutlineRenderer.renderTriangle(
 			pose.last(),
 			cam,
-			GRAY,
+			LogicColors.GRAY,
 			center.add(screenDir.scale(outline)),
 			center.add(back.add(across).scale(outline)),
 			center.add(back.subtract(across).scale(outline))
@@ -124,7 +122,7 @@ public class UnitMarker {
 		OutlineRenderer.renderTriangle(
 			pose.last(),
 			cam,
-			ACCENT,
+			LogicColors.ACCENT,
 			center.add(screenDir.scale(ARROW_RADIUS)),
 			center.add(back.add(across).scale(ARROW_RADIUS)),
 			center.add(back.subtract(across).scale(ARROW_RADIUS))

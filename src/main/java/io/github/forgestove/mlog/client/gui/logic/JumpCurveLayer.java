@@ -1,5 +1,6 @@
 package io.github.forgestove.mlog.client.gui.logic;
 import io.github.forgestove.mlog.client.gui.LogicClip;
+import io.github.forgestove.mlog.client.gui.LogicColors;
 import io.github.forgestove.mlog.client.gui.LogicGuiTextures;
 import io.github.forgestove.mlog.client.gui.logic.ParamElement.Node;
 import io.github.forgestove.mlog.logic.LStatements.JumpStatement;
@@ -10,9 +11,6 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
-
-import static io.github.forgestove.mlog.client.gui.LogicColors.PLACE;
-import static io.github.forgestove.mlog.client.gui.LogicColors.TEXT;
 /** 跳转连线的数据与绘制，包含重建、复用、避让层、伸出平滑、悬停与拖拽预览。 */
 public class JumpCurveLayer {
 	private final List<StatementCard> cards;
@@ -89,7 +87,7 @@ public class JumpCurveLayer {
 		}
 		if (hovered != null) items.add(hovered);
 		for (var item : items) {
-			var color = item.hovered() ? PLACE : item.curve().color();
+			var color = item.hovered() ? LogicColors.PLACE : item.curve().color();
 			renderJumpArrow(gui, (int) item.to()[0], (int) item.to()[1], color);
 			CurveRenderer.curve(gui, item.from()[0], item.from()[1], item.to()[0], item.to()[1], color, item.curve().reach);
 		}
@@ -109,7 +107,7 @@ public class JumpCurveLayer {
 		var hover = link.hoveredAt(link.mouseX(), link.mouseY());
 		var to = hover == null ? new double[]{link.mouseX(), link.mouseY()} : arrowCenter(hover);
 		// 预览线与源节点同色，悬停时为放置色
-		var color = node.isOver(mx, my) ? PLACE : TEXT;
+		var color = node.isOver(mx, my) ? LogicColors.PLACE : LogicColors.TEXT;
 		renderJumpArrow(gui, (int) to[0], (int) to[1], color);
 		CurveRenderer.curve(gui, from[0], from[1], to[0], to[1], color, JumpCurveLayout.INITIAL);
 	}

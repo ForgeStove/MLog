@@ -1,4 +1,5 @@
 package io.github.forgestove.mlog.client.gui;
+import io.github.forgestove.mlog.core.util.ClientUtil;
 import net.neoforged.neoforge.client.event.ScreenEvent.Render.Post;
 import net.neoforged.neoforge.client.event.ScreenEvent.Render.Pre;
 import org.lwjgl.glfw.GLFW;
@@ -6,7 +7,6 @@ import org.lwjgl.glfw.GLFW;
 import java.util.HashMap;
 import java.util.Map;
 
-import static io.github.forgestove.mlog.core.util.MLogClientUtil.mc;
 /**
  * 元素在渲染过程中请求光标，{@link #apply} 要等界面画完本帧控件后再下发。
  * 若随请求即时下发，一帧内会先设为箭头再设为手型，鼠标静止时表现为反复闪烁。
@@ -31,6 +31,6 @@ public class LogicCursor {
 		if (requested == current) return;
 		current = requested;
 		var handle = requested == 0 ? 0L : CURSORS.computeIfAbsent(requested, GLFW::glfwCreateStandardCursor);
-		GLFW.glfwSetCursor(mc.getWindow().getWindow(), handle);
+		GLFW.glfwSetCursor(ClientUtil.mc.getWindow().getWindow(), handle);
 	}
 }

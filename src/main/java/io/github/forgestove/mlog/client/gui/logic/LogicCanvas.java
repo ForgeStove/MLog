@@ -10,6 +10,7 @@ import io.github.forgestove.mlog.client.gui.component.WidgetContainer;
 import io.github.forgestove.mlog.client.gui.logic.ParamElement.Node;
 import io.github.forgestove.mlog.client.gui.logic.ParamElement.Picker;
 import io.github.forgestove.mlog.client.gui.logic.StatementCard.HeaderAction;
+import io.github.forgestove.mlog.core.util.ClientUtil;
 import io.github.forgestove.mlog.logic.LAssembler;
 import io.github.forgestove.mlog.logic.LStatements.JumpStatement;
 import io.github.forgestove.mlog.logic.MLogStatement;
@@ -22,8 +23,6 @@ import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayList;
 import java.util.List;
-
-import static io.github.forgestove.mlog.core.util.MLogClientUtil.mc;
 /**
  * 语句画布，垂直单列的卡片列表，右侧绘制 {@code jump} 的连线。
  * 拖拽重排与连线委托给 {@link CardDragController}、{@link LinkDragController}。
@@ -56,7 +55,7 @@ public class LogicCanvas extends WidgetContainer implements CanvasActions {
 	}
 	/** 界面开着时只能查 GLFW，{@code MouseHandler} 只在无界面时跟踪按键。 */
 	private static boolean leftDown() {
-		return GLFW.glfwGetMouseButton(mc.getWindow().getWindow(), GLFW.GLFW_MOUSE_BUTTON_LEFT) == GLFW.GLFW_PRESS;
+		return GLFW.glfwGetMouseButton(ClientUtil.mc.getWindow().getWindow(), GLFW.GLFW_MOUSE_BUTTON_LEFT) == GLFW.GLFW_PRESS;
 	}
 	private static void applyClip(GuiEventListener child, int left, int top, int right, int bottom) {
 		if (child instanceof Clippable clipped) clipped.setClip(left, top, right, bottom);
@@ -162,7 +161,7 @@ public class LogicCanvas extends WidgetContainer implements CanvasActions {
 		return card.y + card.height >= getY() && card.y <= getY() + getHeight();
 	}
 	public void update() {
-		var delta = mc.getTimer().getRealtimeDeltaTicks();
+		var delta = ClientUtil.mc.getTimer().getRealtimeDeltaTicks();
 		var scrolling = drag.dragging() != null || link.active() || blankPress && leftDown();
 		if (scrolling && mouseY >= 0) {
 			var dst = Math.min(mouseY - getY(), getY() + getHeight() - mouseY);
@@ -268,8 +267,8 @@ public class LogicCanvas extends WidgetContainer implements CanvasActions {
 	}
 	private void renderParamTip(GuiGraphics gui, int mouseX, int mouseY) {
 		// 同一时刻只允许一个界面显示提示
-		// 上层重画父界面时会临时换回 mc.screen，所以还要查一下 LogicTooltip
-		if (!LogicTooltip.available() || !(mc.screen instanceof ProcessorScreen)) return;
+		// 上层重画父界面时会临时换回 ClientUtil.mc.screen，所以还要查一下 LogicTooltip
+		if (!LogicTooltip.available() || !(ClientUtil.mc.screen instanceof ProcessorScreen)) return;
 		LogicTooltip.render(gui, hoveredTip(mouseX, mouseY), mouseX, mouseY, getWidth(), getHeight());
 	}
 	private @Nullable Component hoveredTip(int mouseX, int mouseY) {

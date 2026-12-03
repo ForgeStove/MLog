@@ -1,10 +1,9 @@
 package io.github.forgestove.mlog.client.gui;
 import io.github.forgestove.mlog.core.Mods;
+import io.github.forgestove.mlog.core.util.ClientUtil;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-
-import static io.github.forgestove.mlog.core.util.MLogClientUtil.mc;
 /**
  * 图标以字体渲染，位图仅用于生成字体。
  * 码点由字体生成器配置分配，枚举名与图集名可能不同（{@code search} 对应 {@code zoom}、{@code pencil} 对应 {@code pencil_}）。
@@ -193,12 +192,12 @@ public enum LogicIcons {
 	}
 	public void render(GuiGraphics gui, int x, int y, int color) {
 		// 不启用阴影，图标线条细，投影会使轮廓模糊
-		gui.drawString(mc.font, text, x, y, color, false);
+		gui.drawString(ClientUtil.mc.font, text, x, y, color, false);
 	}
 	public int width(float scale) {
 		return Math.round(width() * scale);
 	}
 	public int width() {
-		return mc.font.width(text);
+		return ClientUtil.mc.font.width(text);
 	}
 }

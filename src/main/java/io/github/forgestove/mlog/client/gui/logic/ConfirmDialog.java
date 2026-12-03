@@ -1,4 +1,5 @@
 package io.github.forgestove.mlog.client.gui.logic;
+import io.github.forgestove.mlog.client.gui.LogicColors;
 import io.github.forgestove.mlog.client.gui.LogicFont;
 import io.github.forgestove.mlog.client.gui.LogicGuiTextures;
 import io.github.forgestove.mlog.client.gui.LogicIcons;
@@ -8,9 +9,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import org.lwjgl.glfw.GLFW;
 
-import static io.github.forgestove.mlog.client.gui.LogicColors.ACCENT;
-import static io.github.forgestove.mlog.client.gui.LogicColors.STAGE;
-import static io.github.forgestove.mlog.client.gui.LogicColors.TEXT;
 /** 确认对话框，顶部标题、中间正文与底部取消/确定。 */
 public class ConfirmDialog extends LogicDialogScreen {
 	private static final int CONTENT_W = 200;
@@ -42,11 +40,11 @@ public class ConfirmDialog extends LogicDialogScreen {
 	@Override
 	protected void renderPanel(GuiGraphics gui) {
 		renderParent(gui);
-		gui.fill(0, 0, width, height, STAGE);
+		gui.fill(0, 0, width, height, LogicColors.STAGE);
 		var left = contentLeft();
 		var top = contentTop();
-		LogicGuiTextures.UNDERLINE.renderTinted(gui, left, top + BAR_Y, CONTENT_W, LogicGuiTextures.UNDERLINE_H, ACCENT);
-		LogicFont.drawCentered(gui, label, width / 2, top + LABEL_Y, ACCENT);
+		LogicGuiTextures.UNDERLINE.renderTinted(gui, left, top + BAR_Y, CONTENT_W, LogicGuiTextures.UNDERLINE_H, LogicColors.ACCENT);
+		LogicFont.drawCentered(gui, label, width / 2, top + LABEL_Y, LogicColors.ACCENT);
 	}
 	@Override
 	protected void init() {
@@ -74,7 +72,7 @@ public class ConfirmDialog extends LogicDialogScreen {
 	@Override
 	public void render(GuiGraphics gui, int mouseX, int mouseY, float partialTick) {
 		renderPanel(gui);
-		LogicFont.drawCentered(gui, body, width / 2, contentTop() + BODY_Y, TEXT);
+		LogicFont.drawCentered(gui, body, width / 2, contentTop() + BODY_Y, LogicColors.TEXT);
 		renderContent(gui, mouseX, mouseY, partialTick);
 	}
 	@Override

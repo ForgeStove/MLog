@@ -1,4 +1,5 @@
 package io.github.forgestove.mlog.client.gui.logic;
+import io.github.forgestove.mlog.client.gui.LogicColors;
 import io.github.forgestove.mlog.client.gui.LogicCursor;
 import io.github.forgestove.mlog.client.gui.LogicFont;
 import io.github.forgestove.mlog.client.gui.LogicGuiTextures;
@@ -24,8 +25,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-import static io.github.forgestove.mlog.client.gui.LogicColors.DARKISH;
-import static io.github.forgestove.mlog.client.gui.LogicColors.FLAT_OVER;
 /** 语句表，顶部搜索，下面按分类分组列出全部语句，点击插入。 */
 public class AddStatementDialog extends LogicDialogScreen {
 	/** 按钮尺寸与列数，按行高 40→16 的 0.4 比例折算，每行三个。 */
@@ -225,17 +224,17 @@ public class AddStatementDialog extends LogicDialogScreen {
 		var icon = iconOf(category);
 		if (icon != null) {
 			var iconX = x + ICON_SHIFT_X;
-			icon.renderScaled(gui, iconX, LogicIcons.centerY(y, HEADER_H) + ICON_SHIFT_Y, ICON_SCALE, DARKISH);
+			icon.renderScaled(gui, iconX, LogicIcons.centerY(y, HEADER_H) + ICON_SHIFT_Y, ICON_SCALE, LogicColors.DARKISH);
 			x = iconX + icon.width(ICON_SCALE) + ICON_GAP;
 		}
-		LogicFont.draw(gui, text, x, y + 4, DARKISH);
+		LogicFont.draw(gui, text, x, y + 4, LogicColors.DARKISH);
 		// 说明挂在分类名上
 		if (mouseX >= x && mouseX < x + LogicFont.width(text) && mouseY >= y && mouseY < y + HEADER_H)
 			hoveredTip = category.descriptionKey();
 		var barX = x + LogicFont.width(text) + BAR_GAP;
 		// 止于列表右沿而非底框边缘，滚动条所在的一列不算在内
 		var right = contentLeft() + PAD + viewWidth() - HEADER_PAD;
-		LogicGuiTextures.UNDERLINE.renderTinted(gui, barX, y + 8, right - barX, LogicGuiTextures.UNDERLINE_H, DARKISH);
+		LogicGuiTextures.UNDERLINE.renderTinted(gui, barX, y + 8, right - barX, LogicGuiTextures.UNDERLINE_H, LogicColors.DARKISH);
 	}
 	/** 常态纯黑底、悬停灰色底，文字用分类色并带描边。 */
 	private void renderItem(LogicCellButton button, GuiGraphics gui, boolean hovered, Entry entry) {
@@ -246,7 +245,7 @@ public class AddStatementDialog extends LogicDialogScreen {
 			// 无说明文本的语句不显示提示
 			if (Language.getInstance().has(entry.tipKey())) hoveredTip = entry.tipKey();
 		}
-		gui.fill(x, y, x + ITEM_W, y + ITEM_H, hovered ? FLAT_OVER : 0xFF000000);
+		gui.fill(x, y, x + ITEM_W, y + ITEM_H, hovered ? LogicColors.FLAT_OVER : 0xFF000000);
 		LogicFont.drawOutlinedCentered(gui, LogicFont.text(entry.nameKey()), x + ITEM_W / 2, y + (ITEM_H - 8) / 2, entry.category().color);
 	}
 	@Override

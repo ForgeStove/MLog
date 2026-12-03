@@ -1,11 +1,11 @@
 package io.github.forgestove.mlog.client.gui;
+import io.github.forgestove.mlog.core.util.ClientUtil;
 import net.minecraft.util.FormattedCharSequence;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import static io.github.forgestove.mlog.core.util.MLogClientUtil.mc;
 /**
  * 一段文本及其折行结果，折行按列宽缓存。
  * 行高计算与绘制使用同一宽度。
@@ -21,6 +21,6 @@ public class LogicText {
 	}
 	/** 文本按 {@code width} 折行后的结果，同一宽度只算一次。 */
 	public List<FormattedCharSequence> lines(int width) {
-		return lines.computeIfAbsent(width, w -> mc.font.split(LogicFont.text(text), w));
+		return lines.computeIfAbsent(width, w -> ClientUtil.mc.font.split(LogicFont.text(text), w));
 	}
 }
