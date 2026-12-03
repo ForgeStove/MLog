@@ -1,4 +1,5 @@
 package io.github.forgestove.mlog.client.gui.logic;
+import io.github.forgestove.mlog.client.ClientUtil;
 import io.github.forgestove.mlog.client.gui.LogicColors;
 import io.github.forgestove.mlog.client.gui.LogicCursor;
 import io.github.forgestove.mlog.client.gui.LogicFont;
@@ -8,7 +9,6 @@ import io.github.forgestove.mlog.client.gui.component.LogicCellButton;
 import io.github.forgestove.mlog.client.gui.component.LogicDragHandle;
 import io.github.forgestove.mlog.client.gui.component.LogicDragHandle.Handler;
 import io.github.forgestove.mlog.client.gui.component.LogicEditBox;
-import io.github.forgestove.mlog.core.util.ClientUtil;
 import io.github.forgestove.mlog.logic.LStatements.SenseNames;
 import io.github.forgestove.mlog.logic.MLogStatement;
 import io.github.forgestove.mlog.logic.Table;

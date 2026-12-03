@@ -1,10 +1,10 @@
 package io.github.forgestove.mlog.client.render;
 import com.mojang.blaze3d.vertex.PoseStack;
+import io.github.forgestove.mlog.client.ClientUtil;
 import io.github.forgestove.mlog.client.event.LinkMode;
 import io.github.forgestove.mlog.client.gui.LogicColors;
 import io.github.forgestove.mlog.client.gui.LogicFont;
 import io.github.forgestove.mlog.core.net.UnitOwnerRequestPayload;
-import io.github.forgestove.mlog.core.util.ClientUtil;
 import net.minecraft.client.Camera;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Mob;

@@ -1,6 +1,7 @@
 package io.github.forgestove.mlog.client.event;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
+import io.github.forgestove.mlog.client.ClientUtil;
 import io.github.forgestove.mlog.client.gui.LogicColors;
 import io.github.forgestove.mlog.client.gui.LogicFont;
 import io.github.forgestove.mlog.client.gui.LogicSounds;
@@ -12,7 +13,6 @@ import io.github.forgestove.mlog.content.processor.ProcessorRightClick;
 import io.github.forgestove.mlog.core.lang.MLogLang;
 import io.github.forgestove.mlog.core.net.LinkPayload;
 import io.github.forgestove.mlog.core.net.LinkUnitsRequestPayload;
-import io.github.forgestove.mlog.core.util.ClientUtil;
 import io.github.forgestove.mlog.logic.LogicLink;
 import net.minecraft.client.gui.Font.DisplayMode;
 import net.minecraft.client.gui.screens.PauseScreen;

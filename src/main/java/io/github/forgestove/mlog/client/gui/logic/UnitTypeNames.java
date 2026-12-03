@@ -1,5 +1,5 @@
 package io.github.forgestove.mlog.client.gui.logic;
-import io.github.forgestove.mlog.core.util.ClientUtil;
+import io.github.forgestove.mlog.client.ClientUtil;
 import io.github.forgestove.mlog.logic.MLogUnits;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.Mob;

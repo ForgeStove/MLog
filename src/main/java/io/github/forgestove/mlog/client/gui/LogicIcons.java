@@ -1,6 +1,6 @@
 package io.github.forgestove.mlog.client.gui;
+import io.github.forgestove.mlog.client.ClientUtil;
 import io.github.forgestove.mlog.core.Mods;
-import io.github.forgestove.mlog.core.util.ClientUtil;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;

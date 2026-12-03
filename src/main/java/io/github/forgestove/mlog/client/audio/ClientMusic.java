@@ -1,6 +1,6 @@
 package io.github.forgestove.mlog.client.audio;
+import io.github.forgestove.mlog.client.ClientUtil;
 import io.github.forgestove.mlog.core.net.MusicPayload;
-import io.github.forgestove.mlog.core.util.ClientUtil;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.core.registries.BuiltInRegistries;

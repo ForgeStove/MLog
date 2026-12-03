@@ -1,7 +1,7 @@
 package io.github.forgestove.mlog.client.gui;
 import com.demonwav.mcdev.annotations.Translatable;
+import io.github.forgestove.mlog.client.ClientUtil;
 import io.github.forgestove.mlog.core.Mods;
-import io.github.forgestove.mlog.core.util.ClientUtil;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;

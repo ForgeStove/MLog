@@ -1,10 +1,10 @@
 package io.github.forgestove.mlog.client.gui.valuebox;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import io.github.forgestove.mlog.client.ClientUtil;
 import io.github.forgestove.mlog.client.gui.LogicFont;
 import io.github.forgestove.mlog.client.gui.LogicIcons;
 import io.github.forgestove.mlog.content.processor.behaviour.ValueBoxTransform;
-import io.github.forgestove.mlog.core.util.ClientUtil;
 import net.minecraft.client.gui.Font.DisplayMode;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.core.BlockPos;

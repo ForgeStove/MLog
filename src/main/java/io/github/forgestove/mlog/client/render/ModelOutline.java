@@ -1,8 +1,8 @@
 package io.github.forgestove.mlog.client.render;
 import com.mojang.blaze3d.vertex.PoseStack.Pose;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import io.github.forgestove.mlog.client.ClientUtil;
 import io.github.forgestove.mlog.content.processor.AbstractProcessorBlock;
-import io.github.forgestove.mlog.core.util.ClientUtil;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;

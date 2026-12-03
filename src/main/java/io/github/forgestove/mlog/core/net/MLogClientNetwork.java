@@ -1,10 +1,10 @@
 package io.github.forgestove.mlog.core.net;
+import io.github.forgestove.mlog.client.ClientUtil;
 import io.github.forgestove.mlog.client.audio.ClientMusic;
 import io.github.forgestove.mlog.client.event.LinkMode;
 import io.github.forgestove.mlog.client.render.UnitMarker;
 import io.github.forgestove.mlog.content.display.TileLogicDisplayBlockEntity;
 import io.github.forgestove.mlog.content.processor.AbstractProcessorBlockEntity;
-import io.github.forgestove.mlog.core.util.ClientUtil;
 import io.github.forgestove.mlog.logic.DrawCmd;
 import net.minecraft.core.BlockPos;
 

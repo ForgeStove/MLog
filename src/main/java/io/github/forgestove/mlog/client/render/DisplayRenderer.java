@@ -1,11 +1,11 @@
 package io.github.forgestove.mlog.client.render;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import io.github.forgestove.mlog.client.ClientUtil;
 import io.github.forgestove.mlog.content.display.DisplayGroup;
 import io.github.forgestove.mlog.content.display.TileLogicDisplayBlock;
 import io.github.forgestove.mlog.content.display.TileLogicDisplayBlockEntity;
 import io.github.forgestove.mlog.core.net.DisplaySyncPayload;
-import io.github.forgestove.mlog.core.util.ClientUtil;
 import io.github.forgestove.mlog.logic.DrawCmd;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;

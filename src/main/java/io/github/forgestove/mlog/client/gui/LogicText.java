@@ -1,5 +1,5 @@
 package io.github.forgestove.mlog.client.gui;
-import io.github.forgestove.mlog.core.util.ClientUtil;
+import io.github.forgestove.mlog.client.ClientUtil;
 import net.minecraft.util.FormattedCharSequence;
 
 import java.util.HashMap;

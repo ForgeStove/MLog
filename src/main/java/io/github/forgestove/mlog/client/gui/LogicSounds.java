@@ -1,6 +1,6 @@
 package io.github.forgestove.mlog.client.gui;
+import io.github.forgestove.mlog.client.ClientUtil;
 import io.github.forgestove.mlog.core.register.MLogSounds;
-import io.github.forgestove.mlog.core.util.ClientUtil;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.sounds.SoundEvent;
 public class LogicSounds {

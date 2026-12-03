@@ -1,5 +1,6 @@
 package io.github.forgestove.mlog.client.render;
 import com.mojang.blaze3d.vertex.PoseStack;
+import io.github.forgestove.mlog.client.ClientUtil;
 import io.github.forgestove.mlog.client.gui.HoverTip;
 import io.github.forgestove.mlog.client.gui.LogicIcons;
 import io.github.forgestove.mlog.client.gui.valuebox.IconValueBox;
@@ -9,7 +10,6 @@ import io.github.forgestove.mlog.content.processor.ProcessorRightClick;
 import io.github.forgestove.mlog.content.processor.behaviour.EditButtonBehaviour;
 import io.github.forgestove.mlog.content.processor.behaviour.ProcessorBehaviour;
 import io.github.forgestove.mlog.content.processor.behaviour.ValueBoxTransform.Sided;
-import io.github.forgestove.mlog.core.util.ClientUtil;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult.Type;
 import net.minecraft.world.phys.Vec3;

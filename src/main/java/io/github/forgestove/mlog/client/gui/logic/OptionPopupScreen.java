@@ -1,4 +1,5 @@
 package io.github.forgestove.mlog.client.gui.logic;
+import io.github.forgestove.mlog.client.ClientUtil;
 import io.github.forgestove.mlog.client.gui.LogicColors;
 import io.github.forgestove.mlog.client.gui.LogicCursor;
 import io.github.forgestove.mlog.client.gui.LogicFont;
@@ -14,7 +15,6 @@ import io.github.forgestove.mlog.client.gui.logic.ClippedCellGrid.CellRow;
 import io.github.forgestove.mlog.client.gui.logic.ClippedCellGrid.Row;
 import io.github.forgestove.mlog.client.gui.logic.ParamElement.Picker;
 import io.github.forgestove.mlog.core.lang.MLogLang;
-import io.github.forgestove.mlog.core.util.ClientUtil;
 import io.github.forgestove.mlog.logic.AccessRegistry;
 import io.github.forgestove.mlog.logic.Table.OptionGroup;
 import net.minecraft.client.Minecraft;

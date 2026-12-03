@@ -15,7 +15,7 @@ import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat.Mode;
 import com.mojang.blaze3d.vertex.VertexSorting;
 import com.mojang.math.Axis;
-import io.github.forgestove.mlog.core.util.ClientUtil;
+import io.github.forgestove.mlog.client.ClientUtil;
 import io.github.forgestove.mlog.logic.DrawAlign;
 import io.github.forgestove.mlog.logic.DrawCmd;
 import io.github.forgestove.mlog.logic.GraphicsType;
